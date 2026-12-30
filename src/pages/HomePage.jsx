@@ -38,7 +38,7 @@ export function HomePage() {
       {/* Hero Section (Modern Professional Designer Layout + GSAP) */}
       <section
         ref={heroRef}
-        className="relative flex items-center overflow-hidden bg-[#061326] text-white sm:min-h-[78vh]"
+        className="relative flex items-center overflow-hidden bg-[#061326] text-white"
       >
         <img
           src="/images/hero-red-fort.jpg"
@@ -55,7 +55,7 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-24 lg:px-8">
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           {/* Editorial Headline & Modern Glass/Gradient CTAs */}
           <div className="max-w-2xl">
             <div className="hero-animate inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md sm:rounded-full sm:px-4 sm:text-xs">
@@ -65,18 +65,18 @@ export function HomePage() {
               <span className="text-[#FDBA74]">{t.home.subTagline}</span>
             </div>
 
-            <h1 className="hero-animate mt-5 font-heading text-2xl font-black leading-[1.2] tracking-tight text-white drop-shadow-md sm:mt-6 sm:text-5xl sm:leading-[1.14] lg:text-[3.35rem]">
+            <h1 className="hero-animate mt-4 font-heading text-2xl font-black leading-[1.2] tracking-tight text-white drop-shadow-md sm:mt-5 sm:text-4xl sm:leading-[1.15] lg:text-[2.85rem]">
               {t.home.title}
             </h1>
 
-            <div className="hero-animate mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-[#E48200] via-white to-[#138808] sm:mt-5 sm:w-24" />
+            <div className="hero-animate mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-[#E48200] via-white to-[#138808] sm:w-24" />
 
-            <p className="hero-animate mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:mt-5 sm:text-lg">
+            <p className="hero-animate mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
               {t.home.description}
             </p>
 
             {/* Clean 3-Chip Frosted-Glass Design Strip */}
-            <div className="hero-animate mt-6 grid max-w-2xl grid-cols-3 gap-1.5 sm:mt-8 sm:gap-3">
+            <div className="hero-animate mt-6 grid max-w-2xl grid-cols-3 gap-1.5 sm:mt-7 sm:gap-3">
               <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 p-2 text-center backdrop-blur-md sm:flex-row sm:gap-3 sm:px-4 sm:py-3 sm:text-left">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E48200] text-white sm:h-9 sm:w-9">
                   <Shield className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
