@@ -38,7 +38,7 @@ export function HomePage() {
       {/* Hero Section (Modern Professional Designer Layout + GSAP) */}
       <section
         ref={heroRef}
-        className="relative flex items-center overflow-hidden bg-[#061326] text-white"
+        className="relative flex items-center overflow-hidden bg-[#061326] text-white md:min-h-[540px]"
       >
         <img
           src="/images/hero-red-fort.jpg"
