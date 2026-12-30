@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #08172c;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #13315c;
+  --color-navy-700: #1d447d;
+  --color-saffron-600: #d96b00;
+  --color-saffron-500: #f28500;
+  --color-saffron-100: #fff3e6;
+  --color-india-green: #138808;
+  --color-india-green-light: #eaf6eb;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Merriweather", Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  html, body {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-serif);
+  }
+}
