@@ -131,7 +131,7 @@ export function Preloader() {
       }`}
       role="status"
       aria-live="polite"
-      aria-label="Loading Modi Ansh"
+      aria-label="Loading Mission Protect India"
     >
       {/* Top-Left Flowing Tricolor Wave */}
       <svg
@@ -197,7 +197,7 @@ export function Preloader() {
 
         {/* Brand Name */}
         <h2 className="mt-5 font-heading text-2xl font-black tracking-tight text-[#1C1917] sm:text-3xl">
-          {lang === 'hi' ? 'मोदी अंश' : 'Modi Ansh'}
+          {lang === 'hi' ? 'मिशन प्रोटेक्ट इंडिया' : 'Mission Protect India'}
         </h2>
         <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#E86B12]">
           {lang === 'hi' ? 'राष्ट्र प्रथम | सुरक्षा सर्वोपरि' : 'Nation First | Security Supreme'}

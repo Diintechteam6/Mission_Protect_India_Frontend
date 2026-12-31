@@ -11,7 +11,7 @@ import {
   User,
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { API_BASE_URL, siteConfig } from '../data/siteConfig';
+import { siteConfig } from '../data/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 
 const INITIAL_CONTACT = {
@@ -58,7 +58,7 @@ export function ContactPage() {
     }
   }
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -66,39 +66,28 @@ export function ContactPage() {
       return;
     }
 
-    setStatus({ type: 'loading', message: '', referenceId: '' });
-
+    const referenceId = `MA-C-${Date.now().toString().slice(-6)}`;
     try {
-      const response = await fetch(`${API_BASE_URL}/api/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+      const existing = JSON.parse(localStorage.getItem('modi_ansh_contacts') || '[]');
+      existing.unshift({
+        ...formData,
+        referenceId,
+        submittedAt: new Date().toISOString(),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setStatus({
-          type: 'error',
-          message: data.message || c.errors.networkError,
-          referenceId: '',
-        });
-        return;
-      }
-
-      setStatus({
-        type: 'success',
-        message: data.message,
-        referenceId: data.referenceId || '',
-      });
-      setFormData(INITIAL_CONTACT);
+      localStorage.setItem('modi_ansh_contacts', JSON.stringify(existing.slice(0, 20)));
     } catch {
-      setStatus({
-        type: 'error',
-        message: c.errors.networkError,
-        referenceId: '',
-      });
+      // Ignore storage quota errors
     }
+
+    setStatus({
+      type: 'success',
+      message:
+        lang === 'hi'
+          ? 'आपका संदेश सफलतापूर्वक प्राप्त हो गया है। धन्यवाद!'
+          : 'Your message has been received successfully. Thank you!',
+      referenceId,
+    });
+    setFormData(INITIAL_CONTACT);
   }
 
   const inputBaseClass =

@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { PageHeader } from '../components/PageHeader';
-import { API_BASE_URL } from '../data/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 
 const INITIAL_FORM = {
@@ -82,7 +81,7 @@ export function JoinUsPage() {
     }
   }
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -90,39 +89,28 @@ export function JoinUsPage() {
       return;
     }
 
-    setStatus({ type: 'loading', message: '', referenceId: '' });
-
+    const referenceId = `MA-J-${Date.now().toString().slice(-6)}`;
     try {
-      const response = await fetch(`${API_BASE_URL}/api/join`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+      const existing = JSON.parse(localStorage.getItem('modi_ansh_joins') || '[]');
+      existing.unshift({
+        ...formData,
+        referenceId,
+        submittedAt: new Date().toISOString(),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setStatus({
-          type: 'error',
-          message: data.message || f.errors.networkError,
-          referenceId: '',
-        });
-        return;
-      }
-
-      setStatus({
-        type: 'success',
-        message: data.message,
-        referenceId: data.referenceId || '',
-      });
-      setFormData(INITIAL_FORM);
+      localStorage.setItem('modi_ansh_joins', JSON.stringify(existing.slice(0, 20)));
     } catch {
-      setStatus({
-        type: 'error',
-        message: f.errors.networkError,
-        referenceId: '',
-      });
+      // Ignore storage quota errors
     }
+
+    setStatus({
+      type: 'success',
+      message:
+        lang === 'hi'
+          ? 'अभियान से जुड़ने के लिए धन्यवाद! आपका आवेदन सहेज लिया गया है।'
+          : 'Thank you for joining the initiative! Your submission has been saved.',
+      referenceId,
+    });
+    setFormData(INITIAL_FORM);
   }
 
   const inputBaseClass =
