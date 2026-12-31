@@ -1,91 +1,155 @@
-﻿import { Calendar, MapPin } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, Calendar, MapPin, Sparkles } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { PageHeader } from '../components/PageHeader';
-import { NoticeBanner } from '../components/NoticeBanner';
+import { LightboxModal } from '../components/LightboxModal';
 import { useLanguage } from '../context/LanguageContext';
 
 export function EventsPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isHi = lang === 'hi';
   const e = t.events;
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   usePageMeta(e.eyebrow, e.subtitle);
 
+  const eventImages = [
+    '/images/gallery/gallery-events.jpg',
+    '/images/campaign/gatividhi-sabha.jpg',
+  ];
+
+  const formatImages = [
+    '/images/campaign/campaign-1.jpg',
+    '/images/campaign/campaign-4.jpg',
+    '/images/about/activity-outreach.jpg',
+  ];
+
   return (
-    <div>
-      <PageHeader eyebrow={e.eyebrow} title={e.title} subtitle={e.subtitle} />
+    <div className="bg-[#FFFAF5]">
+      {/* Hero Banner */}
+      <section className="relative flex min-h-[360px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[430px]">
+        <img
+          src="/images/gallery/gallery-events.jpg"
+          alt={e.title}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1C1917]/90 via-[#1C1917]/55 to-transparent" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#096817] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{e.eyebrow}</span>
+            </span>
+            <h1 className="mt-4 font-heading text-3xl font-black text-white sm:text-5xl">
+              {e.title}
+            </h1>
+            <div className="mt-4 h-1.5 w-24 rounded-full bg-gradient-to-r from-[#E86B12] via-white to-[#096817]" />
+            <p className="mt-4 text-sm font-medium text-stone-200 sm:text-lg">
+              {e.subtitle}
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12 lg:px-8">
-        <NoticeBanner title={e.noticeTitle}>{e.notice}</NoticeBanner>
+      {/* Upcoming Events */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <h2 className="font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
+          {e.upcomingHeading}
+        </h2>
 
-        <section>
-          <h2 className="font-heading text-2xl font-bold text-navy-900">
-            {e.upcomingHeading}
-          </h2>
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            {e.upcoming.map((event) => (
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {e.upcoming.map((event, idx) => {
+            const img = eventImages[idx % eventImages.length];
+            return (
               <article
                 key={event.id}
-                className="rounded-xl border border-navy-900/15 bg-white p-6 shadow-xs"
+                data-aos="fade-up"
+                data-aos-delay={idx * 80}
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-md"
               >
-                <span className="inline-block rounded-full bg-india-green-light px-3 py-0.5 text-xs font-semibold text-india-green">
-                  {event.type}
-                </span>
-                <h3 className="mt-3 font-heading text-lg font-bold text-navy-900">
-                  {event.title}
-                </h3>
-                <p className="mt-2 text-sm text-navy-900/75">{event.description}</p>
-                <div className="mt-4 space-y-1.5 text-xs text-navy-900/70">
-                  <p className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{event.date}</span>
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{event.location}</span>
-                  </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedPhoto({ src: img, title: event.title })}
+                  className="group relative aspect-[16/9] w-full overflow-hidden bg-stone-100"
+                >
+                  <img
+                    src={img}
+                    alt={event.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#096817] px-3 py-1 text-[11px] font-bold text-white">
+                    {event.type}
+                  </span>
+                </button>
+                <div className="p-6">
+                  <h3 className="font-heading text-xl font-bold text-[#1C1917]">
+                    {event.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-stone-600">{event.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-4 text-xs text-stone-500">
+                    <span className="flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 text-[#E86B12]" aria-hidden="true" />
+                      <span>{event.date}</span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 text-[#096817]" aria-hidden="true" />
+                      <span>{event.location}</span>
+                    </span>
+                  </div>
                 </div>
               </article>
-            ))}
-          </div>
-        </section>
+            );
+          })}
+        </div>
 
-        {/* Event & Dialogue Formats */}
-        <section
-          data-aos="fade-up"
-          className="rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8"
-        >
-          <h2 className="font-heading text-2xl font-bold text-navy-900">
+        {/* Event Formats */}
+        <div className="mt-12">
+          <h2 className="font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
             {t.eventsExtra.formatsHeading}
           </h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {t.eventsExtra.formats.map((fmt) => (
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            {t.eventsExtra.formats.map((fmt, idx) => (
               <div
                 key={fmt.title}
-                className="rounded-lg border border-navy-900/15 bg-saffron-100/50 p-5"
+                data-aos="fade-up"
+                data-aos-delay={idx * 70}
+                className="card-3d overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-sm"
               >
-                <h3 className="font-heading text-base font-bold text-navy-900">
-                  {fmt.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-navy-900/75 sm:text-sm">
-                  {fmt.desc}
-                </p>
+                <img
+                  src={formatImages[idx % formatImages.length]}
+                  alt={fmt.title}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <div className="p-5">
+                  <h3 className="font-heading text-lg font-bold text-[#1C1917]">{fmt.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                    {fmt.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
-        </section>
+        </div>
 
-        <div className="rounded-xl border border-navy-800 bg-navy-900 p-6 text-white sm:p-8">
-          <h2 className="font-heading text-xl font-bold">{e.ctaHeading}</h2>
-          <p className="mt-2 text-sm text-white/90">{e.ctaDesc}</p>
+        {/* Join CTA */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl bg-[#1C1917] p-6 text-white shadow-xl sm:p-8 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-heading text-xl font-bold sm:text-2xl">{e.ctaHeading}</h2>
+            <p className="mt-1 text-sm text-stone-300">{e.ctaDesc}</p>
+          </div>
           <Link
             to="/join-us"
-            className="mt-4 inline-block rounded-md bg-saffron-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-saffron-500"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#E86B12] px-6 py-3 text-sm font-bold text-white hover:bg-[#D25A08]"
           >
-            {e.ctaBtn}
+            <span>{e.ctaBtn}</span>
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </div>
+      </section>
+
+      <LightboxModal item={selectedPhoto} onClose={() => setSelectedPhoto(null)} />
     </div>
   );
 }

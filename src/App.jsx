@@ -6,7 +6,6 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { CampaignsPage } from './pages/CampaignsPage';
 import { ModiAnshPage } from './pages/ModiAnshPage';
-import { FirstHonoureePage } from './pages/FirstHonoureePage';
 import { NationalSecurityPage } from './pages/NationalSecurityPage';
 import { ActivitiesPage } from './pages/ActivitiesPage';
 import { EventsPage } from './pages/EventsPage';
@@ -27,7 +26,6 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/campaigns" element={<CampaignsPage />} />
             <Route path="/modi-ansh" element={<ModiAnshPage />} />
-            <Route path="/first-honouree" element={<FirstHonoureePage />} />
             <Route path="/national-security" element={<NationalSecurityPage />} />
             <Route path="/activities" element={<ActivitiesPage />} />
             <Route path="/events" element={<EventsPage />} />

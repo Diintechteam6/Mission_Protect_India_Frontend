@@ -134,9 +134,9 @@ export function HomePage() {
     },
     {
       name: isHi ? 'श्री अमित शाह' : 'Shri Amit Shah',
-      role: isHi ? 'प्रथम सम्मानित • मोदी अंश' : 'First Honouree • Modi Ansh',
+      role: isHi ? 'गृह एवं सहकारिता नेतृत्व' : 'Home Affairs & Cooperation',
       image: '/images/amit-shah.jpg',
-      link: '/first-honouree',
+      link: '/modi-ansh',
     },
     {
       name: isHi ? 'योगी आदित्यनाथ' : 'Yogi Adityanath',
@@ -187,17 +187,26 @@ export function HomePage() {
     {
       src: '/images/home/scheme-ayushman.jpg',
       tag: isHi ? 'स्वास्थ्य सुरक्षा' : 'Healthcare',
+      benefit: isHi ? '₹5 लाख मुफ्त इलाज' : '₹5 Lakh Free Care',
       title: isHi ? 'आयुष्मान भारत योजना' : 'Ayushman Bharat Yojana',
+      sub: isHi ? 'हर गरीब परिवार को मुफ्त स्वास्थ्य बीमा।' : 'Free health cover for families.',
+      accent: 'bg-[#096817]',
     },
     {
       src: '/images/home/scheme-ujjwala-1.jpg',
       tag: isHi ? 'नारी सम्मान' : 'Women Welfare',
+      benefit: isHi ? 'मुफ्त गैस कनेक्शन' : 'Free LPG Connection',
       title: isHi ? 'उज्ज्वला गैस योजना' : 'PM Ujjwala Yojana',
+      sub: isHi ? 'रसोई के धुएँ से माताओं-बहनों को आज़ादी।' : 'Smoke-free kitchens for women.',
+      accent: 'bg-[#E86B12]',
     },
     {
       src: '/images/home/scheme-ujjwala-2.jpg',
       tag: isHi ? 'हर घर सुविधा' : 'Clean Energy',
+      benefit: isHi ? 'स्वच्छ रसोई अभियान' : 'Clean Kitchen Drive',
       title: isHi ? 'स्वच्छ ईंधन, बेहतर जीवन' : 'Clean Fuel, Better Life',
+      sub: isHi ? 'गाँव-गाँव में सुरक्षित व स्वच्छ ईंधन।' : 'Safe, clean cooking fuel in villages.',
+      accent: 'bg-[#E86B12]',
     },
   ];
 
@@ -256,7 +265,7 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="max-w-xl">
             <div className="hero-animate inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#E86B12]/90 px-4 py-1.5 text-xs font-bold tracking-wide text-white shadow-sm">
               <span className="h-2 w-2 rounded-full bg-white" aria-hidden="true" />
@@ -490,85 +499,152 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#096817]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#096817] shadow-2xs">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#096817]" />
                 {isHi ? 'प्रगति एवं निर्माण' : 'Progress & Growth'}
               </span>
-              <h2 className="mt-1 font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
+              <h2 className="mt-2 font-heading text-2xl font-black text-[#1C1917] sm:text-4xl">
                 {isHi ? 'विकसित भारत – विकास' : 'Viksit Bharat – Development'}
               </h2>
             </div>
-            <Link to="/national-security" className="text-xs font-bold text-[#E86B12] hover:underline sm:text-sm">
-              {isHi ? 'विस्तार से देखें →' : 'Explore →'}
+            <Link
+              to="/national-security"
+              className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-xs font-bold text-[#E86B12] shadow-2xs transition-colors hover:bg-[#E86B12] hover:text-white sm:text-sm"
+            >
+              <span>{isHi ? 'विस्तार से देखें' : 'Explore'}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-3">
-            {viksitCards.map((item, idx) => (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => setSelectedPhoto(item)}
-                data-aos="fade-up"
-                data-aos-delay={idx * 80}
-                className="card-3d group relative aspect-[16/11] overflow-hidden rounded-2xl border border-orange-200 bg-[#1C1917] text-left shadow-md"
-              >
-                <img
-                  src={item.src}
-                  alt={item.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <span className="inline-block rounded-full bg-[#096817] px-3 py-0.5 text-[11px] font-bold">
-                    {item.tag}
+          {/* Asymmetric Spotlight Layout */}
+          <div className="grid gap-5 lg:grid-cols-12">
+            {/* Left Large Featured Card */}
+            <button
+              type="button"
+              onClick={() => setSelectedPhoto(viksitCards[0])}
+              data-aos="fade-up"
+              className="card-3d group relative aspect-[16/10] overflow-hidden rounded-3xl border-2 border-white bg-[#1C1917] text-left shadow-lg lg:col-span-7 lg:aspect-auto lg:min-h-[380px]"
+            >
+              <img
+                src={viksitCards[0].src}
+                alt={viksitCards[0].title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
+                <div>
+                  <span className="inline-block rounded-full bg-[#E86B12] px-3.5 py-1 text-xs font-bold shadow-sm">
+                    {viksitCards[0].tag}
                   </span>
-                  <h3 className="mt-2 font-heading text-lg font-bold sm:text-xl">{item.title}</h3>
+                  <h3 className="mt-2.5 font-heading text-2xl font-black sm:text-3xl">
+                    {viksitCards[0].title}
+                  </h3>
                 </div>
-              </button>
-            ))}
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-xs transition-colors group-hover:bg-[#E86B12]">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+            </button>
+
+            {/* Right 2 Stacked Cards */}
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+              {viksitCards.slice(1).map((item, idx) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => setSelectedPhoto(item)}
+                  data-aos="fade-up"
+                  data-aos-delay={(idx + 1) * 80}
+                  className="card-3d group relative aspect-[16/9] overflow-hidden rounded-3xl border-2 border-white bg-[#1C1917] text-left shadow-md lg:aspect-auto lg:min-h-[180px]"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
+                    <div>
+                      <span className="inline-block rounded-full bg-[#096817] px-3 py-0.5 text-[11px] font-bold">
+                        {item.tag}
+                      </span>
+                      <h3 className="mt-1.5 font-heading text-lg font-bold sm:text-xl">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-xs transition-colors group-hover:bg-[#096817]">
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Government Schemes */}
+      {/* 5. Government Schemes (Clean White Split Cards with Key Benefit Pills) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E86B12]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E86B12]" />
               {isHi ? 'जन-कल्याण' : 'Public Welfare'}
             </span>
-            <h2 className="mt-1 font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
+            <h2 className="mt-2 font-heading text-2xl font-black text-[#1C1917] sm:text-4xl">
               {isHi ? 'सरकारी योजनाएँ' : 'Government Schemes'}
             </h2>
           </div>
-          <Link to="/about" className="text-xs font-bold text-[#E86B12] hover:underline sm:text-sm">
-            {isHi ? 'अधिक जानें →' : 'Learn More →'}
+          <Link
+            to="/about"
+            className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-xs font-bold text-[#E86B12] shadow-2xs transition-colors hover:bg-[#E86B12] hover:text-white sm:text-sm"
+          >
+            <span>{isHi ? 'अधिक जानें' : 'Learn More'}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-3">
           {schemeCards.map((item, idx) => (
             <button
               key={item.src}
               type="button"
-              onClick={() => setSelectedPhoto(item)}
+              onClick={() => setSelectedPhoto({ src: item.src, title: item.title })}
               data-aos="fade-up"
               data-aos-delay={idx * 80}
-              className="card-3d group relative aspect-[16/11] overflow-hidden rounded-2xl border border-orange-200 bg-[#1C1917] text-left shadow-md"
+              className="card-3d group flex flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white text-left shadow-md transition-colors hover:border-[#E86B12]"
             >
-              <img
-                src={item.src}
-                alt={item.title}
-                loading="lazy"
-                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                <span className="inline-block rounded-full bg-[#E86B12] px-3 py-0.5 text-[11px] font-bold">
-                  {item.tag}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+                <span
+                  className={`absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow-sm ${item.accent}`}
+                >
+                  {item.benefit}
                 </span>
-                <h3 className="mt-2 font-heading text-lg font-bold sm:text-xl">{item.title}</h3>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#E86B12]">
+                    {item.tag}
+                  </span>
+                  <h3 className="mt-1 font-heading text-lg font-black text-[#1C1917] sm:text-xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-stone-600 sm:text-sm">{item.sub}</p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs font-bold text-[#096817]">
+                  <span>{isHi ? 'फोटो देखें' : 'View Photo'}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </div>
               </div>
             </button>
           ))}
@@ -670,24 +746,28 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. Animated Photo Marquee */}
-      <section className="overflow-hidden border-t border-orange-200/80 bg-[#FFFAF5] py-10">
-        <div className="mx-auto mb-5 flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#E86B12]" aria-hidden="true" />
-            <h2 className="font-heading text-lg font-bold text-[#1C1917] sm:text-xl">
+      {/* 7. Animated Right-to-Left Photo Showcase */}
+      <section className="overflow-hidden border-t border-orange-200/80 bg-white py-12 sm:py-14">
+        <div className="mx-auto mb-7 flex flex-wrap items-end justify-between gap-3 px-4 max-w-7xl sm:px-6 lg:px-8">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isHi ? 'फोटो गैलरी' : 'Photo Gallery'}</span>
+            </span>
+            <h2 className="mt-2 font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
               {isHi ? 'जन-आंदोलन की तस्वीरें' : 'Moments & Photos'}
             </h2>
           </div>
           <Link
             to="/media"
-            className="text-xs font-bold text-[#E86B12] hover:underline sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-[#FFF4EB] px-4 py-2 text-xs font-bold text-[#E86B12] transition-colors hover:bg-[#E86B12] hover:text-white sm:text-sm"
           >
-            {isHi ? 'पूरी गैलरी →' : 'Full Gallery →'}
+            <span>{isHi ? 'पूरी गैलरी' : 'Full Gallery'}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="animate-marquee gap-4 px-2">
+        <div className="animate-marquee gap-5 px-2">
           {[...MARQUEE_PHOTOS, ...MARQUEE_PHOTOS].map((photo, idx) => {
             const title = isHi ? photo.titleHi : photo.titleEn;
             return (
@@ -695,31 +775,29 @@ export function HomePage() {
                 key={`${photo.src}-${idx}`}
                 type="button"
                 onClick={() => setSelectedPhoto({ src: photo.src, title })}
-                className="group relative h-44 w-64 shrink-0 overflow-hidden rounded-2xl border-2 border-white shadow-md transition-transform duration-300 hover:scale-[1.03] sm:h-52 sm:w-80"
+                className="group relative h-52 w-72 shrink-0 overflow-hidden rounded-3xl border-2 border-orange-100 bg-[#1C1917] shadow-md transition-all duration-300 hover:border-[#E86B12] sm:h-60 sm:w-88"
               >
                 <img
                   src={photo.src}
                   alt={title}
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3 text-left">
-                  <p className="text-xs font-semibold text-white">{title}</p>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4 text-left">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold text-white sm:text-sm">
+                    <span className="h-2 w-2 rounded-full bg-[#E86B12]" />
+                    <span>{title}</span>
+                  </span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-xs transition-colors group-hover:bg-[#E86B12]">
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
                 </div>
               </button>
             );
           })}
         </div>
       </section>
-
-      {/* Floating Quick Join Button */}
-      <Link
-        to="/join-us"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#E86B12] px-5 py-3 text-xs font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[#D25A08] sm:text-sm"
-      >
-        <Shield className="h-4 w-4" aria-hidden="true" />
-        <span>{isHi ? 'अभियान से जुड़ें' : 'Join Now'}</span>
-      </Link>
 
       <LightboxModal
         item={selectedPhoto}

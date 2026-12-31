@@ -1,13 +1,12 @@
-﻿import { useState } from 'react';
-import { ExternalLink, Image as ImageIcon, PlayCircle } from 'lucide-react';
+import { useState } from 'react';
+import { Image as ImageIcon, Play } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { PageHeader } from '../components/PageHeader';
-import { NoticeBanner } from '../components/NoticeBanner';
 import { LightboxModal } from '../components/LightboxModal';
 import { useLanguage } from '../context/LanguageContext';
 
 export function MediaGalleryPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isHi = lang === 'hi';
   const m = t.media;
 
   usePageMeta(m.eyebrow, m.subtitle);
@@ -15,152 +14,206 @@ export function MediaGalleryPage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedItem, setSelectedItem] = useState(null);
 
+  const allPhotos = [
+    ...m.items.filter((i) => i.imageUrl),
+    {
+      id: 'extra-1',
+      category: 'Campaign',
+      categoryLabel: isHi ? 'अभियान' : 'Campaign',
+      imageUrl: '/images/home/leadership-flag.jpg',
+      title: isHi ? 'तिरंगा व राष्ट्र गौरव' : 'National Pride & Tiranga',
+    },
+    {
+      id: 'extra-2',
+      category: 'Campaign',
+      categoryLabel: isHi ? 'अभियान' : 'Campaign',
+      imageUrl: '/images/home/leadership-rally.jpg',
+      title: isHi ? 'जन-जन का विश्वास' : 'Mass Public Rally',
+    },
+    {
+      id: 'extra-3',
+      category: 'Events',
+      categoryLabel: isHi ? 'कार्यक्रम' : 'Events',
+      imageUrl: '/images/home/viksit-vandebharat.jpg',
+      title: isHi ? 'वंदे भारत एक्सप्रेस' : 'Vande Bharat Express',
+    },
+    {
+      id: 'extra-4',
+      category: 'Events',
+      categoryLabel: isHi ? 'कार्यक्रम' : 'Events',
+      imageUrl: '/images/home/viksit-isro.jpg',
+      title: isHi ? 'इसरो अंतरिक्ष प्रक्षेपण' : 'ISRO Space Launch',
+    },
+    {
+      id: 'extra-5',
+      category: 'Campaign',
+      categoryLabel: isHi ? 'अभियान' : 'Campaign',
+      imageUrl: '/images/home/campaign-swachh.jpg',
+      title: isHi ? 'स्वच्छ भारत अभियान' : 'Swachh Bharat Abhiyan',
+    },
+    {
+      id: 'extra-6',
+      category: 'Campaign',
+      categoryLabel: isHi ? 'अभियान' : 'Campaign',
+      imageUrl: '/images/home/campaign-g20.jpg',
+      title: isHi ? 'जी-20 भारत 2023' : 'G20 India 2023',
+    },
+  ];
+
   const filteredItems =
     activeCategory === 'All'
-      ? m.items
-      : m.items.filter((item) => item.category === activeCategory);
+      ? allPhotos
+      : allPhotos.filter((item) => item.category === activeCategory);
 
   return (
-    <div>
-      <PageHeader eyebrow={m.eyebrow} title={m.title} subtitle={m.subtitle} />
-
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
-        <NoticeBanner title={m.noticeTitle}>{m.noticeBody}</NoticeBanner>
-
-        {/* Category Filters */}
-        <div
-          className="flex flex-wrap gap-1.5 sm:gap-2"
-          role="tablist"
-          aria-label="Media gallery category filters"
-        >
-          {m.categories.map((category) => {
-            const active = activeCategory === category.key;
-            return (
-              <button
-                key={category.key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(category.key)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-4 sm:text-sm ${
-                  active
-                    ? 'bg-navy-900 text-white'
-                    : 'border border-navy-900/25 bg-white text-navy-900/85 hover:bg-saffron-100'
-                }`}
-              >
-                {category.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Gallery Grid */}
-        {filteredItems.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-navy-900/25 bg-white p-10 text-center text-sm text-navy-900/75">
-            {m.emptyText}
+    <div className="bg-[#FFFAF5]">
+      {/* Hero Banner */}
+      <section className="relative flex min-h-[340px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[420px]">
+        <img
+          src="/images/gallery/gallery-campaign.jpg"
+          alt={m.title}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1C1917]/90 via-[#1C1917]/55 to-transparent" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#E86B12] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
+              <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{m.eyebrow}</span>
+            </span>
+            <h1 className="mt-4 font-heading text-3xl font-black text-white sm:text-5xl">
+              {m.title}
+            </h1>
+            <div className="mt-4 h-1.5 w-24 rounded-full bg-gradient-to-r from-[#E86B12] via-white to-[#096817]" />
+            <p className="mt-4 text-sm font-medium text-stone-200 sm:text-lg">
+              {m.subtitle}
+            </p>
           </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-            {filteredItems.map((item) => (
-              <article
-                key={item.id}
-                className="overflow-hidden rounded-xl border border-navy-900/15 bg-white shadow-xs"
-              >
-                {item.type === 'youtube-placeholder' && item.youtubeEmbedUrl ? (
-                  <div className="aspect-video w-full bg-navy-950">
-                    <iframe
-                      src={item.youtubeEmbedUrl}
-                      title={item.title}
-                      loading="lazy"
-                      className="h-full w-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                ) : item.imageUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedItem(item)}
-                    className="block aspect-video w-full overflow-hidden bg-saffron-100/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500"
-                  >
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                    />
-                  </button>
-                ) : (
-                  <div className="flex aspect-video w-full flex-col items-center justify-center bg-saffron-100/70 p-4 text-center text-navy-900/70">
-                    {item.type === 'youtube-placeholder' ? (
-                      <PlayCircle className="h-10 w-10 text-navy-800" aria-hidden="true" />
-                    ) : (
-                      <ImageIcon className="h-10 w-10 text-navy-800" aria-hidden="true" />
-                    )}
-                    <span className="mt-2 text-xs font-medium uppercase tracking-wider">
-                      {item.categoryLabel} {m.slotLabel}
-                    </span>
-                  </div>
-                )}
+        </div>
+      </section>
 
-                <div className="p-2.5 sm:p-5">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-saffron-600 sm:text-xs">
-                    {item.categoryLabel}
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
+        {/* Featured Videos Section (PM1, PM2, PM3) */}
+        <section>
+          <span className="inline-block rounded-full bg-[#FFF4EB] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+            {isHi ? 'वीडियो झलकियाँ' : 'Video Highlights'}
+          </span>
+          <h2 className="mt-2 font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
+            {isHi ? 'विशेष वीडियो संदेश' : 'Featured Video Reels'}
+          </h2>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            {[
+              {
+                src: '/videos/pm1.mp4',
+                poster: '/images/home/campaign-stage.jpg',
+                label: isHi ? 'जन-संवाद वीडियो 1' : 'Video Highlight 1',
+              },
+              {
+                src: '/videos/pm2.mp4',
+                poster: '/images/home/leadership-rally.jpg',
+                label: isHi ? 'जन-संवाद वीडियो 2' : 'Video Highlight 2',
+              },
+              {
+                src: '/videos/pm3.mp4',
+                poster: '/images/home/leadership-flag.jpg',
+                label: isHi ? 'जन-संवाद वीडियो 3' : 'Video Highlight 3',
+              },
+            ].map((vid) => (
+              <div
+                key={vid.src}
+                className="flex flex-col overflow-hidden rounded-3xl border-2 border-[#E86B12]/35 bg-[#1C1917] shadow-lg"
+              >
+                <div className="flex items-center justify-between bg-[#E86B12] px-4 py-2.5 text-xs font-bold text-white">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    <span>{vid.label}</span>
                   </span>
-                  <h2 className="mt-1 font-heading text-xs font-bold text-navy-900 sm:text-base">
-                    {item.title}
-                  </h2>
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-navy-900/75 sm:mt-2 sm:line-clamp-none sm:text-xs">
-                    {item.caption}
-                  </p>
+                  <span>PM</span>
                 </div>
-              </article>
+                <div className="aspect-[9/16] w-full bg-black">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={vid.poster}
+                    className="h-full w-full object-cover"
+                  >
+                    <source src={vid.src} type="video/mp4" />
+                  </video>
+                </div>
+              </div>
             ))}
           </div>
-        )}
+        </section>
 
-        {/* Official Video Channels Directory */}
-        <section
-          data-aos="fade-up"
-          className="rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8"
-        >
-          <h2 className="font-heading text-xl font-bold text-navy-900 sm:text-2xl">
-            {t.mediaExtra.videoDirectoryHeading}
-          </h2>
-          <p className="mt-1.5 text-sm text-navy-900/75">
-            {t.mediaExtra.videoDirectorySubheading}
-          </p>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            {t.mediaExtra.channels.map((ch) => (
-              <a
-                key={ch.url}
-                href={ch.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-4 rounded-xl border border-navy-900/15 bg-saffron-100/50 p-5 transition-colors hover:border-[#001489] hover:bg-white"
+        {/* Photo Gallery with Category Filters */}
+        <section>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
+              {isHi ? 'फ़ोटो गैलरी' : 'Photo Gallery'}
+            </h2>
+            <div
+              className="flex flex-wrap gap-2"
+              role="tablist"
+              aria-label="Media gallery category filters"
+            >
+              {m.categories
+                .filter((cat) => cat.key !== 'Videos')
+                .map((category) => {
+                  const active = activeCategory === category.key;
+                  return (
+                    <button
+                      key={category.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveCategory(category.key)}
+                      className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                        active
+                          ? 'bg-[#E86B12] text-white shadow-sm'
+                          : 'border border-orange-200 bg-white text-[#1C1917] hover:bg-[#FFF4EB]'
+                      }`}
+                    >
+                      {category.label}
+                    </button>
+                  );
+                })}
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {filteredItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() =>
+                  setSelectedItem({ src: item.imageUrl, title: item.title })
+                }
+                className="card-3d group relative aspect-[4/3] overflow-hidden rounded-2xl border border-orange-200/80 bg-[#1C1917] text-left shadow-md"
               >
-                <div>
-                  <h3 className="font-heading text-base font-bold text-navy-900 group-hover:text-saffron-600">
-                    {ch.name}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-navy-900/75">
-                    {ch.desc}
+                <img
+                  src={item.imageUrl}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-3 text-white">
+                  <span className="inline-block rounded-full bg-[#096817] px-2 py-0.5 text-[10px] font-bold">
+                    {item.categoryLabel}
+                  </span>
+                  <p className="mt-1 line-clamp-1 text-xs font-bold sm:text-sm">
+                    {item.title}
                   </p>
                 </div>
-                <ExternalLink
-                  className="mt-1 h-4 w-4 shrink-0 text-white/70 group-hover:text-navy-900"
-                  aria-hidden="true"
-                />
-              </a>
+              </button>
             ))}
           </div>
         </section>
       </div>
 
-      <LightboxModal
-        item={selectedItem}
-        onClose={() => setSelectedItem(null)}
-      />
+      <LightboxModal item={selectedItem} onClose={() => setSelectedItem(null)} />
     </div>
   );
 }

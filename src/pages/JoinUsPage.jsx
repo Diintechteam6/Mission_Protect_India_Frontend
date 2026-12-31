@@ -129,13 +129,38 @@ export function JoinUsPage() {
     'w-full rounded-xl border border-navy-900/15 bg-saffron-100/50/70 py-2.5 pl-10 pr-3.5 text-sm text-navy-900 placeholder:text-white/70 transition-all focus:border-[#E86B12] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86B12]/20';
 
   return (
-    <div>
-      <PageHeader eyebrow={f.eyebrow} title={f.title} subtitle={f.subtitle} />
+    <div className="bg-[#FFFAF5]">
+      <section className="relative flex min-h-[300px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[360px]">
+        <img
+          src="/images/about/intro-modi.jpg"
+          alt={f.title}
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1C1917]/90 via-[#1C1917]/60 to-transparent" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <span className="inline-block rounded-full bg-[#096817] px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">
+            {f.eyebrow}
+          </span>
+          <h1 className="mt-3 font-heading text-3xl font-black text-white sm:text-5xl">
+            {f.title}
+          </h1>
+          <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-[#E86B12] via-white to-[#096817]" />
+          <p className="mt-3 max-w-xl text-sm text-stone-200 sm:text-base">{f.subtitle}</p>
+        </div>
+      </section>
 
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left Institutional Info Sidebar */}
           <aside className="space-y-6 lg:col-span-4">
+            <div className="overflow-hidden rounded-2xl border-2 border-white shadow-md">
+              <img
+                src="/images/about/mission-youth.jpg"
+                alt={f.title}
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover object-top"
+              />
+            </div>
             <div
               data-aos="fade-up"
               className="overflow-hidden rounded-2xl border border-orange-300/40 bg-gradient-to-br from-[#E86B12] via-[#E86B12] to-[#E86B12] text-white shadow-lg"

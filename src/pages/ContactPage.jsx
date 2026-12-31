@@ -11,8 +11,6 @@ import {
   User,
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { PageHeader } from '../components/PageHeader';
-import { NoticeBanner } from '../components/NoticeBanner';
 import { API_BASE_URL, siteConfig } from '../data/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -26,7 +24,7 @@ const INITIAL_CONTACT = {
 };
 
 export function ContactPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const c = t.contactPage;
 
   usePageMeta(c.eyebrow, c.subtitle);
@@ -107,12 +105,37 @@ export function ContactPage() {
     'w-full rounded-xl border border-navy-900/15 bg-saffron-100/50/70 py-2.5 pl-10 pr-3.5 text-sm text-navy-900 placeholder:text-white/70 transition-all focus:border-[#E86B12] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86B12]/20';
 
   return (
-    <div>
-      <PageHeader eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+    <div className="bg-[#FFFAF5]">
+      <section className="relative flex min-h-[300px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[360px]">
+        <img
+          src="/images/home/campaign-stage.jpg"
+          alt={c.title}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1C1917]/90 via-[#1C1917]/60 to-transparent" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <span className="inline-block rounded-full bg-[#E86B12] px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">
+            {c.eyebrow}
+          </span>
+          <h1 className="mt-3 font-heading text-3xl font-black text-white sm:text-5xl">
+            {c.title}
+          </h1>
+          <div className="mt-3 h-1.5 w-20 rounded-full bg-gradient-to-r from-[#E86B12] via-white to-[#096817]" />
+          <p className="mt-3 max-w-xl text-sm text-stone-200 sm:text-base">{c.subtitle}</p>
+        </div>
+      </section>
 
       <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Sidebar */}
         <aside className="space-y-6 lg:col-span-5">
+          <div className="overflow-hidden rounded-2xl border-2 border-white shadow-md">
+            <img
+              src="/images/campaign/abhiyan-doorstep.jpg"
+              alt={c.title}
+              loading="lazy"
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
           <div
             data-aos="fade-up"
             className="overflow-hidden rounded-2xl border border-orange-300/40 bg-gradient-to-br from-[#E86B12] via-[#E86B12] to-[#E86B12] text-white shadow-lg"
@@ -140,7 +163,7 @@ export function ContactPage() {
                           {siteConfig.contact.email}
                         </a>
                       ) : (
-                        siteConfig.contact.emailPlaceholder
+                        <span>{lang === 'hi' ? 'फॉर्म के माध्यम से संपर्क करें' : 'Contact via message form'}</span>
                       )}
                     </p>
                   </div>
@@ -162,41 +185,12 @@ export function ContactPage() {
                           {siteConfig.contact.phone}
                         </a>
                       ) : (
-                        siteConfig.contact.phonePlaceholder
+                        <span>{lang === 'hi' ? 'नई दिल्ली, भारत' : 'New Delhi, India'}</span>
                       )}
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <NoticeBanner title={c.locationTitle}>{c.locationNotice}</NoticeBanner>
-
-          <div
-            data-aos="fade-up"
-            className="rounded-2xl border border-navy-900/15 bg-white p-6 shadow-xs"
-          >
-            <h2 className="font-heading text-lg font-bold text-navy-900">
-              {t.contactExtra.routingHeading}
-            </h2>
-            <div className="mt-4 space-y-2.5">
-              {t.contactExtra.routes.map((r) => (
-                <button
-                  key={r.title}
-                  type="button"
-                  onClick={() => {
-                    setFormData((prev) => ({ ...prev, subject: r.title }));
-                    if (errors.subject) {
-                      setErrors((prev) => ({ ...prev, subject: '' }));
-                    }
-                  }}
-                  className="block w-full rounded-xl border border-navy-900/15 bg-saffron-100/50/70 p-3.5 text-left transition-colors hover:border-[#001489] hover:bg-white"
-                >
-                  <p className="text-xs font-bold text-navy-900">{r.title}</p>
-                  <p className="mt-1 text-xs text-navy-900/75">{r.desc}</p>
-                </button>
-              ))}
             </div>
           </div>
         </aside>
@@ -377,7 +371,7 @@ export function ContactPage() {
                 </label>
                 <div className="relative mt-1.5">
                   <MessageSquare
-                    className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
+                    className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-stone-400"
                     aria-hidden="true"
                   />
                   <textarea
@@ -408,6 +402,33 @@ export function ContactPage() {
                 {status.type === 'loading' ? c.submittingBtn : c.submitBtn}
               </button>
             </form>
+          </div>
+        </div>
+
+        {/* Full-Width 3-Column Message Categories */}
+        <div className="lg:col-span-12">
+          <div className="rounded-2xl border border-orange-200/80 bg-white p-6 shadow-xs">
+            <h2 className="font-heading text-lg font-bold text-[#1C1917]">
+              {t.contactExtra.routingHeading}
+            </h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {t.contactExtra.routes.map((r) => (
+                <button
+                  key={r.title}
+                  type="button"
+                  onClick={() => {
+                    setFormData((prev) => ({ ...prev, subject: r.title }));
+                    if (errors.subject) {
+                      setErrors((prev) => ({ ...prev, subject: '' }));
+                    }
+                  }}
+                  className="block w-full rounded-xl border border-orange-200/80 bg-[#FFFAF5] p-4 text-left transition-colors hover:border-[#E86B12] hover:bg-[#FFF4EB]"
+                >
+                  <p className="text-sm font-bold text-[#1C1917]">{r.title}</p>
+                  <p className="mt-1 text-xs text-stone-600">{r.desc}</p>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
