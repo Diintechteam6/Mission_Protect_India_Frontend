@@ -17,15 +17,15 @@ export function MpiHeroEmblem() {
         <defs>
           <linearGradient id="saffronGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#FF9933" />
-            <stop offset="100%" stopColor="#D96B00" />
+            <stop offset="100%" stopColor="#E86B12" />
           </linearGradient>
           <linearGradient id="navyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#13315C" />
-            <stop offset="100%" stopColor="#08172C" />
+            <stop offset="0%" stopColor="#001489" />
+            <stop offset="100%" stopColor="#07134A" />
           </linearGradient>
           <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#15803D" />
-            <stop offset="100%" stopColor="#138808" />
+            <stop offset="0%" stopColor="#096817" />
+            <stop offset="100%" stopColor="#096817" />
           </linearGradient>
         </defs>
 
@@ -43,9 +43,9 @@ export function MpiHeroEmblem() {
         />
 
         {/* Top Chakra-inspired Crest */}
-        <circle cx="210" cy="54" r="22" fill="#FFFFFF" stroke="#0B1F3A" strokeWidth="2.5" />
-        <circle cx="210" cy="54" r="14" fill="none" stroke="#1D447D" strokeWidth="1.5" />
-        <circle cx="210" cy="54" r="3.5" fill="#0B1F3A" />
+        <circle cx="210" cy="54" r="22" fill="#FFFFFF" stroke="#001489" strokeWidth="2.5" />
+        <circle cx="210" cy="54" r="14" fill="none" stroke="#001489" strokeWidth="1.5" />
+        <circle cx="210" cy="54" r="3.5" fill="#001489" />
         {Array.from({ length: 12 }).map((_, i) => {
           const angle = (i * 30 * Math.PI) / 180;
           const x2 = 210 + Math.cos(angle) * 14;
@@ -57,7 +57,7 @@ export function MpiHeroEmblem() {
               y1="54"
               x2={x2}
               y2={y2}
-              stroke="#1D447D"
+              stroke="#001489"
               strokeWidth="1.2"
             />
           );
@@ -88,10 +88,10 @@ export function MpiHeroEmblem() {
         {/* Tricolor bands inside shield */}
         <path d="M152 170 H268" stroke="#FF9933" strokeWidth="7" strokeLinecap="round" />
         <path d="M152 192 H268" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
-        <path d="M152 214 H268" stroke="#138808" strokeWidth="7" strokeLinecap="round" />
+        <path d="M152 214 H268" stroke="#096817" strokeWidth="7" strokeLinecap="round" />
 
         {/* Central Chakra Emblem */}
-        <circle cx="210" cy="192" r="15" fill="#0B1F3A" stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx="210" cy="192" r="15" fill="#001489" stroke="#FFFFFF" strokeWidth="2" />
         <circle cx="210" cy="192" r="5" fill="#FF9933" />
 
         {/* Shield Motto */}
@@ -137,7 +137,7 @@ export function MpiHeroEmblem() {
         />
 
         {/* Bottom Banner */}
-        <rect x="64" y="338" width="292" height="44" rx="22" fill="#0B1F3A" />
+        <rect x="64" y="338" width="292" height="44" rx="22" fill="#001489" />
         <rect
           x="67"
           y="341"
@@ -145,7 +145,7 @@ export function MpiHeroEmblem() {
           height="38"
           rx="19"
           fill="none"
-          stroke="#F28500"
+          stroke="#E86B12"
           strokeWidth="1.5"
         />
         <text
@@ -176,7 +176,7 @@ export function MpiHeroEmblem() {
           x="210"
           y="405"
           textAnchor="middle"
-          fill="#0B1F3A"
+          fill="#001489"
           fontSize="10"
           fontWeight="700"
           letterSpacing="0.8"

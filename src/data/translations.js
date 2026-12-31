@@ -1,6 +1,6 @@
 export const translations = {
   en: {
-    brandName: 'MISSION PROTECT INDIA',
+    brandName: 'Modi Ansh',
     nav: {
       '/': 'Home',
       '/#pillars': 'Core Mission Pillars',
@@ -595,7 +595,7 @@ export const translations = {
     },
   },
   hi: {
-    brandName: 'मिशन प्रोटेक्ट इंडिया',
+    brandName: 'मोदी अंश',
     nav: {
       '/': 'मुख्य पृष्ठ',
       '/#pillars': 'मुख्य मिशन स्तंभ',

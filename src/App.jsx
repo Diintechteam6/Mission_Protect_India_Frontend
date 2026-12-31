@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { Layout } from './components/Layout';
+import { Preloader } from './components/Preloader';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { CampaignsPage } from './pages/CampaignsPage';
@@ -18,6 +19,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 export default function App() {
   return (
     <LanguageProvider>
+      <Preloader />
       <BrowserRouter>
         <Layout>
           <Routes>

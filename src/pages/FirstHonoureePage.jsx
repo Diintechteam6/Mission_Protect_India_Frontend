@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+﻿import { ExternalLink } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { PageHeader } from '../components/PageHeader';
 import { NoticeBanner } from '../components/NoticeBanner';
@@ -41,7 +41,7 @@ export function FirstHonoureePage() {
               <h2 className="mt-2 font-heading text-xl font-bold text-navy-900">
                 {h.perspectiveHeading}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-800 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-navy-950 sm:text-base">
                 {h.mpiRationale}
               </p>
             </div>
@@ -49,25 +49,25 @@ export function FirstHonoureePage() {
         </section>
 
         {/* Visually distinct Factual Public Record block */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+        <section className="rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8">
           <span className="text-xs font-bold uppercase tracking-wider text-india-green">
             {h.factualEyebrow}
           </span>
           <h2 className="mt-2 font-heading text-2xl font-bold text-navy-900">
             {h.factualHeading}
           </h2>
-          <p className="mt-2 text-sm text-slate-600">{h.factualSubheading}</p>
+          <p className="mt-2 text-sm text-navy-900/75">{h.factualSubheading}</p>
 
           <div className="mt-6 space-y-5">
             {h.factualHighlights.map((item) => (
               <article
                 key={item.topic}
-                className="rounded-lg border border-slate-200 bg-slate-50 p-5"
+                className="rounded-lg border border-navy-900/15 bg-saffron-100/50 p-5"
               >
                 <h3 className="font-heading text-lg font-bold text-navy-900">
                   {item.topic}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                <p className="mt-2 text-sm leading-relaxed text-navy-900/85">
                   {item.summary}
                 </p>
                 <div className="mt-3">
@@ -89,7 +89,7 @@ export function FirstHonoureePage() {
         {/* Transparency Comparison Matrix */}
         <section
           data-aos="fade-up"
-          className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
+          className="rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8"
         >
           <h2 className="font-heading text-xl font-bold text-navy-900 sm:text-2xl">
             {t.honoureeExtra.comparisonHeading}
@@ -98,14 +98,14 @@ export function FirstHonoureePage() {
             {t.honoureeExtra.rows.map((row) => (
               <div
                 key={row.aspect}
-                className="grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 md:grid-cols-3"
+                className="grid gap-4 rounded-lg border border-navy-900/15 bg-saffron-100/50 p-4 md:grid-cols-3"
               >
                 <p className="text-sm font-bold text-navy-900">{row.aspect}</p>
-                <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
+                <p className="text-xs leading-relaxed text-navy-900/85 sm:text-sm">
                   <span className="font-semibold text-india-green">Record: </span>
                   {row.factual}
                 </p>
-                <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
+                <p className="text-xs leading-relaxed text-navy-900/85 sm:text-sm">
                   <span className="font-semibold text-saffron-600">MPI View: </span>
                   {row.viewpoint}
                 </p>

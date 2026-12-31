@@ -2,7 +2,7 @@ export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
 export const siteConfig = {
-  brandName: 'MISSION PROTECT INDIA',
+  brandName: 'Modi Ansh',
   shortName: 'MPI',
   taglineHi: 'राष्ट्र प्रथम | सुरक्षा सर्वोपरि',
   taglineEn: 'A National Initiative for Security, Unity, Justice & Development',

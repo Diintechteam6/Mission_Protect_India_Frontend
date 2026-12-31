@@ -24,19 +24,19 @@ export function ActivitiesPage() {
             {a.past.map((event) => (
               <article
                 key={event.id}
-                className="rounded-xl border border-dashed border-slate-300 bg-white p-6"
+                className="rounded-xl border border-dashed border-navy-900/25 bg-white p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-saffron-600">
                     {event.type}
                   </span>
-                  <span className="text-xs text-slate-500">{event.date}</span>
+                  <span className="text-xs text-navy-900/70">{event.date}</span>
                 </div>
                 <h3 className="mt-2 font-heading text-lg font-bold text-navy-900">
                   {event.title}
                 </h3>
-                <p className="mt-2 text-sm text-slate-600">{event.description}</p>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-sm text-navy-900/75">{event.description}</p>
+                <p className="mt-2 text-xs text-navy-900/70">
                   {a.locationLabel} {event.location}
                 </p>
               </article>
@@ -47,7 +47,7 @@ export function ActivitiesPage() {
         {/* Three-Phase Strategic Roadmap */}
         <section
           data-aos="fade-up"
-          className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
+          className="rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8"
         >
           <h2 className="font-heading text-2xl font-bold text-navy-900">
             {t.activitiesExtra.roadmapHeading}
@@ -56,15 +56,15 @@ export function ActivitiesPage() {
             {t.activitiesExtra.phases.map((p) => (
               <div
                 key={p.phase}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-5"
+                className="rounded-xl border border-navy-900/15 bg-saffron-100/50 p-5"
               >
-                <span className="inline-block rounded bg-[#0B1F3A] px-2.5 py-0.5 text-xs font-bold text-white">
+                <span className="inline-block rounded bg-[#E86B12] px-2.5 py-0.5 text-xs font-bold text-white">
                   {p.phase}
                 </span>
                 <h3 className="mt-3 font-heading text-base font-bold text-navy-900">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-navy-900/75 sm:text-sm">
                   {p.desc}
                 </p>
               </div>

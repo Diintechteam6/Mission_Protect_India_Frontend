@@ -7,7 +7,7 @@ const LanguageContext = createContext(null);
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
     const saved = localStorage.getItem('mpi_lang');
-    return saved === 'hi' ? 'hi' : 'en';
+    return saved === 'en' ? 'en' : 'hi';
   });
 
   useEffect(() => {

@@ -126,7 +126,7 @@ export function JoinUsPage() {
   }
 
   const inputBaseClass =
-    'w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-3.5 text-sm text-navy-900 placeholder:text-slate-400 transition-all focus:border-[#0B1F3A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/15';
+    'w-full rounded-xl border border-navy-900/15 bg-saffron-100/50/70 py-2.5 pl-10 pr-3.5 text-sm text-navy-900 placeholder:text-white/70 transition-all focus:border-[#E86B12] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86B12]/20';
 
   return (
     <div>
@@ -138,11 +138,11 @@ export function JoinUsPage() {
           <aside className="space-y-6 lg:col-span-4">
             <div
               data-aos="fade-up"
-              className="overflow-hidden rounded-2xl border border-navy-800 bg-[#0B1F3A] text-white shadow-lg"
+              className="overflow-hidden rounded-2xl border border-orange-300/40 bg-gradient-to-br from-[#E86B12] via-[#E86B12] to-[#E86B12] text-white shadow-lg"
             >
-              <div className="h-1.5 w-full bg-gradient-to-r from-[#E48200] via-white to-[#138808]" />
+              <div className="h-1.5 w-full bg-gradient-to-r from-white via-[#096817] to-white" />
               <div className="p-6 sm:p-7">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#FDBA74]">
+                <p className="text-xs font-bold uppercase tracking-wider text-orange-100">
                   {t.brandName}
                 </p>
                 <h2 className="mt-2 font-heading text-xl font-bold">
@@ -150,7 +150,7 @@ export function JoinUsPage() {
                     ? 'सहभागिता के माध्यम'
                     : 'Ways You Can Contribute'}
                 </h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                <p className="mt-2 text-xs leading-relaxed text-white/80">
                   {lang === 'hi'
                     ? 'अपनी रुचि और क्षमता के अनुसार मिशन प्रोटेक्ट इंडिया की राष्ट्रीय पहल से जुड़ें।'
                     : 'Choose how you would like to engage with Mission Protect India’s civic and ideological initiatives.'}
@@ -162,7 +162,7 @@ export function JoinUsPage() {
                       key={value}
                       className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-slate-100"
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E48200] text-white">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#E86B12]">
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                       <span>{f.interests[value]}</span>
@@ -170,13 +170,13 @@ export function JoinUsPage() {
                   ))}
                 </ul>
 
-                <div className="mt-6 rounded-xl border border-white/15 bg-navy-950/60 p-4">
+                <div className="mt-6 rounded-xl border border-white/20 bg-black/20 p-4">
                   <div className="flex items-start gap-2.5">
                     <ShieldCheck
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#096817]"
                       aria-hidden="true"
                     />
-                    <p className="text-[11px] leading-relaxed text-slate-300">
+                    <p className="text-[11px] leading-relaxed text-white/80">
                       {lang === 'hi'
                         ? 'आपकी व्यक्तिगत जानकारी पूर्णतः गोपनीय रखी जाती है और कभी सार्वजनिक नहीं की जाती।'
                         : 'Your personal details are kept strictly confidential and are never exposed publicly.'}
@@ -191,13 +191,13 @@ export function JoinUsPage() {
           <div
             data-aos="fade-up"
             data-aos-delay="100"
-            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg lg:col-span-8"
+            className="overflow-hidden rounded-2xl border border-navy-900/15 bg-white shadow-lg lg:col-span-8"
           >
-            <div className="border-b border-slate-100 bg-slate-50/70 px-6 py-4 sm:px-8">
+            <div className="border-b border-navy-900/10 bg-saffron-100/50/70 px-6 py-4 sm:px-8">
               <h2 className="font-heading text-lg font-bold text-navy-900">
                 {f.title}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">{f.subtitle}</p>
+              <p className="mt-0.5 text-xs text-navy-900/70">{f.subtitle}</p>
             </div>
 
             <div className="p-6 sm:p-8">
@@ -211,7 +211,7 @@ export function JoinUsPage() {
                     <div>
                       <p className="font-semibold">{status.message}</p>
                       {status.referenceId && (
-                        <p className="mt-1 text-xs text-slate-700">
+                        <p className="mt-1 text-xs text-navy-900/85">
                           {f.referenceLabel} <code>{status.referenceId}</code>
                         </p>
                       )}
@@ -222,11 +222,11 @@ export function JoinUsPage() {
 
               {status.type === 'error' && (
                 <div
-                  className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900"
+                  className="mb-6 rounded-xl border border-saffron-600 bg-saffron-100 p-4 text-sm text-red-900"
                   role="alert"
                 >
                   <div className="flex items-start gap-3">
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700" />
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-saffron-600" />
                     <p>{status.message}</p>
                   </div>
                 </div>
@@ -249,7 +249,7 @@ export function JoinUsPage() {
                 {/* Contribution Type Visual Selector */}
                 <div>
                   <span className="block text-xs font-semibold uppercase tracking-wider text-navy-900">
-                    {f.interestType} <span className="text-red-600">*</span>
+                    {f.interestType} <span className="text-saffron-600">*</span>
                   </span>
                   <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                     {CONTRIBUTION_OPTIONS.map(({ value, icon: Icon }) => {
@@ -263,13 +263,13 @@ export function JoinUsPage() {
                           }
                           className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 text-center text-xs font-semibold transition-all ${
                             selected
-                              ? 'border-[#0B1F3A] bg-[#0B1F3A] text-white shadow-sm'
-                              : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+                              ? 'border-[#E86B12] bg-[#E86B12] text-white shadow-sm'
+                              : 'border-navy-900/15 bg-saffron-100/50/70 text-navy-900/85 hover:border-navy-900/25 hover:bg-saffron-100'
                           }`}
                         >
                           <Icon
                             className={`h-4 w-4 ${
-                              selected ? 'text-[#E48200]' : 'text-slate-500'
+                              selected ? 'text-white' : 'text-navy-900/70'
                             }`}
                             aria-hidden="true"
                           />
@@ -286,11 +286,11 @@ export function JoinUsPage() {
                     htmlFor="fullName"
                     className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                   >
-                    {f.fullName} <span className="text-red-600">*</span>
+                    {f.fullName} <span className="text-saffron-600">*</span>
                   </label>
                   <div className="relative mt-1.5">
                     <User
-                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                       aria-hidden="true"
                     />
                     <input
@@ -304,7 +304,7 @@ export function JoinUsPage() {
                     />
                   </div>
                   {errors.fullName && (
-                    <p className="mt-1 text-xs text-red-600">{errors.fullName}</p>
+                    <p className="mt-1 text-xs text-saffron-600">{errors.fullName}</p>
                   )}
                 </div>
 
@@ -315,11 +315,11 @@ export function JoinUsPage() {
                       htmlFor="city"
                       className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                     >
-                      {f.city} <span className="text-red-600">*</span>
+                      {f.city} <span className="text-saffron-600">*</span>
                     </label>
                     <div className="relative mt-1.5">
                       <MapPin
-                        className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                        className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                         aria-hidden="true"
                       />
                       <input
@@ -333,7 +333,7 @@ export function JoinUsPage() {
                       />
                     </div>
                     {errors.city && (
-                      <p className="mt-1 text-xs text-red-600">{errors.city}</p>
+                      <p className="mt-1 text-xs text-saffron-600">{errors.city}</p>
                     )}
                   </div>
 
@@ -342,11 +342,11 @@ export function JoinUsPage() {
                       htmlFor="state"
                       className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                     >
-                      {f.state} <span className="text-red-600">*</span>
+                      {f.state} <span className="text-saffron-600">*</span>
                     </label>
                     <div className="relative mt-1.5">
                       <MapPin
-                        className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                        className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                         aria-hidden="true"
                       />
                       <input
@@ -360,7 +360,7 @@ export function JoinUsPage() {
                       />
                     </div>
                     {errors.state && (
-                      <p className="mt-1 text-xs text-red-600">{errors.state}</p>
+                      <p className="mt-1 text-xs text-saffron-600">{errors.state}</p>
                     )}
                   </div>
                 </div>
@@ -372,11 +372,11 @@ export function JoinUsPage() {
                       htmlFor="mobile"
                       className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                     >
-                      {f.mobile} <span className="text-red-600">*</span>
+                      {f.mobile} <span className="text-saffron-600">*</span>
                     </label>
                     <div className="relative mt-1.5">
                       <Phone
-                        className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                        className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                         aria-hidden="true"
                       />
                       <input
@@ -391,7 +391,7 @@ export function JoinUsPage() {
                       />
                     </div>
                     {errors.mobile && (
-                      <p className="mt-1 text-xs text-red-600">{errors.mobile}</p>
+                      <p className="mt-1 text-xs text-saffron-600">{errors.mobile}</p>
                     )}
                   </div>
 
@@ -400,11 +400,11 @@ export function JoinUsPage() {
                       htmlFor="email"
                       className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                     >
-                      {f.email} <span className="text-red-600">*</span>
+                      {f.email} <span className="text-saffron-600">*</span>
                     </label>
                     <div className="relative mt-1.5">
                       <Mail
-                        className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                        className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                         aria-hidden="true"
                       />
                       <input
@@ -418,7 +418,7 @@ export function JoinUsPage() {
                       />
                     </div>
                     {errors.email && (
-                      <p className="mt-1 text-xs text-red-600">{errors.email}</p>
+                      <p className="mt-1 text-xs text-saffron-600">{errors.email}</p>
                     )}
                   </div>
                 </div>
@@ -433,7 +433,7 @@ export function JoinUsPage() {
                   </label>
                   <div className="relative mt-1.5">
                     <Briefcase
-                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                       aria-hidden="true"
                     />
                     <input
@@ -457,7 +457,7 @@ export function JoinUsPage() {
                   </label>
                   <div className="relative mt-1.5">
                     <MessageSquare
-                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                       aria-hidden="true"
                     />
                     <textarea
@@ -473,7 +473,7 @@ export function JoinUsPage() {
                 </div>
 
                 {/* Consent Box */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div className="rounded-xl border border-navy-900/15 bg-saffron-100/50 p-4">
                   <div className="flex items-start gap-3">
                     <input
                       id="consentGiven"
@@ -481,35 +481,35 @@ export function JoinUsPage() {
                       type="checkbox"
                       checked={formData.consentGiven}
                       onChange={handleChange}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0B1F3A] focus:ring-[#0B1F3A]"
+                      className="mt-1 h-4 w-4 rounded border-navy-900/25 text-[#001489] focus:ring-[#001489]"
                     />
                     <label
                       htmlFor="consentGiven"
-                      className="text-xs leading-relaxed text-slate-700"
+                      className="text-xs leading-relaxed text-navy-900/85"
                     >
                       <Lock
-                        className="mr-1 inline h-3.5 w-3.5 text-[#0B1F3A]"
+                        className="mr-1 inline h-3.5 w-3.5 text-[#001489]"
                         aria-hidden="true"
                       />
                       {f.consentPrefix}{' '}
                       <Link
                         to="/privacy-policy"
-                        className="font-semibold text-[#0B1F3A] underline"
+                        className="font-semibold text-[#001489] underline"
                       >
                         {f.privacyLinkText}
                       </Link>
-                      . <span className="text-red-600">*</span>
+                      . <span className="text-saffron-600">*</span>
                     </label>
                   </div>
                   {errors.consentGiven && (
-                    <p className="mt-2 text-xs text-red-600">{errors.consentGiven}</p>
+                    <p className="mt-2 text-xs text-saffron-600">{errors.consentGiven}</p>
                   )}
                 </div>
 
                 <button
                   type="submit"
                   disabled={status.type === 'loading'}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E48200] to-[#F59E0B] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#E48200]/20 transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E86B12] to-[#E86B12] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#E86B12]/25 transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-60"
                 >
                   {status.type === 'loading' && (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

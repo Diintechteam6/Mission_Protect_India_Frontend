@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react';
+﻿import { CheckCircle2 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { PageHeader } from '../components/PageHeader';
 import { NoticeBanner } from '../components/NoticeBanner';
@@ -16,11 +16,11 @@ export function AboutPage() {
       <PageHeader eyebrow={a.eyebrow} title={a.title} subtitle={a.subtitle} />
 
       <div className="mx-auto max-w-5xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
-        <section id="objectives" className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+        <section id="objectives" className="scroll-mt-24 rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8">
           <h2 className="font-heading text-2xl font-bold text-navy-900">
             {a.whoWeAre}
           </h2>
-          <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
+          <div className="mt-4 space-y-4 text-base leading-relaxed text-navy-900/85">
             {a.introParagraphs.map((para) => (
               <p key={para}>{para}</p>
             ))}
@@ -38,21 +38,21 @@ export function AboutPage() {
               {a.ourVision}
             </span>
             <h2 className="mt-2 font-heading text-xl font-bold">{a.visionHeading}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-200">{a.vision}</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/90">{a.vision}</p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8">
             <span className="text-xs font-semibold uppercase tracking-wider text-india-green">
               {a.ourMission}
             </span>
             <h2 className="mt-2 font-heading text-xl font-bold text-navy-900">
               {a.missionHeading}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700">{a.mission}</p>
+            <p className="mt-3 text-sm leading-relaxed text-navy-900/85">{a.mission}</p>
           </div>
         </section>
 
-        <section id="objectives" className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+        <section id="objectives" className="scroll-mt-24 rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8">
           <h2 className="font-heading text-2xl font-bold text-navy-900">
             {a.objectivesHeading}
           </h2>
@@ -63,7 +63,7 @@ export function AboutPage() {
                   className="mt-0.5 h-5 w-5 shrink-0 text-india-green"
                   aria-hidden="true"
                 />
-                <span className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                <span className="text-sm leading-relaxed text-navy-900/85 sm:text-base">
                   {objective}
                 </span>
               </li>
@@ -75,7 +75,7 @@ export function AboutPage() {
           <h2 className="font-heading text-2xl font-bold text-navy-900">
             {a.resolveHeading}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-800">
+          <p className="mt-3 text-base leading-relaxed text-navy-950">
             {a.resolveText}
           </p>
         </section>
@@ -88,12 +88,12 @@ export function AboutPage() {
             {t.aboutExtra.values.map((val) => (
               <div
                 key={val.title}
-                className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
+                className="rounded-xl border border-navy-900/15 bg-white p-6 shadow-xs"
               >
                 <h3 className="font-heading text-lg font-bold text-navy-900">
                   {val.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-navy-900/75">
                   {val.desc}
                 </p>
               </div>

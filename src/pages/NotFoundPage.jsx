@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -16,7 +16,7 @@ export function NotFoundPage() {
       <h1 className="mt-3 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
         {n.title}
       </h1>
-      <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+      <p className="mt-3 text-sm leading-relaxed text-navy-900/75 sm:text-base">
         {n.message}
       </p>
       <Link

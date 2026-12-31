@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, FileText, Image as ImageIcon } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -31,32 +31,32 @@ export function CampaignsPage() {
           {c.viewpointNotice}
         </NoticeBanner>
 
-        <section id="timeline" className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+        <section id="timeline" className="scroll-mt-24 rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8">
           <h2 className="font-heading text-2xl font-bold text-navy-900">
             {c.overviewHeading}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-700">
+          <p className="mt-3 text-base leading-relaxed text-navy-900/85">
             {c.overview}
           </p>
 
           <h3 className="mt-6 font-heading text-lg font-bold text-navy-900">
             {c.objectivesHeading}
           </h3>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-navy-900/85 sm:text-base">
             {c.statedObjectives.map((obj) => (
               <li key={obj}>{obj}</li>
             ))}
           </ul>
         </section>
 
-        <section id="timeline" className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+        <section id="timeline" className="scroll-mt-24 rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
             <Calendar className="h-5 w-5 text-saffron-600" aria-hidden="true" />
             <h2 className="font-heading text-2xl font-bold text-navy-900">
               {c.timelineHeading}
             </h2>
           </div>
-          <p className="mt-2 text-sm text-slate-600">{c.timelineNote}</p>
+          <p className="mt-2 text-sm text-navy-900/75">{c.timelineNote}</p>
           <div className="mt-6 space-y-5 border-l-2 border-navy-800 pl-5">
             {c.timelinePlaceholders.map((item) => (
               <div key={item.period} className="relative">
@@ -66,7 +66,7 @@ export function CampaignsPage() {
                 <h3 className="mt-1 font-heading text-lg font-bold text-navy-900">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-sm text-slate-600">{item.detail}</p>
+                <p className="mt-1 text-sm text-navy-900/75">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -75,7 +75,7 @@ export function CampaignsPage() {
         <section
           id="materials"
           data-aos="fade-up"
-          className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
+          className="scroll-mt-24 rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8"
         >
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-heading text-2xl font-bold text-navy-900">
@@ -96,7 +96,7 @@ export function CampaignsPage() {
                 onClick={() => setSelectedPhoto(photo)}
                 data-aos="fade-up"
                 data-aos-delay={idx * 70}
-                className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500"
+                className="overflow-hidden rounded-lg border border-navy-900/15 bg-saffron-100/50 text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500"
               >
                 <img
                   src={photo.src}
@@ -111,14 +111,14 @@ export function CampaignsPage() {
             {c.materialsPlaceholders.map((mat, idx) => (
               <div
                 key={mat.title}
-                className={`rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3.5 sm:p-4 ${
+                className={`rounded-lg border border-dashed border-navy-900/25 bg-saffron-100/50 p-3.5 sm:p-4 ${
                   idx === c.materialsPlaceholders.length - 1 &&
                   c.materialsPlaceholders.length % 2 === 1
                     ? 'col-span-2 lg:col-span-1'
                     : ''
                 }`}
               >
-                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 sm:text-xs">
+                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-navy-900/70 sm:text-xs">
                   {idx === 0 ? (
                     <ImageIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   ) : (
@@ -129,7 +129,7 @@ export function CampaignsPage() {
                 <p className="mt-2 text-xs font-semibold text-navy-900 sm:text-sm">
                   {mat.title}
                 </p>
-                <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
+                <p className="mt-1 text-[11px] text-navy-900/70 sm:text-xs">
                   {mat.status}
                 </p>
               </div>
@@ -138,7 +138,7 @@ export function CampaignsPage() {
         </section>
         <section
           data-aos="fade-up"
-          className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
+          className="rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8"
         >
           <h2 className="font-heading text-2xl font-bold text-navy-900">
             {t.campaignsExtra.methodologyHeading}
@@ -147,12 +147,12 @@ export function CampaignsPage() {
             {t.campaignsExtra.methods.map((method) => (
               <div
                 key={method.title}
-                className="rounded-lg border border-slate-200 bg-slate-50 p-5"
+                className="rounded-lg border border-navy-900/15 bg-saffron-100/50 p-5"
               >
                 <h3 className="font-heading text-base font-bold text-navy-900">
                   {method.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-navy-900/75 sm:text-sm">
                   {method.desc}
                 </p>
               </div>

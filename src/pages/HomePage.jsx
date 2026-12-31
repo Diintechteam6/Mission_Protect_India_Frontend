@@ -1,29 +1,96 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ArrowRight, Award, Flag, Shield, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  Flag,
+  HeartHandshake,
+  MessageSquare,
+  Play,
+  Shield,
+  Sparkles,
+  UserPlus,
+} from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLanguage } from '../context/LanguageContext';
-import { FaqAccordion } from '../components/FaqAccordion';
+import { LightboxModal } from '../components/LightboxModal';
+
+const HERO_VIDEOS = [
+  { src: '/videos/hero-india-3.mp4', startTime: 0, switchAt: 5.7 },
+  { src: '/videos/hero-india-4.mp4', startTime: 0, switchAt: 5.4 },
+  { src: '/videos/hero-india-2.mp4', startTime: 0, switchAt: 4.5 },
+  { src: '/videos/hero-india.mp4', startTime: 8, switchAt: 11.6 },
+];
+
+const MARQUEE_PHOTOS = [
+  { src: '/images/campaign/campaign-1.jpg', titleHi: 'तिरंगा यात्रा', titleEn: 'Tiranga Yatra' },
+  { src: '/images/gallery/gallery-campaign.jpg', titleHi: 'जन सभा', titleEn: 'Public Rally' },
+  { src: '/images/campaign/campaign-3.jpg', titleHi: 'एकता मार्च', titleEn: 'Unity March' },
+  { src: '/images/gallery/gallery-events.jpg', titleHi: 'राष्ट्रीय सम्मेलन', titleEn: 'National Conclave' },
+  { src: '/images/campaign/campaign-2.jpg', titleHi: 'नारी शक्ति', titleEn: 'Women Power' },
+  { src: '/images/gallery/gallery-public.jpg', titleHi: 'युवा सहभागिता', titleEn: 'Youth Participation' },
+  { src: '/images/campaign/campaign-4.jpg', titleHi: 'ग्राम जनसंपर्क', titleEn: 'Village Outreach' },
+  { src: '/images/campaign/campaign-5.jpg', titleHi: 'नागरिक मार्च', titleEn: 'Citizens March' },
+];
 
 export function HomePage() {
   const { lang, t } = useLanguage();
+  const isHi = lang === 'hi';
   const heroRef = useRef(null);
+  const videoRefs = useRef([]);
+  const [activeVideo, setActiveVideo] = useState(0);
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   usePageMeta(t.nav['/'], t.home.description);
 
+  function switchToVideo(nextIndex) {
+    const nextEl = videoRefs.current[nextIndex];
+    if (nextEl) {
+      nextEl.currentTime = HERO_VIDEOS[nextIndex].startTime;
+      nextEl.play().catch(() => { });
+    }
+    setActiveVideo(nextIndex);
+  }
+
+  function handleVideoMetadata(index) {
+    const el = videoRefs.current[index];
+    if (el && HERO_VIDEOS[index].startTime > 0) {
+      el.currentTime = HERO_VIDEOS[index].startTime;
+    }
+  }
+
+  function handleVideoTimeUpdate(index) {
+    const el = videoRefs.current[index];
+    if (activeVideo === index && el && el.currentTime >= HERO_VIDEOS[index].switchAt) {
+      switchToVideo((index + 1) % HERO_VIDEOS.length);
+    }
+  }
+
+  function handleVideoEnded(index) {
+    if (activeVideo === index) {
+      switchToVideo((index + 1) % HERO_VIDEOS.length);
+    }
+  }
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      videoRefs.current.forEach((el, idx) => {
+        if (el && idx !== activeVideo) {
+          el.pause();
+        }
+      });
+    }, 750);
+
+    return () => clearTimeout(timer);
+  }, [activeVideo]);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.hero-bg-img', {
-        scale: 1.07,
-        duration: 1.4,
-        ease: 'power2.out',
-      });
       gsap.from('.hero-animate', {
-        y: 22,
+        y: 20,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
+        duration: 0.65,
+        stagger: 0.08,
         ease: 'power3.out',
       });
     }, heroRef);
@@ -31,90 +98,222 @@ export function HomePage() {
     return () => ctx.revert();
   }, []);
 
-  const pillarIcons = [Shield, Flag, Users];
+  const quickActions = [
+    {
+      title: isHi ? 'अभियान से जुड़ें' : 'Join Campaign',
+      sub: isHi ? 'स्वयंसेवक बनें' : 'Become a Volunteer',
+      icon: UserPlus,
+      link: '/join-us',
+      bg: 'bg-[#FFF4EB] text-[#1C1917] border-orange-200',
+      iconBg: 'bg-[#E86B12] text-white',
+    },
+    {
+      title: isHi ? 'मोदी अंश' : 'Modi Ansh',
+      sub: isHi ? '7 मुख्य सिद्धांत' : '7 Core Principles',
+      icon: HeartHandshake,
+      link: '/modi-ansh',
+      bg: 'bg-[#E86B12] text-white border-[#E86B12]',
+      iconBg: 'bg-white text-[#E86B12]',
+    },
+    {
+      title: isHi ? 'संपर्क करें' : 'Contact Us',
+      sub: isHi ? 'सीधे जुड़ें' : 'Reach Out',
+      icon: MessageSquare,
+      link: '/contact',
+      bg: 'bg-[#096817] text-white border-[#096817]',
+      iconBg: 'bg-white text-[#096817]',
+    },
+  ];
+
+  const leadershipCards = [
+    {
+      name: isHi ? 'श्री नरेंद्र मोदी' : 'Shri Narendra Modi',
+      role: isHi ? 'प्रेरणा व राष्ट्र निर्माण' : 'Vision & Nation Building',
+      image: '/images/modi-loader.jpg',
+      link: '/modi-ansh',
+    },
+    {
+      name: isHi ? 'श्री अमित शाह' : 'Shri Amit Shah',
+      role: isHi ? 'प्रथम सम्मानित • मोदी अंश' : 'First Honouree • Modi Ansh',
+      image: '/images/amit-shah.jpg',
+      link: '/first-honouree',
+    },
+    {
+      name: isHi ? 'योगी आदित्यनाथ' : 'Yogi Adityanath',
+      role: isHi ? 'सुशासन व राष्ट्र प्रथम' : 'Governance & Nation First',
+      image: '/images/yogi-adityanath.jpg',
+      link: '/national-security',
+    },
+  ];
+
+  const journeyGallery = [
+    {
+      src: '/images/home/leadership-flag.jpg',
+      title: isHi ? 'तिरंगा व राष्ट्र गौरव' : 'National Pride & Vision',
+    },
+    {
+      src: '/images/home/leadership-rally.jpg',
+      title: isHi ? 'जन-जन का विश्वास' : 'Mass Public Connect',
+    },
+    {
+      src: '/images/home/leadership-parliament.jpg',
+      title: isHi ? 'संसद में नेतृत्व' : 'Parliamentary Leadership',
+    },
+    {
+      src: '/images/home/leadership-global.jpg',
+      title: isHi ? 'विश्व मंच पर भारत' : 'Global Leadership',
+    },
+  ];
+
+  const viksitCards = [
+    {
+      src: '/images/home/viksit-vandebharat.jpg',
+      tag: isHi ? 'आधुनिक भारत' : 'Modern Infra',
+      title: isHi ? 'वंदे भारत एवं आधुनिक रेल' : 'Vande Bharat & Rail',
+    },
+    {
+      src: '/images/home/viksit-isro.jpg',
+      tag: isHi ? 'अंतरिक्ष शक्ति' : 'Space Power',
+      title: isHi ? 'इसरो एवं विज्ञान' : 'ISRO & Science',
+    },
+    {
+      src: '/images/home/viksit-defence.jpg',
+      tag: isHi ? 'रक्षा शक्ति' : 'Defence Pride',
+      title: isHi ? 'सशक्त भारतीय सेना' : 'Strong Defence Forces',
+    },
+  ];
+
+  const schemeCards = [
+    {
+      src: '/images/home/scheme-ayushman.jpg',
+      tag: isHi ? 'स्वास्थ्य सुरक्षा' : 'Healthcare',
+      title: isHi ? 'आयुष्मान भारत योजना' : 'Ayushman Bharat Yojana',
+    },
+    {
+      src: '/images/home/scheme-ujjwala-1.jpg',
+      tag: isHi ? 'नारी सम्मान' : 'Women Welfare',
+      title: isHi ? 'उज्ज्वला गैस योजना' : 'PM Ujjwala Yojana',
+    },
+    {
+      src: '/images/home/scheme-ujjwala-2.jpg',
+      tag: isHi ? 'हर घर सुविधा' : 'Clean Energy',
+      title: isHi ? 'स्वच्छ ईंधन, बेहतर जीवन' : 'Clean Fuel, Better Life',
+    },
+  ];
+
+  const campaignCards = [
+    {
+      src: '/images/home/campaign-swachh.jpg',
+      tag: isHi ? 'जन आंदोलन' : 'Mass Movement',
+      title: isHi ? 'स्वच्छ भारत अभियान' : 'Swachh Bharat Abhiyan',
+    },
+    {
+      src: '/images/home/campaign-g20.jpg',
+      tag: isHi ? 'विश्व नेतृत्व' : 'Global Summit',
+      title: isHi ? 'जी-20 भारत 2023' : 'G20 India 2023',
+    },
+    {
+      src: '/images/home/campaign-stage.jpg',
+      tag: isHi ? 'जन संवाद' : 'Public Connect',
+      title: isHi ? 'जनता के बीच संवाद' : 'Direct Public Connect',
+    },
+  ];
 
   return (
     <div>
-      {/* Hero Section (Modern Professional Designer Layout + GSAP) */}
+      {/* 1. Hero Section (Sequential Videos + Crisp Visual Text) */}
       <section
         ref={heroRef}
-        className="relative flex items-center overflow-hidden bg-[#061326] text-white md:min-h-[540px]"
+        className="relative flex min-h-[calc(100dvh-105px)] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[calc(100dvh-125px)]"
       >
-        <img
-          src="/images/hero-red-fort.jpg"
-          alt=""
+        {HERO_VIDEOS.map((video, index) => (
+          <video
+            key={video.src}
+            ref={(el) => {
+              videoRefs.current[index] = el;
+            }}
+            autoPlay={index === 0}
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onLoadedMetadata={() => handleVideoMetadata(index)}
+            onTimeUpdate={() => handleVideoTimeUpdate(index)}
+            onEnded={() => handleVideoEnded(index)}
+            className={`absolute inset-0 h-full w-full object-cover object-[center_35%] transition-opacity duration-700 ease-in-out ${activeVideo === index ? 'opacity-100' : 'opacity-0'
+              }`}
+          >
+            <source src={video.src} type="video/mp4" />
+          </video>
+        ))}
+
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#1C1917]/85 via-[#1C1917]/50 to-transparent"
           aria-hidden="true"
-          className="hero-bg-img absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#061326]/95 via-[#0B1F3A]/85 to-[#0B1F3A]/45"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#061326]/85 via-transparent to-[#061326]/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#1C1917]/80 via-transparent to-[#1C1917]/20"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-          {/* Editorial Headline & Modern Glass/Gradient CTAs */}
-          <div className="max-w-2xl">
-            <div className="hero-animate inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md sm:rounded-full sm:px-4 sm:text-xs">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#E48200] shadow-[0_0_8px_#E48200]" aria-hidden="true" />
-              <span className="uppercase">{t.home.eyebrow}</span>
-              <span className="hidden text-white/40 sm:inline" aria-hidden="true">|</span>
-              <span className="text-[#FDBA74]">{t.home.subTagline}</span>
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="max-w-xl">
+            <div className="hero-animate inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#E86B12]/90 px-4 py-1.5 text-xs font-bold tracking-wide text-white shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-white" aria-hidden="true" />
+              <span>{isHi ? 'मोदी अंश • राष्ट्र प्रथम' : 'Modi Ansh • Nation First'}</span>
             </div>
 
-            <h1 className="hero-animate mt-4 font-heading text-2xl font-black leading-[1.2] tracking-tight text-white drop-shadow-md sm:mt-5 sm:text-4xl sm:leading-[1.15] lg:text-[2.85rem]">
-              {t.home.title}
+            <h1 className="hero-animate mt-4 font-heading text-3xl font-black leading-tight text-white drop-shadow-md sm:text-5xl">
+              {isHi ? 'सही सोच, मजबूत भारत' : 'Strong Vision, Rising India'}
             </h1>
 
-            <div className="hero-animate mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-[#E48200] via-white to-[#138808] sm:w-24" />
+            <div className="hero-animate mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#E86B12] via-white to-[#096817]" />
 
-            <p className="hero-animate mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
-              {t.home.description}
+            <p className="hero-animate mt-3 text-sm font-medium text-stone-100 sm:text-lg">
+              {isHi
+                ? 'सबका साथ, सबका विकास — हर गाँव, हर नागरिक का साथ।'
+                : 'Sabka Saath, Sabka Vikas — Together for every village and citizen.'}
             </p>
 
-            {/* Clean 3-Chip Frosted-Glass Design Strip */}
-            <div className="hero-animate mt-6 grid max-w-2xl grid-cols-3 gap-1.5 sm:mt-7 sm:gap-3">
-              <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 p-2 text-center backdrop-blur-md sm:flex-row sm:gap-3 sm:px-4 sm:py-3 sm:text-left">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E48200] text-white sm:h-9 sm:w-9">
-                  <Shield className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+            <div className="hero-animate mt-6 grid max-w-lg grid-cols-3 gap-2 sm:gap-3">
+              <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 backdrop-blur-md">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E86B12] text-white">
+                  <Shield className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold leading-tight text-white sm:text-xs">
-                    {lang === 'hi' ? 'सुरक्षा एवं एकता' : 'Security & Unity'}
+                  <p className="truncate text-xs font-bold text-white">
+                    {isHi ? 'राष्ट्र प्रथम' : 'Nation First'}
                   </p>
-                  <p className="mt-0.5 text-[9px] leading-tight text-slate-300 sm:text-[11px]">
-                    {lang === 'hi' ? 'राष्ट्र प्रथम संकल्प' : 'Nation First Vision'}
+                  <p className="truncate text-[10px] text-orange-100/80">
+                    {isHi ? 'सुरक्षित भारत' : 'Strong India'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 p-2 text-center backdrop-blur-md sm:flex-row sm:gap-3 sm:px-4 sm:py-3 sm:text-left">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#0B1F3A] sm:h-9 sm:w-9">
-                  <Award className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 backdrop-blur-md">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#1C1917]">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold leading-tight text-white sm:text-xs">
-                    {lang === 'hi' ? 'मोदी अंश' : 'Modi Ansh'}
+                  <p className="truncate text-xs font-bold text-white">
+                    {isHi ? 'सबका विकास' : 'Inclusive Growth'}
                   </p>
-                  <p className="mt-0.5 text-[9px] leading-tight text-slate-300 sm:text-[11px]">
-                    {lang === 'hi' ? '7 मूल सिद्धांत' : '7 Core Principles'}
+                  <p className="truncate text-[10px] text-orange-100/80">
+                    {isHi ? 'हर गाँव, हर घर' : 'Every Village'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 p-2 text-center backdrop-blur-md sm:flex-row sm:gap-3 sm:px-4 sm:py-3 sm:text-left">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#138808] text-white sm:h-9 sm:w-9">
-                  <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 backdrop-blur-md">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#096817] text-white">
+                  <Flag className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold leading-tight text-white sm:text-xs">
-                    {lang === 'hi' ? 'जन सहभागिता' : 'Civic Outreach'}
+                  <p className="truncate text-xs font-bold text-white">
+                    {isHi ? 'विकसित भारत' : 'Viksit Bharat'}
                   </p>
-                  <p className="mt-0.5 text-[9px] leading-tight text-slate-300 sm:text-[11px]">
-                    {lang === 'hi' ? 'अखिल भारतीय पहल' : 'Pan-India Dialogue'}
+                  <p className="truncate text-[10px] text-orange-100/80">
+                    {isHi ? 'आत्मनिर्भर देश' : 'Self-Reliant'}
                   </p>
                 </div>
               </div>
@@ -123,235 +322,409 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Key Mission Pillars (AOS) */}
-      <section id="pillars" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8">
-        <div className="max-w-2xl" data-aos="fade-up">
-          <h2 className="font-heading text-2xl font-bold text-navy-900 sm:text-3xl">
-            {t.home.pillarsHeading}
-          </h2>
-          <p className="mt-2 text-slate-600">{t.home.pillarsSubheading}</p>
-        </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {t.home.pillars.map((pillar, idx) => {
-            const Icon = pillarIcons[idx % pillarIcons.length];
+      {/* 2. 3-Block Quick Action Strip */}
+      <section className="relative z-10 mx-auto -mt-6 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          {quickActions.map((item) => {
+            const Icon = item.icon;
             return (
-              <div
-                key={pillar.title}
-                data-aos="fade-up"
-                data-aos-delay={idx * 100}
-                className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+              <Link
+                key={item.link}
+                to={item.link}
+                className={`card-3d flex items-center gap-4 rounded-2xl border p-5 shadow-lg ${item.bg}`}
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#0B1F3A] text-white shadow-xs">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm ${item.iconBg}`}>
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 className="font-heading text-lg font-bold leading-tight">{item.title}</h2>
+                  <p className="mt-0.5 text-xs opacity-85">{item.sub}</p>
                 </div>
-                <h3 className="mt-4 font-heading text-lg font-bold text-navy-900">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {pillar.description}
-                </p>
-              </div>
+              </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Featured Campaign & Modi Ansh (AOS) */}
-      <section id="featured" className="scroll-mt-24 border-y border-slate-200 bg-white py-14">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:gap-8 lg:px-8">
-          <div
-            data-aos="fade-up"
-            className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-7"
-          >
-            <div>
-              <span className="inline-block rounded-full bg-saffron-100 px-3 py-1 text-xs font-semibold text-saffron-600">
-                {t.home.featuredCampaign.badge}
-              </span>
-              <h2 className="mt-4 font-heading text-2xl font-bold text-navy-900">
-                {t.home.featuredCampaign.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700">
-                {t.home.featuredCampaign.description}
-              </p>
-            </div>
-            <div className="mt-6">
-              <Link
-                to="/campaigns"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 hover:text-saffron-600"
-              >
-                {t.home.featuredCampaign.ctaLabel}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div
-            data-aos="fade-up"
-            data-aos-delay="120"
-            className="flex flex-col justify-between rounded-xl border border-navy-800 bg-navy-900 p-5 text-white sm:p-7"
-          >
-            <div>
-              <span className="inline-block rounded-full bg-navy-800 px-3 py-1 text-xs font-semibold text-saffron-500">
-                {t.home.modiAnshSummary.badge}
-              </span>
-              <h2 className="mt-4 font-heading text-2xl font-bold text-white">
-                {t.home.modiAnshSummary.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-200">
-                {t.home.modiAnshSummary.description}
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-5">
-              <Link
-                to="/modi-ansh"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-saffron-500 hover:text-white"
-              >
-                {t.home.modiAnshSummary.ctaLabel}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/first-honouree"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white"
-              >
-                <Award className="h-4 w-4 text-saffron-500" aria-hidden="true" />
-                {t.home.modiAnshSummary.honoureeLink}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Latest Activities & Media Highlights (AOS) */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div
-          data-aos="fade-up"
-          className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end sm:gap-4"
-        >
+      {/* 3. Narendra Modi – Leadership & Journey (Redesigned Premium Showcase) */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-heading text-2xl font-bold text-navy-900 sm:text-3xl">
-              {t.home.activitiesHeading}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E86B12]" />
+              {isHi ? 'नेतृत्व व प्रेरणा' : 'Leadership & Inspiration'}
+            </span>
+            <h2 className="mt-2 font-heading text-2xl font-black text-[#1C1917] sm:text-4xl">
+              {isHi ? 'नरेंद्र मोदी – नेतृत्व और यात्रा' : 'Narendra Modi – Leadership & Journey'}
             </h2>
-            <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-              {t.home.activitiesSubheading}
-            </p>
           </div>
           <Link
-            to="/events"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-saffron-600"
+            to="/modi-ansh"
+            className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-4 py-2 text-xs font-bold text-[#E86B12] shadow-2xs transition-colors hover:bg-[#E86B12] hover:text-white sm:text-sm"
           >
-            {t.home.activitiesLink}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span>{isHi ? 'और जानें' : 'Know More'}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2">
-          {t.events.upcoming.map((item, idx) => (
-            <article
-              key={item.id}
+        {/* 3 Clean Full-Bleed Leadership Cards */}
+        <div className="grid gap-6 sm:grid-cols-3">
+          {leadershipCards.map((card, idx) => (
+            <Link
+              key={card.link}
+              to={card.link}
               data-aos="fade-up"
-              data-aos-delay={idx * 100}
-              className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6"
+              data-aos-delay={idx * 80}
+              className="card-3d group flex flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-md transition-colors hover:border-[#E86B12]"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-india-green-light px-2.5 py-0.5 uppercase tracking-wider text-india-green">
-                  {item.type}
-                </span>
-                <span className="text-slate-500">{item.date}</span>
+              {/* Top Tricolor Line */}
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#E86B12] via-white to-[#096817]" />
+
+              {/* Full-Bleed Portrait */}
+              <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-stone-100">
+                <img
+                  src={card.image}
+                  alt={card.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-              <h3 className="mt-3 font-heading text-base font-bold text-navy-900 sm:text-lg">
-                {item.title}
+
+              {/* Clean White Footer */}
+              <div className="flex items-center justify-between gap-3 p-5">
+                <div className="min-w-0">
+                  <span className="inline-block rounded-full bg-[#FFF4EB] px-2.5 py-0.5 text-[11px] font-bold text-[#E86B12]">
+                    {card.role}
+                  </span>
+                  <h3 className="mt-1.5 truncate font-heading text-lg font-black text-[#1C1917] sm:text-xl">
+                    {card.name}
+                  </h3>
+                </div>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E86B12] text-white shadow-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:bg-[#096817]">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Editorial Bento Journey Showcase (4 Leadership Photos) */}
+        <div className="mt-8 grid gap-4 lg:grid-cols-12">
+          {/* Left Hero Feature Photo */}
+          <button
+            type="button"
+            onClick={() => setSelectedPhoto(journeyGallery[0])}
+            data-aos="fade-up"
+            className="card-3d group relative aspect-[16/11] overflow-hidden rounded-3xl border border-orange-200/80 bg-[#1C1917] text-left shadow-md lg:col-span-6 lg:aspect-auto lg:min-h-[360px]"
+          >
+            <img
+              src={journeyGallery[0].src}
+              alt={journeyGallery[0].title}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+              <span className="inline-block rounded-full bg-[#E86B12] px-3 py-0.5 text-[11px] font-bold">
+                {isHi ? 'राष्ट्र गौरव' : 'National Pride'}
+              </span>
+              <h3 className="mt-2 font-heading text-xl font-bold sm:text-2xl">
+                {journeyGallery[0].title}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                {item.description}
-              </p>
-              <p className="mt-3 text-xs text-slate-500">
-                {t.home.venueLabel} {item.location}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Citizen Engagement Pathway (AOS) */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="max-w-2xl" data-aos="fade-up">
-          <h2 className="font-heading text-2xl font-bold text-navy-900 sm:text-3xl">
-            {t.homeExtra.pathwayHeading}
-          </h2>
-          <p className="mt-2 text-sm text-slate-600 sm:text-base">
-            {t.homeExtra.pathwaySubheading}
-          </p>
-        </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {t.homeExtra.pathways.map((item, idx) => (
-            <div
-              key={item.step}
-              data-aos="fade-up"
-              data-aos-delay={idx * 100}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
-            >
-              <div>
-                <span className="inline-block rounded-md bg-[#0B1F3A] px-2.5 py-1 text-xs font-bold text-white">
-                  {item.step}
-                </span>
-                <h3 className="mt-4 font-heading text-lg font-bold text-navy-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {item.desc}
-                </p>
-              </div>
-              <Link
-                to={item.link}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-saffron-600 hover:text-navy-900"
-              >
-                <span>{item.cta}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
             </div>
+          </button>
+
+          {/* Right Stacked Bento Grid */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+            <button
+              type="button"
+              onClick={() => setSelectedPhoto(journeyGallery[1])}
+              data-aos="fade-up"
+              data-aos-delay="80"
+              className="card-3d group relative aspect-[16/9] overflow-hidden rounded-3xl border border-orange-200/80 bg-[#1C1917] text-left shadow-md sm:col-span-2"
+            >
+              <img
+                src={journeyGallery[1].src}
+                alt={journeyGallery[1].title}
+                loading="lazy"
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <span className="inline-block rounded-full bg-[#096817] px-3 py-0.5 text-[11px] font-bold">
+                  {isHi ? 'जन विश्वास' : 'Public Connect'}
+                </span>
+                <h3 className="mt-1.5 font-heading text-lg font-bold sm:text-xl">
+                  {journeyGallery[1].title}
+                </h3>
+              </div>
+            </button>
+
+            {journeyGallery.slice(2).map((photo, idx) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => setSelectedPhoto(photo)}
+                data-aos="fade-up"
+                data-aos-delay={140 + idx * 60}
+                className="card-3d group relative aspect-[4/3] overflow-hidden rounded-2xl border border-orange-200/80 bg-[#1C1917] text-left shadow-md"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                <p className="absolute inset-x-0 bottom-0 p-4 text-sm font-bold text-white">
+                  {photo.title}
+                </p>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Viksit Bharat – Development */}
+      <section className="border-y border-orange-200/70 bg-[#FFF4EB] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#096817]">
+                {isHi ? 'प्रगति एवं निर्माण' : 'Progress & Growth'}
+              </span>
+              <h2 className="mt-1 font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
+                {isHi ? 'विकसित भारत – विकास' : 'Viksit Bharat – Development'}
+              </h2>
+            </div>
+            <Link to="/national-security" className="text-xs font-bold text-[#E86B12] hover:underline sm:text-sm">
+              {isHi ? 'विस्तार से देखें →' : 'Explore →'}
+            </Link>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-3">
+            {viksitCards.map((item, idx) => (
+              <button
+                key={item.src}
+                type="button"
+                onClick={() => setSelectedPhoto(item)}
+                data-aos="fade-up"
+                data-aos-delay={idx * 80}
+                className="card-3d group relative aspect-[16/11] overflow-hidden rounded-2xl border border-orange-200 bg-[#1C1917] text-left shadow-md"
+              >
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                  <span className="inline-block rounded-full bg-[#096817] px-3 py-0.5 text-[11px] font-bold">
+                    {item.tag}
+                  </span>
+                  <h3 className="mt-2 font-heading text-lg font-bold sm:text-xl">{item.title}</h3>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Government Schemes */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#E86B12]">
+              {isHi ? 'जन-कल्याण' : 'Public Welfare'}
+            </span>
+            <h2 className="mt-1 font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
+              {isHi ? 'सरकारी योजनाएँ' : 'Government Schemes'}
+            </h2>
+          </div>
+          <Link to="/about" className="text-xs font-bold text-[#E86B12] hover:underline sm:text-sm">
+            {isHi ? 'अधिक जानें →' : 'Learn More →'}
+          </Link>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-3">
+          {schemeCards.map((item, idx) => (
+            <button
+              key={item.src}
+              type="button"
+              onClick={() => setSelectedPhoto(item)}
+              data-aos="fade-up"
+              data-aos-delay={idx * 80}
+              className="card-3d group relative aspect-[16/11] overflow-hidden rounded-2xl border border-orange-200 bg-[#1C1917] text-left shadow-md"
+            >
+              <img
+                src={item.src}
+                alt={item.title}
+                loading="lazy"
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <span className="inline-block rounded-full bg-[#E86B12] px-3 py-0.5 text-[11px] font-bold">
+                  {item.tag}
+                </span>
+                <h3 className="mt-2 font-heading text-lg font-bold sm:text-xl">{item.title}</h3>
+              </div>
+            </button>
           ))}
         </div>
       </section>
 
-      {/* FAQs Section */}
-      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
-        <FaqAccordion
-          title={t.homeExtra.faqTitle}
-          subtitle={t.homeExtra.faqSubtitle}
-          items={t.homeExtra.faqs}
-        />
-      </section>
-
-      {/* Bottom CTA (AOS) */}
-      <section className="border-t border-slate-200 bg-slate-100 py-14">
-        <div
-          data-aos="fade-up"
-          className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8"
-        >
-          <div className="max-w-2xl">
-            <h2 className="font-heading text-2xl font-bold text-navy-900">
-              {t.home.engageHeading}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              {t.home.engageDesc}
-            </p>
+      {/* 6. Campaigns & Activities + Featured Video (PM1.mp4) */}
+      <section className="border-t border-orange-200/70 bg-[#FFF4EB] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#096817]">
+                {isHi ? 'फोटो व वीडियो झलकियाँ' : 'Photos & Video Moments'}
+              </span>
+              <h2 className="mt-1 font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
+                {isHi ? 'अभियान एवं गतिविधियाँ' : 'Campaigns & Activities'}
+              </h2>
+            </div>
+            <Link to="/campaigns" className="text-xs font-bold text-[#E86B12] hover:underline sm:text-sm">
+              {isHi ? 'सभी अभियान →' : 'All Campaigns →'}
+            </Link>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              to="/join-us"
-              className="rounded-md bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
-            >
-              {t.home.joinBtn}
-            </Link>
-            <Link
-              to="/contact"
-              className="rounded-md border border-navy-900 bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 hover:bg-slate-50"
-            >
-              {t.home.contactBtn}
-            </Link>
+
+          {/* 3 Campaign Photo Cards */}
+          <div className="grid gap-5 sm:grid-cols-3">
+            {campaignCards.map((item, idx) => (
+              <button
+                key={item.src}
+                type="button"
+                onClick={() => setSelectedPhoto(item)}
+                data-aos="fade-up"
+                data-aos-delay={idx * 70}
+                className="card-3d group relative aspect-[16/11] overflow-hidden rounded-2xl border border-orange-200 bg-[#1C1917] text-left shadow-md"
+              >
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#096817] px-3 py-0.5 text-[11px] font-bold">
+                    <Flag className="h-3 w-3" aria-hidden="true" />
+                    <span>{item.tag}</span>
+                  </span>
+                  <h3 className="mt-2 font-heading text-lg font-bold sm:text-xl">{item.title}</h3>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* 3 Vertical Video Reels (PM1, PM2, PM3) */}
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            {[
+              {
+                src: '/videos/pm1.mp4',
+                poster: '/images/home/campaign-stage.jpg',
+                label: isHi ? 'जन-संवाद वीडियो 1' : 'Video Highlight 1',
+              },
+              {
+                src: '/videos/pm2.mp4',
+                poster: '/images/home/leadership-rally.jpg',
+                label: isHi ? 'जन-संवाद वीडियो 2' : 'Video Highlight 2',
+              },
+              {
+                src: '/videos/pm3.mp4',
+                poster: '/images/home/leadership-flag.jpg',
+                label: isHi ? 'जन-संवाद वीडियो 3' : 'Video Highlight 3',
+              },
+            ].map((vid, idx) => (
+              <div
+                key={vid.src}
+                data-aos="fade-up"
+                data-aos-delay={idx * 80}
+                className="flex flex-col overflow-hidden rounded-2xl border-2 border-[#E86B12]/40 bg-[#1C1917] shadow-lg"
+              >
+                <div className="flex items-center justify-between bg-[#E86B12] px-4 py-2.5 text-xs font-bold text-white">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    <span>{vid.label}</span>
+                  </span>
+                  <span>PM</span>
+                </div>
+                <div className="aspect-[9/16] w-full bg-black">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={vid.poster}
+                    className="h-full w-full object-cover"
+                  >
+                    <source src={vid.src} type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+
+      {/* 7. Animated Photo Marquee */}
+      <section className="overflow-hidden border-t border-orange-200/80 bg-[#FFFAF5] py-10">
+        <div className="mx-auto mb-5 flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-[#E86B12]" aria-hidden="true" />
+            <h2 className="font-heading text-lg font-bold text-[#1C1917] sm:text-xl">
+              {isHi ? 'जन-आंदोलन की तस्वीरें' : 'Moments & Photos'}
+            </h2>
+          </div>
+          <Link
+            to="/media"
+            className="text-xs font-bold text-[#E86B12] hover:underline sm:text-sm"
+          >
+            {isHi ? 'पूरी गैलरी →' : 'Full Gallery →'}
+          </Link>
+        </div>
+
+        <div className="animate-marquee gap-4 px-2">
+          {[...MARQUEE_PHOTOS, ...MARQUEE_PHOTOS].map((photo, idx) => {
+            const title = isHi ? photo.titleHi : photo.titleEn;
+            return (
+              <button
+                key={`${photo.src}-${idx}`}
+                type="button"
+                onClick={() => setSelectedPhoto({ src: photo.src, title })}
+                className="group relative h-44 w-64 shrink-0 overflow-hidden rounded-2xl border-2 border-white shadow-md transition-transform duration-300 hover:scale-[1.03] sm:h-52 sm:w-80"
+              >
+                <img
+                  src={photo.src}
+                  alt={title}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3 text-left">
+                  <p className="text-xs font-semibold text-white">{title}</p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Floating Quick Join Button */}
+      <Link
+        to="/join-us"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#E86B12] px-5 py-3 text-xs font-bold text-white shadow-xl transition-transform hover:scale-105 hover:bg-[#D25A08] sm:text-sm"
+      >
+        <Shield className="h-4 w-4" aria-hidden="true" />
+        <span>{isHi ? 'अभियान से जुड़ें' : 'Join Now'}</span>
+      </Link>
+
+      <LightboxModal
+        item={selectedPhoto}
+        onClose={() => setSelectedPhoto(null)}
+      />
     </div>
   );
 }

@@ -104,7 +104,7 @@ export function ContactPage() {
   }
 
   const inputBaseClass =
-    'w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-3.5 text-sm text-navy-900 placeholder:text-slate-400 transition-all focus:border-[#0B1F3A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/15';
+    'w-full rounded-xl border border-navy-900/15 bg-saffron-100/50/70 py-2.5 pl-10 pr-3.5 text-sm text-navy-900 placeholder:text-white/70 transition-all focus:border-[#E86B12] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86B12]/20';
 
   return (
     <div>
@@ -115,27 +115,27 @@ export function ContactPage() {
         <aside className="space-y-6 lg:col-span-5">
           <div
             data-aos="fade-up"
-            className="overflow-hidden rounded-2xl border border-navy-800 bg-[#0B1F3A] text-white shadow-lg"
+            className="overflow-hidden rounded-2xl border border-orange-300/40 bg-gradient-to-br from-[#E86B12] via-[#E86B12] to-[#E86B12] text-white shadow-lg"
           >
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#E48200] via-white to-[#138808]" />
+            <div className="h-1.5 w-full bg-gradient-to-r from-white via-[#096817] to-white" />
             <div className="p-6">
               <h2 className="font-heading text-xl font-bold text-white">
                 {c.detailsHeading}
               </h2>
-              <div className="mt-5 space-y-4 text-sm text-slate-200">
+              <div className="mt-5 space-y-4 text-sm text-orange-50">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E48200] text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#E86B12]">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#FDBA74]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-orange-100">
                       {c.emailLabel}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-200">
+                    <p className="mt-0.5 text-xs text-white">
                       {siteConfig.contact.email ? (
                         <a
                           href={`mailto:${siteConfig.contact.email}`}
-                          className="underline hover:text-[#FDBA74]"
+                          className="underline hover:text-orange-100"
                         >
                           {siteConfig.contact.email}
                         </a>
@@ -146,18 +146,18 @@ export function ContactPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E48200] text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#096817] text-white">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#FDBA74]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-orange-100">
                       {c.phoneLabel}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-200">
+                    <p className="mt-0.5 text-xs text-white">
                       {siteConfig.contact.phone ? (
                         <a
                           href={`tel:${siteConfig.contact.phone}`}
-                          className="underline hover:text-[#FDBA74]"
+                          className="underline hover:text-orange-100"
                         >
                           {siteConfig.contact.phone}
                         </a>
@@ -175,7 +175,7 @@ export function ContactPage() {
 
           <div
             data-aos="fade-up"
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+            className="rounded-2xl border border-navy-900/15 bg-white p-6 shadow-xs"
           >
             <h2 className="font-heading text-lg font-bold text-navy-900">
               {t.contactExtra.routingHeading}
@@ -191,10 +191,10 @@ export function ContactPage() {
                       setErrors((prev) => ({ ...prev, subject: '' }));
                     }
                   }}
-                  className="block w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-left transition-colors hover:border-[#0B1F3A] hover:bg-white"
+                  className="block w-full rounded-xl border border-navy-900/15 bg-saffron-100/50/70 p-3.5 text-left transition-colors hover:border-[#001489] hover:bg-white"
                 >
                   <p className="text-xs font-bold text-navy-900">{r.title}</p>
-                  <p className="mt-1 text-xs text-slate-600">{r.desc}</p>
+                  <p className="mt-1 text-xs text-navy-900/75">{r.desc}</p>
                 </button>
               ))}
             </div>
@@ -205,13 +205,13 @@ export function ContactPage() {
         <div
           data-aos="fade-up"
           data-aos-delay="100"
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg lg:col-span-7"
+          className="overflow-hidden rounded-2xl border border-navy-900/15 bg-white shadow-lg lg:col-span-7"
         >
-          <div className="border-b border-slate-100 bg-slate-50/70 px-6 py-4 sm:px-8">
+          <div className="border-b border-navy-900/10 bg-saffron-100/50/70 px-6 py-4 sm:px-8">
             <h2 className="font-heading text-xl font-bold text-navy-900">
               {c.formHeading}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">{c.subtitle}</p>
+            <p className="mt-0.5 text-xs text-navy-900/70">{c.subtitle}</p>
           </div>
 
           <div className="p-6 sm:p-8">
@@ -225,7 +225,7 @@ export function ContactPage() {
                   <div>
                     <p className="font-semibold">{status.message}</p>
                     {status.referenceId && (
-                      <p className="mt-1 text-xs text-slate-700">
+                      <p className="mt-1 text-xs text-navy-900/85">
                         {c.referenceLabel} <code>{status.referenceId}</code>
                       </p>
                     )}
@@ -236,11 +236,11 @@ export function ContactPage() {
 
             {status.type === 'error' && (
               <div
-                className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900"
+                className="mb-6 rounded-xl border border-saffron-600 bg-saffron-100 p-4 text-sm text-red-900"
                 role="alert"
               >
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700" />
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-saffron-600" />
                   <p>{status.message}</p>
                 </div>
               </div>
@@ -266,11 +266,11 @@ export function ContactPage() {
                     htmlFor="name"
                     className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                   >
-                    {c.nameLabel} <span className="text-red-600">*</span>
+                    {c.nameLabel} <span className="text-saffron-600">*</span>
                   </label>
                   <div className="relative mt-1.5">
                     <User
-                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                       aria-hidden="true"
                     />
                     <input
@@ -284,7 +284,7 @@ export function ContactPage() {
                     />
                   </div>
                   {errors.name && (
-                    <p className="mt-1 text-xs text-red-600">{errors.name}</p>
+                    <p className="mt-1 text-xs text-saffron-600">{errors.name}</p>
                   )}
                 </div>
 
@@ -293,11 +293,11 @@ export function ContactPage() {
                     htmlFor="contact-email"
                     className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                   >
-                    {c.emailFieldLabel} <span className="text-red-600">*</span>
+                    {c.emailFieldLabel} <span className="text-saffron-600">*</span>
                   </label>
                   <div className="relative mt-1.5">
                     <Mail
-                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                       aria-hidden="true"
                     />
                     <input
@@ -311,7 +311,7 @@ export function ContactPage() {
                     />
                   </div>
                   {errors.email && (
-                    <p className="mt-1 text-xs text-red-600">{errors.email}</p>
+                    <p className="mt-1 text-xs text-saffron-600">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -326,7 +326,7 @@ export function ContactPage() {
                   </label>
                   <div className="relative mt-1.5">
                     <Phone
-                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                       aria-hidden="true"
                     />
                     <input
@@ -345,11 +345,11 @@ export function ContactPage() {
                     htmlFor="subject"
                     className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                   >
-                    {c.subjectLabel} <span className="text-red-600">*</span>
+                    {c.subjectLabel} <span className="text-saffron-600">*</span>
                   </label>
                   <div className="relative mt-1.5">
                     <FileText
-                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                      className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                       aria-hidden="true"
                     />
                     <input
@@ -363,7 +363,7 @@ export function ContactPage() {
                     />
                   </div>
                   {errors.subject && (
-                    <p className="mt-1 text-xs text-red-600">{errors.subject}</p>
+                    <p className="mt-1 text-xs text-saffron-600">{errors.subject}</p>
                   )}
                 </div>
               </div>
@@ -373,11 +373,11 @@ export function ContactPage() {
                   htmlFor="contact-message"
                   className="block text-xs font-semibold uppercase tracking-wider text-navy-900"
                 >
-                  {c.messageLabel} <span className="text-red-600">*</span>
+                  {c.messageLabel} <span className="text-saffron-600">*</span>
                 </label>
                 <div className="relative mt-1.5">
                   <MessageSquare
-                    className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                    className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-white/70"
                     aria-hidden="true"
                   />
                   <textarea
@@ -391,19 +391,19 @@ export function ContactPage() {
                   />
                 </div>
                 {errors.message && (
-                  <p className="mt-1 text-xs text-red-600">{errors.message}</p>
+                  <p className="mt-1 text-xs text-saffron-600">{errors.message}</p>
                 )}
               </div>
 
               <button
                 type="submit"
                 disabled={status.type === 'loading'}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0B1F3A] to-[#13315C] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E86B12] to-[#E86B12] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#E86B12]/25 transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-60"
               >
                 {status.type === 'loading' ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : (
-                  <Send className="h-4 w-4 text-[#E48200]" aria-hidden="true" />
+                  <Send className="h-4 w-4 text-white" aria-hidden="true" />
                 )}
                 {status.type === 'loading' ? c.submittingBtn : c.submitBtn}
               </button>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 export function FaqAccordion({ title, subtitle, items }) {
@@ -9,7 +9,7 @@ export function FaqAccordion({ title, subtitle, items }) {
   return (
     <section
       data-aos="fade-up"
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+      className="rounded-2xl border border-navy-900/15 bg-white p-6 shadow-xs sm:p-8"
     >
       {title && (
         <div className="mb-6">
@@ -17,7 +17,7 @@ export function FaqAccordion({ title, subtitle, items }) {
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-1.5 text-sm text-slate-600">{subtitle}</p>
+            <p className="mt-1.5 text-sm text-navy-900/75">{subtitle}</p>
           )}
         </div>
       )}
@@ -44,7 +44,7 @@ export function FaqAccordion({ title, subtitle, items }) {
                 />
               </button>
               {isOpen && (
-                <p className="mt-2.5 pr-6 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2.5 pr-6 text-sm leading-relaxed text-navy-900/75">
                   {item.a}
                 </p>
               )}

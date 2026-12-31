@@ -20,7 +20,7 @@ export function NationalSecurityPage() {
 
         <div
           data-aos="fade-up"
-          className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs"
+          className="overflow-hidden rounded-xl border border-navy-900/15 bg-white shadow-xs"
         >
           <img
             src="/images/national-security.jpg"
@@ -33,15 +33,15 @@ export function NationalSecurityPage() {
           {s.themes.map((theme) => (
             <div
               key={theme.title}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
+              className="rounded-xl border border-navy-900/15 bg-white p-6 shadow-xs"
             >
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A] text-white shadow-xs">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#E86B12] text-white shadow-xs">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-heading text-lg font-bold text-navy-900">
                 {theme.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-sm leading-relaxed text-navy-900/75">
                 {theme.summary}
               </p>
             </div>
@@ -51,7 +51,7 @@ export function NationalSecurityPage() {
         {/* Citizen Security & Civic Awareness Toolkit */}
         <section
           data-aos="fade-up"
-          className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
+          className="rounded-xl border border-navy-900/15 bg-white p-6 sm:p-8"
         >
           <h2 className="font-heading text-2xl font-bold text-navy-900">
             {t.securityExtra.toolkitHeading}
@@ -60,12 +60,12 @@ export function NationalSecurityPage() {
             {t.securityExtra.toolkit.map((item) => (
               <div
                 key={item.title}
-                className="rounded-lg border border-slate-200 bg-slate-50 p-5"
+                className="rounded-lg border border-navy-900/15 bg-saffron-100/50 p-5"
               >
                 <h3 className="font-heading text-base font-bold text-navy-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-navy-900/75 sm:text-sm">
                   {item.desc}
                 </p>
               </div>

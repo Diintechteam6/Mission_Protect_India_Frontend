@@ -31,13 +31,13 @@ export function LightboxModal({ item, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close preview"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform hover:scale-105 hover:bg-[#E48200] hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform hover:scale-105 hover:bg-[#E86B12] hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="max-h-[82vh] overflow-hidden rounded-2xl border border-white/15 bg-[#0B1F3A] text-white shadow-2xl">
+        <div className="max-h-[82vh] overflow-hidden rounded-2xl border border-white/15 bg-[#000B4F] text-white shadow-2xl">
           <img
             src={item.imageUrl || item.src}
             alt={item.title || item.alt}
@@ -54,7 +54,7 @@ export function LightboxModal({ item, onClose }) {
               {item.title || item.alt}
             </h3>
             {item.caption && (
-              <p className="mt-1 text-xs text-slate-300">{item.caption}</p>
+              <p className="mt-1 text-xs text-white/80">{item.caption}</p>
             )}
           </div>
         </div>
