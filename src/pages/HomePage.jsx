@@ -235,7 +235,7 @@ export function HomePage() {
   ];
 
   return (
-    <div className="bg-white">
+    <div className="overflow-x-hidden bg-white">
       {/* Hero Section */}
       <section
         ref={heroRef}
@@ -272,7 +272,7 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 pb-24 sm:px-6 sm:py-14 lg:px-8">
           <div className="max-w-xl">
             <div className="hero-animate inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#1C1917]/75 px-4 py-1.5 text-xs font-bold tracking-wide text-white shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#E86B12]" aria-hidden="true" />
@@ -291,44 +291,44 @@ export function HomePage() {
                 : 'Sabka Saath, Sabka Vikas — Together for every village and citizen.'}
             </p>
 
-            <div className="hero-animate mt-6 grid max-w-lg grid-cols-3 gap-2 sm:gap-3">
-              <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 backdrop-blur-md">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E86B12] text-white">
+            <div className="hero-animate mt-6 grid max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+              <div className="flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 backdrop-blur-md">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E86B12] text-white sm:h-8 sm:w-8">
                   <Shield className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-white">
+                <div>
+                  <p className="text-sm font-bold text-white sm:text-xs">
                     {isHi ? 'राष्ट्र प्रथम' : 'Nation First'}
                   </p>
-                  <p className="truncate text-[10px] text-orange-100/80">
+                  <p className="text-xs text-orange-100/85 sm:text-[11px]">
                     {isHi ? 'सुरक्षित भारत' : 'Strong India'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 backdrop-blur-md">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#1C1917]">
+              <div className="flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 backdrop-blur-md">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#1C1917] sm:h-8 sm:w-8">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-white">
+                <div>
+                  <p className="text-sm font-bold text-white sm:text-xs">
                     {isHi ? 'सबका विकास' : 'Inclusive Growth'}
                   </p>
-                  <p className="truncate text-[10px] text-orange-100/80">
+                  <p className="text-xs text-orange-100/85 sm:text-[11px]">
                     {isHi ? 'हर गाँव, हर घर' : 'Every Village'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 backdrop-blur-md">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#096817] text-white">
+              <div className="flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 backdrop-blur-md">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#096817] text-white sm:h-8 sm:w-8">
                   <Flag className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-white">
+                <div>
+                  <p className="text-sm font-bold text-white sm:text-xs">
                     {isHi ? 'विकसित भारत' : 'Viksit Bharat'}
                   </p>
-                  <p className="truncate text-[10px] text-orange-100/80">
+                  <p className="text-xs text-orange-100/85 sm:text-[11px]">
                     {isHi ? 'आत्मनिर्भर देश' : 'Self-Reliant'}
                   </p>
                 </div>
@@ -472,14 +472,14 @@ export function HomePage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1C1917] px-6 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#E86B12]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1917] px-4 py-2 text-xs font-bold text-white shadow-md transition-colors hover:bg-[#E86B12] sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
               >
                 <span>{isHi ? 'विस्तार से जानें' : 'Read More'}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/join-us"
-                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3 text-sm font-bold text-[#1C1917] transition-colors hover:border-[#096817] hover:text-[#096817]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-[#1C1917] transition-colors hover:border-[#096817] hover:text-[#096817] sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
               >
                 <span>{isHi ? 'अभियान से जुड़ें' : 'Join Us'}</span>
               </Link>
@@ -571,7 +571,7 @@ export function HomePage() {
           </div>
           <Link
             to="/campaigns"
-            className="inline-flex items-center gap-2 rounded-full bg-[#E86B12] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#096817] sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#E86B12] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#096817] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
           >
             <span>{isHi ? 'सभी अभियान देखें' : 'All Campaigns'}</span>
             <ArrowRight className="h-4 w-4" />
@@ -630,7 +630,7 @@ export function HomePage() {
             </div>
             <Link
               to="/modi-ansh"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1C1917] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#E86B12] sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1917] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#E86B12] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
             >
               <span>{isHi ? 'मोदी अंश देखें' : 'Explore Modi Ansh'}</span>
               <ArrowRight className="h-4 w-4" />
@@ -811,7 +811,7 @@ export function HomePage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/modi-ansh"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1C1917] px-6 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#E86B12]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1917] px-4 py-2 text-xs font-bold text-white shadow-md transition-colors hover:bg-[#E86B12] sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
               >
                 <span>{isHi ? 'पूरा विवरण पढ़ें' : 'Read Full Details'}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -836,7 +836,7 @@ export function HomePage() {
             </div>
             <Link
               to="/media"
-              className="inline-flex items-center gap-2 rounded-full bg-[#096817] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#E86B12] sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#096817] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#E86B12] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
             >
               <span>{isHi ? 'पूरी गैलरी देखें' : 'Full Media Gallery'}</span>
               <ArrowRight className="h-4 w-4" />
@@ -892,7 +892,7 @@ export function HomePage() {
             </div>
             <Link
               to="/campaigns"
-              className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-5 py-2.5 text-xs font-bold text-[#1C1917] shadow-2xs transition-colors hover:border-[#E86B12] hover:bg-[#E86B12] hover:text-white sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-bold text-[#1C1917] shadow-2xs transition-colors hover:border-[#E86B12] hover:bg-[#E86B12] hover:text-white sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
             >
               <span>{isHi ? 'सभी अपडेट देखें' : 'View All Updates'}</span>
               <ArrowRight className="h-4 w-4" />

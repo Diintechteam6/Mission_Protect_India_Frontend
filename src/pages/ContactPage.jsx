@@ -95,9 +95,9 @@ export function ContactPage() {
 
   return (
     <div className="bg-slate-50">
-      <section className="relative flex min-h-[300px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[360px]">
+      <section className="relative flex min-h-[360px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[420px]">
         <img
-          src="/images/home/campaign-stage.jpg"
+          src="/images/about/about-parliament-front.jpg"
           alt={c.title}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />

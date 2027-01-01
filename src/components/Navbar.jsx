@@ -131,33 +131,11 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex shrink-0 items-center gap-2 xl:hidden">
+        {/* Mobile Controls (Only Menu Button — Language Toggle lives inside opened menu) */}
+        <div className="flex shrink-0 items-center xl:hidden">
           <button
             type="button"
-            onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-            aria-label="Toggle language between English and Hindi"
-            className="relative inline-flex cursor-pointer items-center rounded-full border border-stone-200 bg-stone-100 p-0.5 text-[11px] font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
-          >
-            <span
-              className={`flex h-6 w-7 items-center justify-center rounded-full transition-all duration-200 ${
-                lang === 'en' ? 'bg-[#E86B12] text-white shadow-xs' : 'text-stone-700'
-              }`}
-            >
-              A
-            </span>
-            <span
-              className={`flex h-6 w-7 items-center justify-center rounded-full transition-all duration-200 ${
-                lang === 'hi' ? 'bg-[#E86B12] text-white shadow-xs' : 'text-stone-700'
-              }`}
-            >
-              अ
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="inline-flex items-center justify-center rounded-md p-1.5 text-navy-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500"
+            className="inline-flex items-center justify-center rounded-xl border border-stone-200 bg-stone-50 p-2 text-[#1C1917] transition-colors hover:border-[#E86B12] hover:bg-orange-50 hover:text-[#E86B12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -170,10 +148,10 @@ export function Navbar() {
       {/* Mobile Flat Menu */}
       {mobileOpen && (
         <nav
-          className="border-t border-slate-200 bg-white px-4 py-4 xl:hidden"
+          className="border-t border-stone-200 bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden"
           aria-label="Mobile Navigation"
         >
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             {MENU_ITEMS.map((item) => (
               <NavLink
                 key={item.path}
@@ -181,16 +159,44 @@ export function Navbar() {
                 end={item.path === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  `flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-stone-100 font-semibold text-[#E86B12]'
+                      ? 'border-l-4 border-[#E86B12] bg-orange-50/80 font-bold text-[#E86B12]'
                       : 'text-stone-700 hover:bg-stone-100 hover:text-[#E86B12]'
                   }`
                 }
               >
-                {getLabel(item)}
+                <span>{getLabel(item)}</span>
               </NavLink>
             ))}
+          </div>
+
+          {/* Language Toggle Inside Opened Mobile Menu */}
+          <div className="mt-4 flex items-center justify-between rounded-2xl border border-stone-200 bg-stone-50 px-4 py-2.5">
+            <span className="text-xs font-bold text-stone-700">
+              {lang === 'hi' ? 'भाषा चुनें (Language)' : 'Language (भाषा)'}
+            </span>
+            <button
+              type="button"
+              onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
+              aria-label="Toggle language between English and Hindi"
+              className="relative inline-flex cursor-pointer items-center rounded-full border border-stone-200 bg-white p-0.5 text-xs font-bold shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
+            >
+              <span
+                className={`flex h-7 w-10 items-center justify-center rounded-full transition-all duration-200 ${
+                  lang === 'en' ? 'bg-[#E86B12] text-white shadow-xs' : 'text-stone-700'
+                }`}
+              >
+                EN
+              </span>
+              <span
+                className={`flex h-7 w-10 items-center justify-center rounded-full transition-all duration-200 ${
+                  lang === 'hi' ? 'bg-[#E86B12] text-white shadow-xs' : 'text-stone-700'
+                }`}
+              >
+                हिन्दी
+              </span>
+            </button>
           </div>
         </nav>
       )}

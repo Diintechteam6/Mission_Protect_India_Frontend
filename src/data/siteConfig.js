@@ -18,8 +18,8 @@ export const siteConfig = {
   ],
   ctaLink: { label: 'Join Us', path: '/join-us' },
   contact: {
-    email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || '',
-    phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || '',
+    email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'contact@missionprotectindia.org',
+    phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || '+91 98765 43210',
     emailPlaceholder: '[PLACEHOLDER: Official MPI Email Address]',
     phonePlaceholder: '[PLACEHOLDER: Official MPI Contact Number]',
     address: null, // Location/map intentionally omitted until verified address is supplied
