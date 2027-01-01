@@ -19,7 +19,7 @@ export function ExpresswaysPage() {
   );
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* Hero Banner */}
       <section className="relative flex min-h-[340px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[420px]">
         <img
@@ -60,7 +60,7 @@ export function ExpresswaysPage() {
                 id={item.id}
                 data-aos="fade-up"
                 data-aos-delay={(idx % 3) * 70}
-                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-md"
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <button
                   type="button"
@@ -108,7 +108,7 @@ export function ExpresswaysPage() {
         </div>
 
         {/* Bottom Navigation */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-orange-200 bg-white p-6 shadow-sm">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E86B12] text-white">
               <Route className="h-5 w-5" aria-hidden="true" />

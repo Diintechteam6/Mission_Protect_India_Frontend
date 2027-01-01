@@ -10,8 +10,8 @@ export const MODI_TIMELINE = [
     year: '1987–2001',
     titleHi: 'संगठनात्मक नेतृत्व',
     titleEn: 'Organizational Leadership',
-    descHi: 'भाजपा गुजरात इकाई के संगठन महामंत्री व राष्ट्रीय महामंत्री के रूप में देशभर में संगठन को सशक्त किया।',
-    descEn: 'Strengthened party organization across Gujarat and nationwide as General Secretary.',
+    descHi: '1987 से गुजरात में संगठन महामंत्री व राष्ट्रीय महामंत्री के रूप में जन-सेवा व संगठन को सशक्त किया।',
+    descEn: 'Strengthened grassroots organization across Gujarat and nationwide as General Secretary from 1987.',
   },
   {
     year: '2001–2014',

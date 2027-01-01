@@ -66,7 +66,7 @@ export function MediaGalleryPage() {
       : allPhotos.filter((item) => item.category === activeCategory);
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* Hero Banner */}
       <section className="relative flex min-h-[340px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[420px]">
         <img
@@ -95,7 +95,7 @@ export function MediaGalleryPage() {
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         {/* Featured Videos Section (PM1, PM2, PM3) */}
         <section>
-          <span className="inline-block rounded-full bg-[#FFF4EB] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+          <span className="inline-block rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
             {isHi ? 'वीडियो झलकियाँ' : 'Video Highlights'}
           </span>
           <h2 className="mt-2 font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
@@ -172,7 +172,7 @@ export function MediaGalleryPage() {
                       className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                         active
                           ? 'bg-[#E86B12] text-white shadow-sm'
-                          : 'border border-orange-200 bg-white text-[#1C1917] hover:bg-[#FFF4EB]'
+                          : 'border border-stone-200 bg-white text-[#1C1917] hover:bg-stone-100'
                       }`}
                     >
                       {category.label}
@@ -190,7 +190,7 @@ export function MediaGalleryPage() {
                 onClick={() =>
                   setSelectedItem({ src: item.imageUrl, title: item.title })
                 }
-                className="card-3d group relative aspect-[4/3] overflow-hidden rounded-2xl border border-orange-200/80 bg-[#1C1917] text-left shadow-md"
+                className="card-3d group relative aspect-[4/3] overflow-hidden rounded-2xl border border-stone-200 bg-[#1C1917] text-left shadow-md"
               >
                 <img
                   src={item.imageUrl}

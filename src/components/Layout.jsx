@@ -33,7 +33,7 @@ export function Layout({ children }) {
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFAF5] text-stone-900">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-stone-900">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"

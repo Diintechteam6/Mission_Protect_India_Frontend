@@ -94,7 +94,7 @@ export function ContactPage() {
     'w-full rounded-xl border border-navy-900/15 bg-saffron-100/50/70 py-2.5 pl-10 pr-3.5 text-sm text-navy-900 placeholder:text-white/70 transition-all focus:border-[#E86B12] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86B12]/20';
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       <section className="relative flex min-h-[300px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[360px]">
         <img
           src="/images/home/campaign-stage.jpg"
@@ -396,7 +396,7 @@ export function ContactPage() {
 
         {/* Full-Width 3-Column Message Categories */}
         <div className="lg:col-span-12">
-          <div className="rounded-2xl border border-orange-200/80 bg-white p-6 shadow-xs">
+          <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
             <h2 className="font-heading text-lg font-bold text-[#1C1917]">
               {t.contactExtra.routingHeading}
             </h2>
@@ -411,7 +411,7 @@ export function ContactPage() {
                       setErrors((prev) => ({ ...prev, subject: '' }));
                     }
                   }}
-                  className="block w-full rounded-xl border border-orange-200/80 bg-[#FFFAF5] p-4 text-left transition-colors hover:border-[#E86B12] hover:bg-[#FFF4EB]"
+                  className="block w-full rounded-xl border border-stone-200 bg-slate-50 p-4 text-left transition-colors hover:border-[#E86B12] hover:bg-stone-100"
                 >
                   <p className="text-sm font-bold text-[#1C1917]">{r.title}</p>
                   <p className="mt-1 text-xs text-stone-600">{r.desc}</p>

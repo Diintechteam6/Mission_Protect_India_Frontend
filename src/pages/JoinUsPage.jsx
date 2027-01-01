@@ -117,7 +117,7 @@ export function JoinUsPage() {
     'w-full rounded-xl border border-navy-900/15 bg-saffron-100/50/70 py-2.5 pl-10 pr-3.5 text-sm text-navy-900 placeholder:text-white/70 transition-all focus:border-[#E86B12] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86B12]/20';
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       <section className="relative flex min-h-[300px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[360px]">
         <img
           src="/images/about/intro-modi.jpg"

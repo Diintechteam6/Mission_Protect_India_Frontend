@@ -55,7 +55,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-orange-100 bg-white/95 shadow-xs backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-stone-200 bg-white/95 shadow-xs backdrop-blur-md">
       <div className="h-1 w-full bg-[#E86B12]" aria-hidden="true" />
       <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:min-h-[78px] sm:px-8 sm:py-3 lg:px-10">
         {/* Left: Logo + Brand Name */}
@@ -85,7 +85,7 @@ export function Navbar() {
               to={item.path}
               end={item.path === '/'}
               className={({ isActive }) =>
-                `group relative whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:bg-[#FFF4EB] hover:text-[#E86B12] ${
+                `group relative whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:bg-stone-100 hover:text-[#E86B12] ${
                   isActive ? 'text-[#E86B12]' : 'text-stone-700'
                 }`
               }
@@ -112,7 +112,7 @@ export function Navbar() {
             onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
             aria-label="Toggle language between English and Hindi"
             title={lang === 'hi' ? 'Switch to English' : 'हिन्दी में बदलें'}
-            className="relative inline-flex cursor-pointer items-center rounded-full border border-orange-200 bg-[#FFF4EB] p-1 text-xs font-bold shadow-2xs transition-colors hover:border-[#E86B12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
+            className="relative inline-flex cursor-pointer items-center rounded-full border border-stone-200 bg-stone-100 p-1 text-xs font-bold shadow-2xs transition-colors hover:border-[#E86B12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
           >
             <span
               className={`flex h-7 w-9 items-center justify-center rounded-full transition-all duration-200 ${
@@ -137,7 +137,7 @@ export function Navbar() {
             type="button"
             onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
             aria-label="Toggle language between English and Hindi"
-            className="relative inline-flex cursor-pointer items-center rounded-full border border-orange-200 bg-[#FFF4EB] p-0.5 text-[11px] font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
+            className="relative inline-flex cursor-pointer items-center rounded-full border border-stone-200 bg-stone-100 p-0.5 text-[11px] font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
           >
             <span
               className={`flex h-6 w-7 items-center justify-center rounded-full transition-all duration-200 ${
@@ -183,8 +183,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#FFF4EB] font-semibold text-[#E86B12]'
-                      : 'text-stone-700 hover:bg-[#FFF4EB] hover:text-[#E86B12]'
+                      ? 'bg-stone-100 font-semibold text-[#E86B12]'
+                      : 'text-stone-700 hover:bg-stone-100 hover:text-[#E86B12]'
                   }`
                 }
               >
@@ -194,7 +194,6 @@ export function Navbar() {
           </div>
         </nav>
       )}
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#E86B12] via-[#FFFFFF] to-[#096817]" aria-hidden="true" />
     </header>
   );
 }

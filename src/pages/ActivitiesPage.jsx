@@ -27,7 +27,7 @@ export function ActivitiesPage() {
   ];
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* Hero Banner */}
       <section className="relative flex min-h-[360px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[430px]">
         <img
@@ -67,7 +67,7 @@ export function ActivitiesPage() {
                 key={event.id}
                 data-aos="fade-up"
                 data-aos-delay={idx * 70}
-                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-md"
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <button
                   type="button"
@@ -105,7 +105,7 @@ export function ActivitiesPage() {
       </section>
 
       {/* Three-Phase Visual Roadmap */}
-      <section className="border-t border-orange-200/70 bg-white py-12 sm:py-16">
+      <section className="border-t border-stone-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <h2 className="font-heading text-2xl font-black text-[#1C1917] sm:text-3xl">
@@ -128,7 +128,7 @@ export function ActivitiesPage() {
                   key={p.phase}
                   data-aos="fade-up"
                   data-aos-delay={idx * 80}
-                  className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200 bg-[#FFFAF5] shadow-sm"
+                  className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-slate-50 shadow-sm"
                 >
                   <img
                     src={img}

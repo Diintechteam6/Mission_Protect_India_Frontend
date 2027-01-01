@@ -92,7 +92,7 @@ export function CampaignsPage() {
   ];
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* 1. Full-Bleed Hero Banner: अभियान - योजना - गतिविधियाँ */}
       <section className="relative flex min-h-[380px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[450px]">
         <img
@@ -139,7 +139,7 @@ export function CampaignsPage() {
                 key={pillar.badge}
                 data-aos="fade-up"
                 data-aos-delay={idx * 80}
-                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-md"
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <div className="flex flex-col items-center px-5 pt-6 text-center">
                   <span
@@ -173,7 +173,7 @@ export function CampaignsPage() {
         </div>
 
         {/* 3. Five Key Program Icons Row */}
-        <div className="mt-10 grid grid-cols-2 gap-4 rounded-3xl border border-orange-200/80 bg-white p-5 shadow-sm sm:grid-cols-3 lg:grid-cols-5 lg:p-6">
+        <div className="mt-10 grid grid-cols-2 gap-4 rounded-3xl border border-stone-200 bg-white p-5 shadow-sm sm:grid-cols-3 lg:grid-cols-5 lg:p-6">
           {fivePrograms.map((prog, idx) => {
             const Icon = prog.icon;
             return (
@@ -181,7 +181,7 @@ export function CampaignsPage() {
                 key={prog.title}
                 data-aos="fade-up"
                 data-aos-delay={idx * 60}
-                className="flex flex-col items-center rounded-2xl bg-[#FFFAF5] p-4 text-center transition-colors hover:bg-[#FFF4EB]"
+                className="flex flex-col items-center rounded-2xl bg-slate-50 p-4 text-center transition-colors hover:bg-stone-100"
               >
                 <span
                   className={`flex h-12 w-12 items-center justify-center rounded-full text-white shadow-sm ${prog.bg}`}
@@ -248,7 +248,7 @@ export function CampaignsPage() {
                 onClick={() => setSelectedPhoto({ src: photo.src, title })}
                 data-aos="fade-up"
                 data-aos-delay={idx * 60}
-                className="card-3d group relative aspect-[4/3] overflow-hidden rounded-2xl border border-orange-200/80 bg-[#1C1917] text-left shadow-sm"
+                className="card-3d group relative aspect-[4/3] overflow-hidden rounded-2xl border border-stone-200 bg-[#1C1917] text-left shadow-sm"
               >
                 <img
                   src={photo.src}
@@ -269,7 +269,7 @@ export function CampaignsPage() {
       {/* 6. Campaign Timeline (#timeline) */}
       <section
         id="timeline"
-        className="border-t border-orange-200/70 bg-white py-12 sm:py-14"
+        className="border-t border-stone-200 bg-white py-12 sm:py-14"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
@@ -283,7 +283,7 @@ export function CampaignsPage() {
             {c.timelinePlaceholders.map((item) => (
               <div
                 key={item.period}
-                className="rounded-2xl border border-orange-200/80 bg-[#FFFAF5] p-5"
+                className="rounded-2xl border border-stone-200 bg-slate-50 p-5"
               >
                 <span className="inline-block rounded-full bg-[#E86B12] px-3 py-0.5 text-[11px] font-bold text-white">
                   {item.period}

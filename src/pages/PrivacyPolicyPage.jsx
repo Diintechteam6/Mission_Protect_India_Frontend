@@ -236,7 +236,7 @@ export function PrivacyPolicyPage() {
   ];
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* Hero Banner */}
       <section className="relative flex min-h-[320px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[380px]">
         <img
@@ -276,8 +276,8 @@ export function PrivacyPolicyPage() {
               data-aos="fade-up"
               className={`scroll-mt-24 rounded-3xl border p-6 shadow-sm sm:p-8 ${
                 isAltBg
-                  ? 'border-orange-200/80 bg-[#FFF4EB]/60'
-                  : 'border-orange-200/70 bg-white'
+                  ? 'border-stone-200 bg-slate-100/80'
+                  : 'border-stone-200 bg-white'
               }`}
             >
               <div className="flex flex-wrap items-start gap-4 border-b border-stone-200/70 pb-4">

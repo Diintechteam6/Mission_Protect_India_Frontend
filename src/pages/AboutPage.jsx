@@ -148,7 +148,7 @@ export function AboutPage() {
   ];
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* 1. Clean Left-Aligned Full-Bleed Hero */}
       <section className="relative flex min-h-[380px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[450px]">
         <img
@@ -193,9 +193,9 @@ export function AboutPage() {
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div
             data-aos="fade-up"
-            className="rounded-3xl border border-orange-200/80 bg-white p-6 shadow-lg sm:p-8 lg:col-span-6"
+            className="rounded-3xl border border-stone-200 bg-white p-6 shadow-lg sm:p-8 lg:col-span-6"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHi ? 'हमारा परिचय' : 'Who We Are'}</span>
             </span>
@@ -213,7 +213,7 @@ export function AboutPage() {
             </p>
 
             <div className="mt-5 grid gap-2.5 text-sm font-semibold text-[#1C1917]">
-              <div className="flex items-center gap-2.5 rounded-xl bg-[#FFFAF5] px-3.5 py-2.5">
+              <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3.5 py-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#096817]" aria-hidden="true" />
                 <span>
                   {isHi
@@ -221,7 +221,7 @@ export function AboutPage() {
                     : 'Promoting Nation First and national security awareness'}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 rounded-xl bg-[#FFFAF5] px-3.5 py-2.5">
+              <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3.5 py-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#096817]" aria-hidden="true" />
                 <span>
                   {isHi
@@ -229,7 +229,7 @@ export function AboutPage() {
                     : 'Sharing public welfare schemes & development milestones'}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 rounded-xl bg-[#FFFAF5] px-3.5 py-2.5">
+              <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3.5 py-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#096817]" aria-hidden="true" />
                 <span>
                   {isHi
@@ -263,11 +263,11 @@ export function AboutPage() {
       </section>
 
       {/* 3. हमारी सोच और उद्देश्य (1 Large Left + 2 Horizontal Split Right) */}
-      <section className="border-y border-orange-200/70 bg-white py-12 sm:py-16">
+      <section className="border-y border-stone-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{isHi ? 'हमारी दिशा' : 'Our Direction'}</span>
               </span>
@@ -283,7 +283,7 @@ export function AboutPage() {
               type="button"
               onClick={() => setSelectedPhoto({ src: thoughts[0].image, title: thoughts[0].title })}
               data-aos="fade-up"
-              className="card-3d group relative aspect-[4/3] overflow-hidden rounded-3xl border border-orange-200/80 bg-[#1C1917] text-left shadow-lg lg:col-span-6 lg:aspect-auto lg:min-h-[380px]"
+              className="card-3d group relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-lg lg:col-span-6 lg:aspect-auto lg:min-h-[380px]"
             >
               <img
                 src={thoughts[0].image}
@@ -311,7 +311,7 @@ export function AboutPage() {
                   onClick={() => setSelectedPhoto({ src: item.image, title: item.title })}
                   data-aos="fade-up"
                   data-aos-delay={(idx + 1) * 80}
-                  className="card-3d group grid overflow-hidden rounded-3xl border border-orange-200/80 bg-[#FFFAF5] text-left shadow-md sm:grid-cols-12"
+                  className="card-3d group grid overflow-hidden rounded-3xl border border-stone-200 bg-slate-50 text-left shadow-md sm:grid-cols-12"
                 >
                   <div className="aspect-[16/10] overflow-hidden bg-stone-100 sm:col-span-6 sm:aspect-auto sm:min-h-[180px]">
                     <img
@@ -397,7 +397,7 @@ export function AboutPage() {
       </section>
 
       {/* 5. हमारा मिशन (2x2 Horizontal Split Mosaic) */}
-      <section className="border-b border-orange-200/70 bg-[#FFF4EB] py-12 sm:py-16">
+      <section className="border-b border-stone-200 bg-stone-100 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -419,7 +419,7 @@ export function AboutPage() {
                 onClick={() => setSelectedPhoto({ src: item.image, title: item.title })}
                 data-aos="fade-up"
                 data-aos-delay={idx * 70}
-                className={`card-3d group flex overflow-hidden rounded-3xl border border-orange-200 border-l-4 ${item.accent} bg-white text-left shadow-md`}
+                className={`card-3d group flex overflow-hidden rounded-3xl border border-stone-200 border-l-4 ${item.accent} bg-white text-left shadow-md`}
               >
                 <div className="w-2/5 shrink-0 overflow-hidden bg-stone-100">
                   <img
@@ -463,7 +463,7 @@ export function AboutPage() {
                 <div
                   data-aos="fade-up"
                   data-aos-delay={idx * 60}
-                  className="card-3d flex w-full flex-col items-center rounded-2xl border border-orange-200/80 bg-white px-3 py-4 text-center shadow-sm"
+                  className="card-3d flex w-full flex-col items-center rounded-2xl border border-stone-200 bg-white px-3 py-4 text-center shadow-sm"
                 >
                   <span
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm ${val.bg}`}
@@ -493,12 +493,12 @@ export function AboutPage() {
       {/* 7. हमारी गतिविधियाँ (Asymmetric Bento Gallery) */}
       <section
         id="activities"
-        className="scroll-mt-24 border-t border-orange-200/70 bg-white py-12 sm:py-16"
+        className="scroll-mt-24 border-t border-stone-200 bg-white py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{isHi ? 'जमीनी प्रयास' : 'On-Ground Initiatives'}</span>
               </span>
@@ -522,7 +522,7 @@ export function AboutPage() {
               type="button"
               onClick={() => setSelectedPhoto({ src: activities[0].src, title: activities[0].title })}
               data-aos="fade-up"
-              className="card-3d group relative aspect-[16/10] overflow-hidden rounded-3xl border border-orange-200/80 bg-[#1C1917] text-left shadow-md lg:col-span-5 lg:aspect-auto lg:min-h-[400px]"
+              className="card-3d group relative aspect-[16/10] overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-md lg:col-span-5 lg:aspect-auto lg:min-h-[400px]"
             >
               <img
                 src={activities[0].src}
@@ -546,7 +546,7 @@ export function AboutPage() {
                 onClick={() => setSelectedPhoto({ src: activities[1].src, title: activities[1].title })}
                 data-aos="fade-up"
                 data-aos-delay="70"
-                className="card-3d group relative aspect-[16/9] overflow-hidden rounded-3xl border border-orange-200/80 bg-[#1C1917] text-left shadow-md sm:col-span-2"
+                className="card-3d group relative aspect-[16/9] overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-md sm:col-span-2"
               >
                 <img
                   src={activities[1].src}
@@ -572,7 +572,7 @@ export function AboutPage() {
                   onClick={() => setSelectedPhoto({ src: act.src, title: act.title })}
                   data-aos="fade-up"
                   data-aos-delay={130 + idx * 60}
-                  className="card-3d group relative aspect-[16/10] overflow-hidden rounded-3xl border border-orange-200/80 bg-[#1C1917] text-left shadow-md"
+                  className="card-3d group relative aspect-[16/10] overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-md"
                 >
                   <img
                     src={act.src}

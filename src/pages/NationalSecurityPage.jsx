@@ -21,7 +21,7 @@ export function NationalSecurityPage() {
   ];
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* Full-Bleed Hero */}
       <section className="relative flex min-h-[380px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[450px]">
         <img
@@ -57,7 +57,7 @@ export function NationalSecurityPage() {
                 key={theme.title}
                 data-aos="fade-up"
                 data-aos-delay={idx * 70}
-                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-md"
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <button
                   type="button"
@@ -72,7 +72,7 @@ export function NationalSecurityPage() {
                   />
                 </button>
                 <div className="p-6">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF4EB] px-3 py-1 text-xs font-bold text-[#E86B12]">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-stone-100 px-3 py-1 text-xs font-bold text-[#E86B12]">
                     <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{isHi ? 'राष्ट्रीय संकल्प' : 'National Resolve'}</span>
                   </div>

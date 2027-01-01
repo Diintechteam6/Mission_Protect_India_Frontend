@@ -46,7 +46,7 @@ export function ModiAnshPage() {
   ];
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* 1. Full-Bleed Hero Section */}
       <section className="relative flex min-h-[400px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[480px]">
         <img
@@ -103,7 +103,7 @@ export function ModiAnshPage() {
 
       {/* 2. नरेंद्र मोदी जी का परिचय और राजनीतिक सफर */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid items-center gap-8 rounded-3xl border border-orange-200/80 bg-white p-6 shadow-md sm:p-10 lg:grid-cols-12">
+        <div className="grid items-center gap-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-md sm:p-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-3xl border-4 border-[#FFF4EB] shadow-lg">
               <img
@@ -115,7 +115,7 @@ export function ModiAnshPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
               <Flag className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHi ? 'परिचय एवं नेतृत्व' : 'Introduction & Leadership'}</span>
             </span>
@@ -138,7 +138,7 @@ export function ModiAnshPage() {
             </div>
 
             <div className="mt-6 grid grid-cols-3 gap-3">
-              <div className="rounded-2xl bg-[#FFF4EB] p-3.5 text-center">
+              <div className="rounded-2xl bg-stone-100 p-3.5 text-center">
                 <p className="font-heading text-lg font-black text-[#E86B12] sm:text-2xl">2001–14</p>
                 <p className="text-[11px] font-bold text-[#1C1917]">{isHi ? 'गुजरात CM' : 'Gujarat CM'}</p>
               </div>
@@ -146,7 +146,7 @@ export function ModiAnshPage() {
                 <p className="font-heading text-lg font-black text-[#096817] sm:text-2xl">3 बार</p>
                 <p className="text-[11px] font-bold text-[#1C1917]">{isHi ? 'प्रधानमंत्री (2014, 19, 24)' : 'Prime Minister'}</p>
               </div>
-              <div className="rounded-2xl bg-[#FFF4EB] p-3.5 text-center">
+              <div className="rounded-2xl bg-stone-100 p-3.5 text-center">
                 <p className="font-heading text-lg font-black text-[#E86B12] sm:text-2xl">2047</p>
                 <p className="text-[11px] font-bold text-[#1C1917]">{isHi ? 'विकसित भारत लक्ष्य' : 'Viksit Bharat Goal'}</p>
               </div>
@@ -156,11 +156,11 @@ export function ModiAnshPage() {
       </section>
 
       {/* 3. प्रारंभिक जीवन एवं शिक्षा + संगठनात्मक यात्रा */}
-      <section className="border-y border-orange-200/70 bg-white py-12 sm:py-16">
+      <section className="border-y border-stone-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-2">
             {/* Early Life & Education */}
-            <article className="flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-[#FFFAF5] shadow-sm">
+            <article className="flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-slate-50 shadow-sm">
               <img
                 src="/images/home/leadership-rally.jpg"
                 alt={isHi ? 'प्रारंभिक जीवन एवं जन जुड़ाव' : 'Early Life and Public Connect'}
@@ -191,7 +191,7 @@ export function ModiAnshPage() {
             </article>
 
             {/* Organizational Life */}
-            <article className="flex flex-col overflow-hidden rounded-3xl border border-green-200 bg-[#FFFAF5] shadow-sm">
+            <article className="flex flex-col overflow-hidden rounded-3xl border border-green-200 bg-slate-50 shadow-sm">
               <img
                 src="/images/home/leadership-parliament.jpg"
                 alt={isHi ? 'संगठनात्मक जीवन और नेतृत्व' : 'Organizational Leadership'}
@@ -209,8 +209,8 @@ export function ModiAnshPage() {
                 <div className="mt-3 space-y-3 text-sm leading-7 text-stone-700">
                   <p>
                     {isHi
-                      ? 'युवावस्था से ही सामाजिक और राष्ट्रीय कार्यों से जुड़कर उन्होंने अनुशासन, परिश्रम और संगठन निर्माण का गहन अनुभव प्राप्त किया। 1987 में वे भारतीय जनता पार्टी (गुजरात) से जुड़े और अपनी कार्यशैली से संगठन को बूथ स्तर तक मज़बूत किया।'
-                      : 'Dedicated to social and national service from youth, he joined BJP Gujarat in 1987 and strengthened the grassroots booth-level organization with tireless discipline.'}
+                      ? 'युवावस्था से ही सामाजिक और राष्ट्रीय कार्यों से जुड़कर उन्होंने अनुशासन, परिश्रम और संगठन निर्माण का गहन अनुभव प्राप्त किया। 1987 से गुजरात में संगठन और जन-संपर्क को बूथ स्तर तक मज़बूत किया।'
+                      : 'Dedicated to social and national service from youth, he strengthened grassroots organization and citizen outreach across Gujarat from 1987.'}
                   </p>
                   <p>
                     {isHi
@@ -272,7 +272,7 @@ export function ModiAnshPage() {
       </section>
 
       {/* 5. प्रधानमंत्री के रूप में प्रमुख उपलब्धियाँ व कल्याणकारी योजनाएँ */}
-      <section className="border-y border-orange-200/70 bg-white py-12 sm:py-16">
+      <section className="border-y border-stone-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F5EA] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#096817]">
@@ -297,7 +297,7 @@ export function ModiAnshPage() {
                 key={item.titleEn}
                 data-aos="fade-up"
                 data-aos-delay={idx * 70}
-                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-[#FFFAF5] shadow-sm"
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-slate-50 shadow-sm"
               >
                 <button
                   type="button"
@@ -337,7 +337,7 @@ export function ModiAnshPage() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
               <Route className="h-3.5 w-3.5" />
               <span>{isHi ? 'विकसित भारत 2047' : 'Viksit Bharat 2047'}</span>
             </span>
@@ -387,7 +387,7 @@ export function ModiAnshPage() {
       </section>
 
       {/* 7. डिजिटल इंडिया, मेक इन इंडिया और स्वच्छ भारत अभियान */}
-      <section className="border-y border-orange-200/70 bg-[#FFF4EB] py-12 sm:py-16">
+      <section className="border-y border-stone-200 bg-stone-100 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
             <h2 className="font-heading text-2xl font-black text-[#1C1917] sm:text-4xl">
@@ -403,7 +403,7 @@ export function ModiAnshPage() {
                 key={camp.titleEn}
                 data-aos="fade-up"
                 data-aos-delay={idx * 70}
-                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-md"
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <img
                   src={camp.image}
@@ -430,7 +430,7 @@ export function ModiAnshPage() {
 
       {/* 8. अंतरराष्ट्रीय स्तर पर भारत की भूमिका */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid items-center gap-8 rounded-3xl border border-orange-200/80 bg-white p-6 shadow-md sm:p-10 lg:grid-cols-12">
+        <div className="grid items-center gap-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-md sm:p-10 lg:grid-cols-12">
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
             <img
               src="/images/home/campaign-g20.jpg"
@@ -470,7 +470,7 @@ export function ModiAnshPage() {
       </section>
 
       {/* 9. युवाओं, महिलाओं, किसानों और गरीबों के लिए पहल */}
-      <section className="border-y border-orange-200/70 bg-white py-12 sm:py-16">
+      <section className="border-y border-stone-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
             <h2 className="font-heading text-2xl font-black text-[#1C1917] sm:text-4xl">
@@ -486,7 +486,7 @@ export function ModiAnshPage() {
                 key={item.groupEn}
                 data-aos="fade-up"
                 data-aos-delay={idx * 60}
-                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-[#FFFAF5] shadow-sm"
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-slate-50 shadow-sm"
               >
                 <img
                   src={item.image}
@@ -511,7 +511,7 @@ export function ModiAnshPage() {
       {/* 10. प्रमुख उपलब्धियों की Timeline */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="mb-8 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EB] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
             <Calendar className="h-3.5 w-3.5" />
             <span>{isHi ? 'प्रमुख पड़ाव' : 'Key Milestones'}</span>
           </span>
@@ -526,7 +526,7 @@ export function ModiAnshPage() {
               key={step.year}
               data-aos="fade-up"
               data-aos-delay={idx * 60}
-              className="rounded-3xl border border-orange-200/80 bg-white p-6 shadow-sm"
+              className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
             >
               <span
                 className={`inline-block rounded-full px-3.5 py-1 text-xs font-black text-white ${
@@ -547,7 +547,7 @@ export function ModiAnshPage() {
       </section>
 
       {/* 11. 7 Core Principles (#principles) */}
-      <section id="principles" className="scroll-mt-24 border-y border-orange-200/70 bg-white py-12 sm:py-16">
+      <section id="principles" className="scroll-mt-24 border-y border-stone-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
             <h2 className="font-heading text-2xl font-black text-[#1C1917] sm:text-4xl">
@@ -559,7 +559,7 @@ export function ModiAnshPage() {
             {m.sevenPrinciples.map((p, idx) => (
               <div
                 key={p.number}
-                className="card-3d rounded-3xl border border-orange-200/80 bg-[#FFFAF5] p-5 shadow-xs"
+                className="card-3d rounded-3xl border border-stone-200 bg-slate-50 p-5 shadow-xs"
               >
                 <span
                   className={`inline-flex h-9 w-9 items-center justify-center rounded-xl text-sm font-black text-white ${
@@ -609,7 +609,7 @@ export function ModiAnshPage() {
                     key={photo.src}
                     type="button"
                     onClick={() => setSelectedPhoto(photo)}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-orange-200 bg-[#1C1917] text-left shadow-sm"
+                    className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-stone-200 bg-[#1C1917] text-left shadow-sm"
                   >
                     <img
                       src={photo.src}
@@ -650,7 +650,7 @@ export function ModiAnshPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-orange-200 bg-white p-5 shadow-sm">
+            <div className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm">
               <h3 className="font-heading text-base font-black text-[#1C1917]">
                 {isHi ? 'आधिकारिक स्रोत एवं मीडिया' : 'Official Sources & Media'}
               </h3>

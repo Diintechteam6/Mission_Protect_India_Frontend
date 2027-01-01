@@ -25,7 +25,7 @@ export function EventsPage() {
   ];
 
   return (
-    <div className="bg-[#FFFAF5]">
+    <div className="bg-slate-50">
       {/* Hero Banner */}
       <section className="relative flex min-h-[360px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[430px]">
         <img
@@ -65,7 +65,7 @@ export function EventsPage() {
                 key={event.id}
                 data-aos="fade-up"
                 data-aos-delay={idx * 80}
-                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-md"
+                className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <button
                   type="button"
@@ -114,7 +114,7 @@ export function EventsPage() {
                 key={fmt.title}
                 data-aos="fade-up"
                 data-aos-delay={idx * 70}
-                className="card-3d overflow-hidden rounded-3xl border border-orange-200/80 bg-white shadow-sm"
+                className="card-3d overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm"
               >
                 <img
                   src={formatImages[idx % formatImages.length]}
