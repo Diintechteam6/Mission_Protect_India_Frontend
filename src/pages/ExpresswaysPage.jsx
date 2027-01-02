@@ -58,8 +58,6 @@ export function ExpresswaysPage() {
               <article
                 key={item.id}
                 id={item.id}
-                data-aos="fade-up"
-                data-aos-delay={(idx % 3) * 70}
                 className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <button

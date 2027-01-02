@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, MapPin, Sparkles } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -63,8 +63,6 @@ export function EventsPage() {
             return (
               <article
                 key={event.id}
-                data-aos="fade-up"
-                data-aos-delay={idx * 80}
                 className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <button
@@ -112,8 +110,6 @@ export function EventsPage() {
             {t.eventsExtra.formats.map((fmt, idx) => (
               <div
                 key={fmt.title}
-                data-aos="fade-up"
-                data-aos-delay={idx * 70}
                 className="card-3d overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm"
               >
                 <img

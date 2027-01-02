@@ -85,7 +85,7 @@ export function MediaGalleryPage() {
               <span>{isHi ? 'Mission Protect India • मीडिया गैलरी' : 'Mission Protect India • Media'}</span>
             </span>
 
-            <h1 className="mt-4 font-heading text-4xl font-black text-white drop-shadow-md sm:text-5xl">
+            <h1 className="mt-4 font-heading text-3xl font-black text-white drop-shadow-md sm:text-5xl">
               {isHi ? 'मीडिया गैलरी (Media Gallery)' : 'Media Gallery'}
             </h1>
 
@@ -140,15 +140,13 @@ export function MediaGalleryPage() {
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((item, idx) => (
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+          {filteredItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setSelectedItem({ src: item.imageUrl, title: item.title })}
-              data-aos="fade-up"
-              data-aos-delay={(idx % 6) * 60}
-              className="card-3d group relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-md"
+              className="card-3d group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-stone-200 bg-[#1C1917] text-left shadow-md sm:rounded-3xl"
             >
               <img
                 src={item.imageUrl}
@@ -157,16 +155,16 @@ export function MediaGalleryPage() {
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
-                <div>
-                  <span className="inline-block rounded-full bg-[#096817] px-3 py-0.5 text-[11px] font-bold shadow-xs">
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5 text-white sm:gap-3 sm:p-5">
+                <div className="min-w-0">
+                  <span className="inline-block rounded-full bg-[#096817] px-2 py-0.5 text-[9px] font-bold shadow-xs sm:px-3 sm:text-[11px]">
                     {item.categoryLabel}
                   </span>
-                  <h3 className="mt-1.5 font-heading text-lg font-bold leading-snug">
+                  <h3 className="mt-1 truncate font-heading text-xs font-bold leading-snug sm:mt-1.5 sm:whitespace-normal sm:text-lg">
                     {item.title}
                   </h3>
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-xs transition-colors group-hover:bg-[#E86B12]">
+                <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-xs transition-colors group-hover:bg-[#E86B12] sm:flex">
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
@@ -188,13 +186,13 @@ export function MediaGalleryPage() {
             </h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6">
             {videos.map((vid, idx) => (
               <div
                 key={vid.src}
-                data-aos="fade-up"
-                data-aos-delay={idx * 70}
-                className="flex flex-col overflow-hidden rounded-3xl border border-white/15 bg-black/40 shadow-xl"
+                className={`flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-xl sm:rounded-3xl ${
+                  idx === 2 ? 'col-span-2 sm:col-span-1' : 'col-span-1'
+                }`}
               >
                 <div className="flex items-center justify-between bg-[#E86B12] px-5 py-3 text-xs font-bold text-white">
                   <span className="inline-flex items-center gap-1.5">

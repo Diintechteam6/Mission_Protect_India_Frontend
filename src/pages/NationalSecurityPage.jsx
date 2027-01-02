@@ -140,7 +140,7 @@ export function NationalSecurityPage() {
               <span>{isHi ? 'Mission Protect India • राष्ट्रीय सुरक्षा' : 'Mission Protect India • National Security'}</span>
             </span>
 
-            <h1 className="mt-4 font-heading text-4xl font-black text-white drop-shadow-md sm:text-5xl">
+            <h1 className="mt-4 font-heading text-3xl font-black text-white drop-shadow-md sm:text-5xl">
               {isHi ? 'राष्ट्रीय सुरक्षा एवं नागरिक जागरूकता' : 'National Security & Civic Awareness'}
             </h1>
 
@@ -167,15 +167,13 @@ export function NationalSecurityPage() {
           </h2>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {securityPillars.map((pillar, idx) => {
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8">
+          {securityPillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={pillar.title}
-                data-aos="fade-up"
-                data-aos-delay={idx * 70}
-                className="card-3d group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg transition-colors hover:border-[#E86B12]"
+                className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg transition-colors hover:border-[#E86B12] sm:rounded-3xl"
               >
                 <button
                   type="button"
@@ -190,24 +188,24 @@ export function NationalSecurityPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/75 via-transparent to-transparent" />
                   <span
-                    className={`absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold text-white shadow-md ${pillar.accent}`}
+                    className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow-md sm:left-5 sm:top-5 sm:gap-1.5 sm:px-3.5 sm:py-1 sm:text-xs ${pillar.accent}`}
                   >
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{pillar.tag}</span>
+                    <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                    <span className="truncate">{pillar.tag}</span>
                   </span>
                 </button>
 
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div className="flex flex-1 flex-col justify-between p-3 sm:p-6 md:p-7">
                   <div>
-                    <h3 className="font-heading text-2xl font-black text-[#0F2942]">
+                    <h3 className="font-heading text-sm font-black leading-snug text-[#0F2942] sm:text-2xl">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                    <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-600 sm:mt-2.5 sm:line-clamp-none sm:text-base sm:leading-relaxed">
                       {pillar.summary}
                     </p>
                   </div>
 
-                  <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
+                  <ul className="mt-3 hidden space-y-2 border-t border-slate-100 pt-3 sm:mt-5 sm:block sm:pt-4">
                     {pillar.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5 text-sm font-medium text-[#0F2942]">
                         <CheckCircle2
@@ -241,7 +239,6 @@ export function NationalSecurityPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Current Awareness Activities */}
             <div
-              data-aos="fade-up"
               className="rounded-3xl border border-slate-200 bg-white p-6 shadow-md sm:p-8"
             >
               <div className="flex items-center gap-3">
@@ -273,8 +270,6 @@ export function NationalSecurityPage() {
 
             {/* Proposed Upcoming Activities */}
             <div
-              data-aos="fade-up"
-              data-aos-delay="80"
               className="rounded-3xl border border-slate-200 bg-white p-6 shadow-md sm:p-8"
             >
               <div className="flex items-center gap-3">

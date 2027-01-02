@@ -75,3 +75,25 @@ export async function deleteJoinEnquiry(id) {
   }
   return data;
 }
+
+export async function saveChatLog(payload) {
+  return postJson('/api/chat', payload);
+}
+
+export async function fetchChatLogs() {
+  const response = await fetch(`${API_BASE}/api/chat`);
+  const data = await response.json();
+  if (!response.ok || !data?.success) {
+    throw new Error(data?.message || 'Failed to load chat logs');
+  }
+  return data.items || [];
+}
+
+export async function deleteChatLog(id) {
+  const response = await fetch(`${API_BASE}/api/chat/${id}`, { method: 'DELETE' });
+  const data = await response.json();
+  if (!response.ok || !data?.success) {
+    throw new Error(data?.message || 'Failed to delete chat log');
+  }
+  return data;
+}

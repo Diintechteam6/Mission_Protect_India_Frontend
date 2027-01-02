@@ -267,7 +267,7 @@ export function PrivacyPolicyPage() {
               <span>{isHi ? 'Mission Protect India • गोपनीयता नीति' : 'Mission Protect India • Privacy Policy'}</span>
             </span>
 
-            <h1 className="mt-4 font-heading text-4xl font-black text-white drop-shadow-md sm:text-5xl">
+            <h1 className="mt-4 font-heading text-3xl font-black text-white drop-shadow-md sm:text-5xl">
               {isHi ? 'गोपनीयता नीति एवं डेटा सुरक्षा' : 'Privacy Policy & Data Security'}
             </h1>
 
@@ -337,7 +337,6 @@ export function PrivacyPolicyPage() {
               <section
                 key={sec.id}
                 id={sec.id}
-                data-aos="fade-up"
                 className={`scroll-mt-24 rounded-3xl border border-stone-200 p-6 shadow-sm sm:p-8 ${
                   isAltBg ? 'bg-stone-50' : 'bg-white'
                 }`}
@@ -400,7 +399,6 @@ export function PrivacyPolicyPage() {
           {/* 10. Distinct Visual Card: Policy Updates */}
           <section
             id="updates"
-            data-aos="fade-up"
             className="scroll-mt-24 rounded-3xl border-l-4 border-[#096817] bg-[#E8F5EA] p-6 shadow-sm sm:p-8"
           >
             <div className="flex items-start gap-4">
@@ -436,7 +434,6 @@ export function PrivacyPolicyPage() {
           {/* 11. Distinct Visual Card: Contact Information */}
           <section
             id="contact-info"
-            data-aos="fade-up"
             className="scroll-mt-24 overflow-hidden rounded-3xl bg-[#1C1917] p-6 text-white shadow-xl sm:p-10"
           >
             <div className="flex flex-col justify-between gap-6">

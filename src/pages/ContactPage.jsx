@@ -133,7 +133,6 @@ export function ContactPage() {
             />
           </div>
           <div
-            data-aos="fade-up"
             className="overflow-hidden rounded-2xl border border-orange-300/40 bg-gradient-to-br from-[#E86B12] via-[#E86B12] to-[#E86B12] text-white shadow-lg"
           >
             <div className="h-1.5 w-full bg-gradient-to-r from-white via-[#096817] to-white" />
@@ -193,8 +192,6 @@ export function ContactPage() {
 
         {/* Right Form Card */}
         <div
-          data-aos="fade-up"
-          data-aos-delay="100"
           className="overflow-hidden rounded-2xl border border-navy-900/15 bg-white shadow-lg lg:col-span-7"
         >
           <div className="border-b border-navy-900/10 bg-saffron-100/50/70 px-6 py-4 sm:px-8">

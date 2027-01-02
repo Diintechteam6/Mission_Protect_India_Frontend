@@ -29,19 +29,21 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         {/* Top Brand + Quick CTA Bar */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-stone-800 pb-8 md:flex-row md:items-center">
-          <div className="flex items-center gap-3.5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E86B12]/40 bg-[#E86B12]/15 text-[#E86B12]">
-              <Shield className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="font-heading text-xl font-black text-white sm:text-2xl">
-                {t.brandName}
-              </h2>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#E86B12]">
-                {t.footer.taglinePrimary}
-              </p>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-3 rounded-2xl bg-white px-3.5 py-2 shadow-md transition-transform hover:scale-[1.01]"
+          >
+            <div className="flex h-9 w-14 shrink-0 items-center justify-center overflow-hidden">
+              <img
+                src="/images/mpi-logo.png"
+                alt={t.brandName}
+                className="h-full w-full scale-[1.6] object-contain"
+              />
             </div>
-          </div>
+            <h2 className="font-heading text-base font-black text-[#1C1917] sm:text-lg">
+              {t.brandName}
+            </h2>
+          </Link>
 
           <div className="flex flex-wrap gap-3">
             <Link

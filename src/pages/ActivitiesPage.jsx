@@ -65,8 +65,6 @@ export function ActivitiesPage() {
             return (
               <article
                 key={event.id}
-                data-aos="fade-up"
-                data-aos-delay={idx * 70}
                 className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md"
               >
                 <button
@@ -126,8 +124,6 @@ export function ActivitiesPage() {
               return (
                 <div
                   key={p.phase}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 80}
                   className="card-3d flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-slate-50 shadow-sm"
                 >
                   <img

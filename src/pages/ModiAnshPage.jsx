@@ -282,7 +282,7 @@ export function ModiAnshPage() {
               <span>{isHi ? 'Mission Protect India • वैचारिक अवधारणा' : 'Mission Protect India • Ideology'}</span>
             </span>
 
-            <h1 className="mt-4 font-heading text-4xl font-black text-white drop-shadow-md sm:text-5xl">
+            <h1 className="mt-4 font-heading text-3xl font-black text-white drop-shadow-md sm:text-5xl">
               {isHi ? 'मोदी अंश (Modi Ansh)' : 'Modi Ansh'}
             </h1>
 
@@ -300,7 +300,7 @@ export function ModiAnshPage() {
       {/* 1. मोदी अंश क्या है? & इसकी परिकल्पना क्यों की गई? */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6" data-aos="fade-up">
+          <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHi ? 'मुख्य अवधारणा' : 'Core Concept'}</span>
@@ -328,7 +328,7 @@ export function ModiAnshPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6" data-aos="fade-up" data-aos-delay="90">
+          <div className="lg:col-span-6">
             <button
               type="button"
               onClick={() =>
@@ -391,7 +391,7 @@ export function ModiAnshPage() {
             </h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {sevenPrinciples.map((item, idx) => {
               const Icon = item.icon;
               const isLast = idx === sevenPrinciples.length - 1;
@@ -400,10 +400,8 @@ export function ModiAnshPage() {
                   key={item.num}
                   type="button"
                   onClick={() => setSelectedPhoto({ src: item.src, title: item.title })}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 60}
-                  className={`card-3d group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white text-left shadow-md transition-colors hover:border-[#E86B12] ${
-                    isLast ? 'sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-12' : ''
+                  className={`card-3d group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-md transition-colors hover:border-[#E86B12] sm:rounded-3xl ${
+                    isLast ? 'col-span-2 lg:col-span-3 lg:grid lg:grid-cols-12' : 'col-span-1'
                   }`}
                 >
                   <div
@@ -418,22 +416,22 @@ export function ModiAnshPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span
-                      className={`absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm ${item.accent}`}
+                      className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow-sm sm:left-4 sm:top-4 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-xs ${item.accent}`}
                     >
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                       <span>{item.num}</span>
                     </span>
                   </div>
 
                   <div
-                    className={`flex flex-1 flex-col justify-center p-6 ${
+                    className={`flex flex-1 flex-col justify-center p-3 sm:p-6 ${
                       isLast ? 'lg:col-span-7 lg:p-8' : ''
                     }`}
                   >
-                    <h3 className="font-heading text-xl font-black text-[#1C1917] sm:text-2xl">
+                    <h3 className="font-heading text-sm font-black leading-snug text-[#1C1917] sm:text-2xl">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone-600 sm:text-base">
+                    <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-stone-600 sm:mt-2 sm:line-clamp-none sm:text-base sm:leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -457,19 +455,21 @@ export function ModiAnshPage() {
             </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
             {futureIndiaPillars.map((pillar, idx) => (
               <div
                 key={pillar.num}
-                data-aos="fade-up"
-                data-aos-delay={idx * 60}
-                className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-xs transition-colors hover:border-[#E86B12]"
+                className={`rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs transition-colors hover:border-[#E86B12] sm:rounded-3xl sm:p-6 ${
+                  idx === futureIndiaPillars.length - 1 ? 'col-span-2 lg:col-span-1' : 'col-span-1'
+                }`}
               >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E86B12] text-xs font-black text-white">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-[#E86B12] text-[11px] font-black text-white sm:h-9 sm:w-9 sm:text-xs">
                   {pillar.num}
                 </span>
-                <h3 className="mt-4 font-heading text-lg font-black text-white">{pillar.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-stone-200 sm:text-sm">
+                <h3 className="mt-2.5 font-heading text-sm font-black text-white sm:mt-4 sm:text-lg">
+                  {pillar.title}
+                </h3>
+                <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-stone-200 sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
                   {pillar.sub}
                 </p>
               </div>
@@ -481,7 +481,7 @@ export function ModiAnshPage() {
       {/* 4. प्रथम मोदी अंश सम्मानित व्यक्ति – श्री अमित शाह जी */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid items-center gap-10 rounded-3xl border border-stone-200 bg-white p-6 shadow-xl sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-5" data-aos="fade-up">
+          <div className="lg:col-span-5">
             <button
               type="button"
               onClick={() =>
@@ -505,7 +505,7 @@ export function ModiAnshPage() {
             </button>
           </div>
 
-          <div className="lg:col-span-7" data-aos="fade-up" data-aos-delay="90">
+          <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#096817]">
               <Award className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHi ? 'प्रथम मोदी अंश सम्मानित व्यक्ति' : 'First Modi Ansh Honouree'}</span>
@@ -542,7 +542,7 @@ export function ModiAnshPage() {
       <section className="border-y border-stone-200 bg-stone-50 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5" data-aos="fade-up">
+            <div className="lg:col-span-5">
               <button
                 type="button"
                 onClick={() =>
@@ -571,7 +571,7 @@ export function ModiAnshPage() {
               </button>
             </div>
 
-            <div className="lg:col-span-7" data-aos="fade-up" data-aos-delay="90">
+            <div className="lg:col-span-7">
               <h2 className="font-heading text-3xl font-black text-[#1C1917] sm:text-4xl">
                 {isHi ? 'मोदी अंश सम्मान की रूपरेखा' : 'Modi Ansh Honour Framework'}
               </h2>
@@ -628,29 +628,31 @@ export function ModiAnshPage() {
           </Link>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {articles.map((art, idx) => (
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          {articles.map((art) => (
             <div
               key={art.title}
-              data-aos="fade-up"
-              data-aos-delay={idx * 60}
-              className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-stone-50 p-6 shadow-xs transition-colors hover:border-[#E86B12]"
+              className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-stone-50 p-3.5 shadow-xs transition-colors hover:border-[#E86B12] sm:rounded-3xl sm:p-6"
             >
               <div>
-                <span className="inline-block rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#096817] shadow-2xs">
+                <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#096817] shadow-2xs sm:px-3 sm:py-1 sm:text-[11px]">
                   {art.tag}
                 </span>
-                <h3 className="mt-3 font-heading text-lg font-black text-[#1C1917]">{art.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">{art.summary}</p>
+                <h3 className="mt-2 font-heading text-sm font-black leading-snug text-[#1C1917] sm:mt-3 sm:text-lg">
+                  {art.title}
+                </h3>
+                <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-stone-600 sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
+                  {art.summary}
+                </p>
               </div>
 
-              <div className="mt-5 border-t border-stone-200/80 pt-3.5">
+              <div className="mt-3 border-t border-stone-200/80 pt-2.5 sm:mt-5 sm:pt-3.5">
                 <Link
                   to="/national-security"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E86B12] hover:text-[#096817]"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E86B12] hover:text-[#096817] sm:gap-1.5 sm:text-xs"
                 >
-                  <span>{isHi ? 'विमर्श देखें' : 'Explore Discourse'}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <span>{isHi ? 'विमर्श देखें' : 'Explore'}</span>
+                  <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </Link>
               </div>
             </div>

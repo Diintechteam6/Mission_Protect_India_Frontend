@@ -8,7 +8,6 @@ export function FaqAccordion({ title, subtitle, items }) {
 
   return (
     <section
-      data-aos="fade-up"
       className="rounded-2xl border border-navy-900/15 bg-white p-6 shadow-xs sm:p-8"
     >
       {title && (

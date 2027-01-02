@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
+  Bot,
   Camera,
   CheckCircle2,
   Database,
@@ -31,8 +32,10 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSiteContent } from '../context/SiteContentContext';
 import {
   checkBackendHealth,
+  deleteChatLog,
   deleteContactMessage,
   deleteJoinEnquiry,
+  fetchChatLogs,
   fetchContactMessages,
   fetchJoinEnquiries,
 } from '../utils/api';
@@ -69,6 +72,7 @@ export function AdminPage() {
   const [health, setHealth] = useState({ status: 'checking', database: 'checking' });
   const [joins, setJoins] = useState([]);
   const [contacts, setContacts] = useState([]);
+  const [chats, setChats] = useState([]);
   const [loadingData, setLoadingData] = useState(false);
   const [apiError, setApiError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -129,7 +133,7 @@ export function AdminPage() {
     setLoadingData(true);
     setApiError('');
     try {
-      const [h, j, c] = await Promise.all([
+      const [h, j, c, ch] = await Promise.all([
         checkBackendHealth().catch(() => ({ status: 'offline', database: 'disconnected' })),
         fetchJoinEnquiries().catch((e) => {
           setApiError(e.message);
@@ -139,10 +143,12 @@ export function AdminPage() {
           setApiError(e.message);
           return [];
         }),
+        fetchChatLogs().catch(() => []),
       ]);
       setHealth(h);
       setJoins(j);
       setContacts(c);
+      setChats(ch);
     } finally {
       setLoadingData(false);
     }
@@ -191,6 +197,16 @@ export function AdminPage() {
       await deleteContactMessage(id);
       setContacts((prev) => prev.filter((item) => item._id !== id));
       showToast(isHi ? 'संदेश हटाया गया।' : 'Message deleted.');
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  async function handleDeleteChatSession(ids) {
+    try {
+      await Promise.all(ids.map((id) => deleteChatLog(id)));
+      setChats((prev) => prev.filter((item) => !ids.includes(item._id)));
+      showToast('Conversation deleted.');
     } catch (err) {
       showToast(err.message);
     }
@@ -267,6 +283,31 @@ export function AdminPage() {
       .includes(searchQuery.toLowerCase())
   );
 
+  const chatSessions = Object.values(
+    filteredChats.reduce((acc, item) => {
+      const key = item.sessionId || item._id;
+      if (!acc[key]) {
+        acc[key] = {
+          sessionId: key,
+          lang: item.lang || 'hi',
+          pagePath: item.pagePath || '/',
+          latestAt: item.createdAt,
+          messages: [],
+        };
+      }
+      acc[key].messages.push(item);
+      if (new Date(item.createdAt) > new Date(acc[key].latestAt)) {
+        acc[key].latestAt = item.createdAt;
+      }
+      return acc;
+    }, {})
+  ).map((sess) => ({
+    ...sess,
+    messages: [...sess.messages].sort(
+      (a, b) => new Date(a.createdAt) - new Date(b.createdAt)
+    ),
+  }));
+
   if (!authed) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F7F3EB] p-4 sm:p-6">
@@ -284,13 +325,12 @@ export function AdminPage() {
             />
 
             <div className="relative z-10 flex items-center justify-between gap-2 p-5">
-              <div className="flex items-center gap-2 text-white">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E86B12] text-xs font-black text-white shadow-sm">
-                  M
-                </span>
-                <span className="text-xs font-bold tracking-wide drop-shadow-xs sm:text-sm">
-                  Mission Protect India
-                </span>
+              <div className="overflow-hidden rounded-xl bg-white px-2 py-0.5 shadow-sm">
+                <img
+                  src="/images/mpi-logo.png"
+                  alt="Mission Protect India"
+                  className="h-8 w-24 scale-[1.3] object-contain"
+                />
               </div>
               <span className="rounded-full bg-[#E86B12] px-3 py-1 text-[11px] font-bold text-white shadow-sm">
                 Admin Panel
@@ -301,11 +341,13 @@ export function AdminPage() {
           {/* Right Side: Minimal Clean Login Form */}
           <div className="flex flex-col justify-center bg-white p-7 sm:p-10">
             <div className="mx-auto w-full max-w-sm">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-orange-200 bg-orange-50 text-[#E86B12]">
-                <Shield className="h-5 w-5" />
-              </span>
+              <img
+                src="/images/mpi-logo.png"
+                alt="Mission Protect India"
+                className="h-12 w-32 scale-[1.2] origin-left object-contain"
+              />
 
-              <h1 className="mt-4 font-heading text-2xl font-black text-[#1C1917]">
+              <h1 className="mt-3 font-heading text-2xl font-black text-[#1C1917]">
                 {isHi ? 'एडमिन लॉगिन' : 'Admin Sign In'}
               </h1>
               <p className="mt-1 text-xs text-stone-500">
@@ -384,6 +426,7 @@ export function AdminPage() {
     { id: 'overview', label: isHi ? 'डैशबोर्ड' : 'Dashboard', icon: LayoutDashboard },
     { id: 'joins', label: isHi ? 'जुड़ें आवेदन' : 'Join Enquiries', badge: joins.length, icon: Users },
     { id: 'contacts', label: isHi ? 'संपर्क संदेश' : 'Contact Messages', badge: contacts.length, icon: MessageSquare },
+    { id: 'chats', label: 'AI Chat Logs', badge: chatSessions.length, icon: Bot },
     { id: 'home', label: isHi ? 'होम' : 'Home', icon: Home },
     { id: 'images', label: isHi ? 'पेज इमेज मैनेजर' : 'Page Images', icon: Camera },
     { id: 'gallery', label: isHi ? 'मीडिया गैलरी' : 'Media Gallery', icon: Newspaper },
@@ -412,24 +455,28 @@ export function AdminPage() {
         <div>
           <div className="h-1 w-full bg-gradient-to-r from-[#E86B12] via-white to-[#096817]" />
           {/* Sidebar Brand Header */}
-          <div className="flex items-center justify-between border-b border-stone-800 px-5 py-5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E86B12] text-white shadow-md shadow-[#E86B12]/30">
-                <Shield className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="font-heading text-sm font-black tracking-wide text-white">
+          <div className="flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-10 w-14 shrink-0 items-center justify-center overflow-hidden">
+                <img
+                  src="/images/mpi-logo.png"
+                  alt="Mission Protect India"
+                  className="h-full w-full scale-[1.85] object-contain"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="truncate font-heading text-xs font-black tracking-tight text-[#1C1917]">
                   Mission Protect India
                 </p>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-orange-300">
-                  Admin Workspace
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#E86B12]">
+                  Admin Panel
                 </p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="rounded-lg p-1 text-stone-400 hover:bg-stone-800 hover:text-white lg:hidden"
+              className="rounded-lg p-1 text-stone-500 hover:bg-stone-100 hover:text-[#1C1917] lg:hidden"
             >
               <X className="h-5 w-5" />
             </button>
@@ -540,12 +587,10 @@ export function AdminPage() {
           {/* 1. OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-500">
-                      {isHi ? 'जुड़ें आवेदन (Join)' : 'Join Enquiries'}
-                    </span>
+                    <span className="text-xs font-bold text-stone-500">Join Enquiries</span>
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-[#E86B12]">
                       <Users className="h-4 w-4" />
                     </span>
@@ -556,9 +601,7 @@ export function AdminPage() {
 
                 <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-500">
-                      {isHi ? 'संपर्क संदेश (Contacts)' : 'Contact Messages'}
-                    </span>
+                    <span className="text-xs font-bold text-stone-500">Contact Messages</span>
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-green-50 text-[#096817]">
                       <Mail className="h-4 w-4" />
                     </span>
@@ -569,9 +612,18 @@ export function AdminPage() {
 
                 <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-500">
-                      {isHi ? 'समाचार व गैलरी' : 'News & Gallery'}
+                    <span className="text-xs font-bold text-stone-500">AI Chat Logs</span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-green-50 text-[#096817]">
+                      <Bot className="h-4 w-4" />
                     </span>
+                  </div>
+                  <p className="mt-2 font-heading text-2xl font-black text-[#1C1917]">{chatSessions.length}</p>
+                  <p className="mt-1 text-xs text-stone-500">User Sessions</p>
+                </div>
+
+                <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-stone-500">News & Gallery</span>
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-[#E86B12]">
                       <Newspaper className="h-4 w-4" />
                     </span>
@@ -739,6 +791,88 @@ export function AdminPage() {
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span>{isHi ? 'हटाएँ' : 'Delete'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* 3B. AI CHAT LOGS */}
+          {activeTab === 'chats' && (
+            <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="font-heading text-xl font-black text-[#1C1917]">
+                  AI Chatbot User Questions
+                </h2>
+                <div className="relative w-full sm:w-72">
+                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search user questions..."
+                    className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2 pl-9 pr-3 text-xs focus:border-[#E86B12] focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {chatSessions.length === 0 ? (
+                <p className="py-8 text-center text-sm text-stone-500">No chat logs found.</p>
+              ) : (
+                <div className="grid gap-4 md:grid-cols-2">
+                  {chatSessions.map((sess) => (
+                    <div
+                      key={sess.sessionId}
+                      className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-stone-50 p-4"
+                    >
+                      <div>
+                        <div className="mb-3 flex items-center justify-between gap-2 border-b border-stone-200 pb-2 text-[11px]">
+                          <div className="flex items-center gap-2">
+                            <span className="rounded-full bg-[#E86B12] px-2.5 py-0.5 font-bold uppercase text-white">
+                              {sess.lang}
+                            </span>
+                            <span className="font-bold text-[#1C1917]">
+                              {sess.messages.length} {sess.messages.length === 1 ? 'Question' : 'Questions'}
+                            </span>
+                          </div>
+                          <span className="font-semibold text-stone-500">
+                            Page: {sess.pagePath}
+                          </span>
+                        </div>
+
+                        <div className="max-h-64 space-y-2.5 overflow-y-auto pr-1">
+                          {sess.messages.map((msg) => (
+                            <div
+                              key={msg._id}
+                              className="space-y-1.5 rounded-xl border border-stone-200/80 bg-white p-3"
+                            >
+                              <p className="text-xs font-bold text-[#1C1917]">
+                                <span className="mr-1.5 text-[#E86B12]">User:</span>
+                                {msg.userMessage}
+                              </p>
+                              <p className="text-xs leading-relaxed text-stone-600">
+                                <span className="mr-1.5 font-bold text-[#096817]">AI:</span>
+                                {msg.botReply}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between border-t border-stone-200 pt-2.5 text-[11px] text-stone-500">
+                        <span>{new Date(sess.latestAt).toLocaleString()}</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleDeleteChatSession(sess.messages.map((m) => m._id))
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-bold text-red-600 hover:bg-red-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Delete</span>
                         </button>
                       </div>
                     </div>
@@ -949,14 +1083,8 @@ export function AdminPage() {
                           className="h-full w-full object-cover"
                         />
                       </div>
-                      <input
-                        type="text"
-                        value={content.pageImages[slot.key]}
-                        onChange={(e) => updatePageImage(slot.key, e.target.value)}
-                        className="mt-3 w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-[11px] text-stone-700 focus:border-[#E86B12] focus:outline-none"
-                      />
                     </div>
-                    <label className="mt-2.5 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1C1917] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#E86B12]">
+                    <label className="mt-3 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1C1917] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#E86B12]">
                       <Camera className="h-3.5 w-3.5" />
                       <span>{isHi ? 'डिवाइस से फ़ोटो चुनें' : 'Upload Image'}</span>
                       <input
@@ -987,55 +1115,54 @@ export function AdminPage() {
                 <h2 className="font-heading text-lg font-black text-[#1C1917]">
                   {isHi ? 'मीडिया गैलरी में नई फ़ोटो जोड़ें' : 'Add Photo to Media Gallery'}
                 </h2>
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <input
                     type="text"
                     required
-                    placeholder={isHi ? 'फ़ोटो शीर्षक (हिन्दी)*' : 'Photo Title (Hindi)*'}
+                    placeholder="Photo Title*"
                     value={photoForm.titleHi}
                     onChange={(e) => setPhotoForm({ ...photoForm, titleHi: e.target.value })}
-                    className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs"
+                    className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs font-medium text-[#1C1917] focus:border-[#E86B12] focus:bg-white focus:outline-none"
                   />
                   <select
                     value={photoForm.category}
                     onChange={(e) => setPhotoForm({ ...photoForm, category: e.target.value })}
-                    className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs"
+                    className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs font-medium text-[#1C1917] focus:border-[#E86B12] focus:bg-white focus:outline-none"
                   >
-                    <option value="Campaigns">अभियान एवं रैली (Campaigns)</option>
-                    <option value="Events">सम्मेलन एवं संवाद (Events)</option>
-                    <option value="Security">राष्ट्रीय सुरक्षा (Security)</option>
-                    <option value="Service">सामाजिक सेवा (Service)</option>
+                    <option value="Campaigns">Campaigns</option>
+                    <option value="Events">Events & Dialogue</option>
+                    <option value="Security">National Security</option>
+                    <option value="Service">Social Service</option>
                   </select>
-                  <input
-                    type="text"
-                    required
-                    placeholder="/images/campaign/campaign-1.jpg"
-                    value={photoForm.imageUrl}
-                    onChange={(e) => setPhotoForm({ ...photoForm, imageUrl: e.target.value })}
-                    className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs"
-                  />
                 </div>
-                <div className="mt-4 flex flex-wrap items-center gap-3">
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-stone-300 bg-stone-50 px-4 py-2 text-xs font-bold text-[#1C1917] hover:border-[#E86B12]">
-                    <Camera className="h-4 w-4" />
-                    <span>{isHi ? 'कंप्यूटर से फ़ोटो अपलोड करें' : 'Upload from Device'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) =>
-                        handleImageFilePick(e, (dataUrl) =>
-                          setPhotoForm((prev) => ({ ...prev, imageUrl: dataUrl }))
-                        )
-                      }
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={photoForm.imageUrl}
+                      alt="Gallery preview"
+                      className="h-11 w-16 rounded-xl border border-stone-200 object-cover"
                     />
-                  </label>
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-stone-300 bg-stone-50 px-4 py-2 text-xs font-bold text-[#1C1917] hover:border-[#E86B12]">
+                      <Camera className="h-4 w-4" />
+                      <span>Upload from Device</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleImageFilePick(e, (dataUrl) =>
+                            setPhotoForm((prev) => ({ ...prev, imageUrl: dataUrl }))
+                          )
+                        }
+                      />
+                    </label>
+                  </div>
                   <button
                     type="submit"
                     className="inline-flex items-center gap-1.5 rounded-xl bg-[#096817] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#E86B12]"
                   >
                     <Plus className="h-4 w-4" />
-                    <span>{isHi ? 'गैलरी में जोड़ें' : 'Add Photo'}</span>
+                    <span>Add Photo</span>
                   </button>
                 </div>
               </form>

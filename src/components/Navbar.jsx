@@ -57,21 +57,22 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-stone-200 bg-white/95 shadow-xs backdrop-blur-md">
       <div className="h-1 w-full bg-[#E86B12]" aria-hidden="true" />
-      <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:min-h-[78px] sm:px-8 sm:py-3 lg:px-10">
-        {/* Left: Logo + Brand Name */}
+      <div className="mx-auto flex min-h-[60px] max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:min-h-[78px] sm:gap-3 sm:px-8 sm:py-3 lg:px-10">
+        {/* Left: Official Mission Protect India Logo + Brand Name */}
         <Link
           to="/"
-          className="group flex min-w-0 shrink-0 items-center gap-2.5 rounded-lg py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
+          className="group flex min-w-0 shrink items-center gap-1.5 rounded-lg py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12] sm:gap-2.5"
         >
-          <MpiEmblem />
-          <div className="flex min-w-0 flex-col leading-none">
-            <span className="truncate font-heading text-base font-black tracking-tight text-[#1C1917] transition-colors group-hover:text-[#E86B12] sm:text-xl">
-              {t.brandName}
-            </span>
-            <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E86B12]">
-              {lang === 'hi' ? 'राष्ट्र प्रथम' : 'Nation First'}
-            </span>
+          <div className="flex h-9 w-12 shrink-0 items-center justify-center overflow-hidden sm:h-14 sm:w-22">
+            <img
+              src="/images/mpi-logo.png"
+              alt={t.brandName}
+              className="h-full w-full scale-[1.85] object-contain"
+            />
           </div>
+          <span className="truncate font-heading text-xs font-black tracking-tight text-[#1C1917] transition-colors group-hover:text-[#E86B12] sm:text-xl">
+            {t.brandName}
+          </span>
         </Link>
 
         {/* Center: Flat Main Menu (No Dropdowns) */}
@@ -131,75 +132,79 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Controls (Only Menu Button — Language Toggle lives inside opened menu) */}
-        <div className="flex shrink-0 items-center xl:hidden">
+        {/* Mobile Controls (Language Toggle + Menu Button in Top Navbar) */}
+        <div className="flex shrink-0 items-center gap-1.5 xl:hidden">
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-xl border border-stone-200 bg-stone-50 p-2 text-[#1C1917] transition-colors hover:border-[#E86B12] hover:bg-orange-50 hover:text-[#E86B12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
+            onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
+            aria-label="Toggle language between English and Hindi"
+            className="relative inline-flex cursor-pointer items-center rounded-full border border-stone-200 bg-stone-100 p-0.5 text-[10px] font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
+          >
+            <span
+              className={`flex h-5 w-6 items-center justify-center rounded-full transition-all duration-200 ${
+                lang === 'en' ? 'bg-[#E86B12] text-white shadow-xs' : 'text-stone-700'
+              }`}
+            >
+              A
+            </span>
+            <span
+              className={`flex h-5 w-6 items-center justify-center rounded-full transition-all duration-200 ${
+                lang === 'hi' ? 'bg-[#E86B12] text-white shadow-xs' : 'text-stone-700'
+              }`}
+            >
+              अ
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-lg border border-stone-200 bg-stone-50 p-1.5 text-[#1C1917] transition-colors hover:border-[#E86B12] hover:bg-orange-50 hover:text-[#E86B12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Flat Menu */}
-      {mobileOpen && (
-        <nav
-          className="border-t border-stone-200 bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden"
-          aria-label="Mobile Navigation"
-        >
-          <div className="flex flex-col gap-1.5">
-            {MENU_ITEMS.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/'}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? 'border-l-4 border-[#E86B12] bg-orange-50/80 font-bold text-[#E86B12]'
-                      : 'text-stone-700 hover:bg-stone-100 hover:text-[#E86B12]'
-                  }`
-                }
-              >
-                <span>{getLabel(item)}</span>
-              </NavLink>
-            ))}
-          </div>
-
-          {/* Language Toggle Inside Opened Mobile Menu */}
-          <div className="mt-4 flex items-center justify-between rounded-2xl border border-stone-200 bg-stone-50 px-4 py-2.5">
-            <span className="text-xs font-bold text-stone-700">
-              {lang === 'hi' ? 'भाषा चुनें (Language)' : 'Language (भाषा)'}
-            </span>
-            <button
-              type="button"
-              onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-              aria-label="Toggle language between English and Hindi"
-              className="relative inline-flex cursor-pointer items-center rounded-full border border-stone-200 bg-white p-0.5 text-xs font-bold shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B12]"
-            >
-              <span
-                className={`flex h-7 w-10 items-center justify-center rounded-full transition-all duration-200 ${
-                  lang === 'en' ? 'bg-[#E86B12] text-white shadow-xs' : 'text-stone-700'
-                }`}
-              >
-                EN
-              </span>
-              <span
-                className={`flex h-7 w-10 items-center justify-center rounded-full transition-all duration-200 ${
-                  lang === 'hi' ? 'bg-[#E86B12] text-white shadow-xs' : 'text-stone-700'
-                }`}
-              >
-                हिन्दी
-              </span>
-            </button>
-          </div>
-        </nav>
-      )}
+      {/* Smooth Animated Mobile Flat Menu (Top-to-Bottom Slide) */}
+      <div
+        className={`grid overflow-hidden transition-all duration-300 ease-out xl:hidden ${
+          mobileOpen ? 'grid-rows-[1fr] opacity-100' : 'pointer-events-none grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="min-h-0">
+          <nav
+            aria-label="Mobile Navigation"
+            aria-hidden={!mobileOpen}
+            className={`border-t border-stone-200 bg-white px-4 pb-4 pt-2.5 shadow-lg transition-transform duration-300 ease-out ${
+              mobileOpen ? 'translate-y-0' : '-translate-y-3'
+            }`}
+          >
+            <div className="flex flex-col gap-1">
+              {MENU_ITEMS.map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === '/'}
+                  tabIndex={mobileOpen ? 0 : -1}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                      isActive
+                        ? 'border-l-4 border-[#E86B12] bg-orange-50/80 font-bold text-[#E86B12]'
+                        : 'text-stone-700 hover:bg-stone-100 hover:text-[#E86B12]'
+                    }`
+                  }
+                >
+                  <span>{getLabel(item)}</span>
+                </NavLink>
+              ))}
+            </div>
+          </nav>
+        </div>
+      </div>
     </header>
   );
 }

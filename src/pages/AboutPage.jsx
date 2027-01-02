@@ -214,7 +214,7 @@ export function AboutPage() {
               <span>{isHi ? 'Mission Protect India • परिचय' : 'Mission Protect India • About Us'}</span>
             </span>
 
-            <h1 className="mt-4 font-heading text-4xl font-black tracking-tight text-white drop-shadow-md sm:text-5xl">
+            <h1 className="mt-4 font-heading text-3xl font-black tracking-tight text-white drop-shadow-md sm:text-5xl">
               {isHi ? 'हमारे बारे में' : 'About Us'}
             </h1>
 
@@ -233,7 +233,7 @@ export function AboutPage() {
         className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div data-aos="fade-up" className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHi ? 'हमारा परिचय' : 'Introduction'}</span>
@@ -262,7 +262,7 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div data-aos="fade-up" data-aos-delay="100" className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <button
               type="button"
               onClick={() =>
@@ -307,7 +307,7 @@ export function AboutPage() {
 
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left: Large Featured Historical Visual + 3 Photo Strip */}
-            <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-5" data-aos="fade-up">
+            <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-5">
               <button
                 type="button"
                 onClick={() =>
@@ -363,8 +363,6 @@ export function AboutPage() {
               {foundationMilestones.map((item, idx) => (
                 <div
                   key={item.step}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 70}
                   className="relative rounded-3xl border border-stone-200 bg-white p-5 shadow-sm transition-all hover:border-[#E86B12] hover:shadow-md sm:p-6"
                 >
                   <span
@@ -388,7 +386,7 @@ export function AboutPage() {
       {/* 4. हमारी विचारधारा */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div data-aos="fade-up" className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <button
               type="button"
               onClick={() =>
@@ -412,7 +410,7 @@ export function AboutPage() {
             </button>
           </div>
 
-          <div data-aos="fade-up" data-aos-delay="100" className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHi ? 'वैचारिक आधार' : 'Ideological Foundation'}</span>
@@ -449,7 +447,7 @@ export function AboutPage() {
         className="scroll-mt-24 bg-[#1C1917] py-14 text-white sm:py-20"
       >
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div data-aos="fade-up" className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E86B12] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
               <Target className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHi ? 'भविष्य की दृष्टि' : 'Future Outlook'}</span>
@@ -473,7 +471,7 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div data-aos="zoom-in" className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <button
               type="button"
               onClick={() =>
@@ -517,8 +515,6 @@ export function AboutPage() {
             return (
               <div key={val.title} className="flex items-center gap-1.5 lg:flex-1 lg:min-w-0">
                 <div
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 60}
                   className="card-3d flex w-full flex-col items-center rounded-2xl border border-stone-200 bg-white px-3 py-4 text-center shadow-sm"
                 >
                   <span
@@ -550,7 +546,7 @@ export function AboutPage() {
       <section className="border-y border-stone-200 bg-stone-50 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div data-aos="fade-up" className="lg:col-span-5">
+            <div className="lg:col-span-5">
               <button
                 type="button"
                 onClick={() =>
@@ -575,7 +571,7 @@ export function AboutPage() {
               </button>
             </div>
 
-            <div data-aos="fade-up" data-aos-delay="100" className="lg:col-span-7">
+            <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
                 <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{isHi ? 'वैचारिक पहल' : 'Ideological Initiative'}</span>
@@ -638,9 +634,9 @@ export function AboutPage() {
           </Link>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {/* Row 1: 2 Large Spotlight Image Cards */}
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-12">
             {areasOfWork.slice(0, 2).map((area, idx) => {
               const Icon = area.icon;
               return (
@@ -648,9 +644,7 @@ export function AboutPage() {
                   key={area.title}
                   type="button"
                   onClick={() => setSelectedPhoto({ src: area.src, title: area.title })}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 70}
-                  className={`card-3d group relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-lg lg:aspect-auto lg:min-h-[340px] ${
+                  className={`card-3d group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-stone-200 bg-[#1C1917] text-left shadow-lg sm:aspect-[16/10] sm:rounded-3xl lg:aspect-auto lg:min-h-[340px] ${
                     idx === 0 ? 'lg:col-span-7' : 'lg:col-span-5'
                   }`}
                 >
@@ -661,19 +655,19 @@ export function AboutPage() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
-                    <div>
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:gap-4 sm:p-6">
+                    <div className="min-w-0">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold shadow-sm ${area.accent}`}
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm sm:gap-1.5 sm:px-3.5 sm:py-1 sm:text-xs ${area.accent}`}
                       >
-                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{area.title}</span>
+                        <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                        <span className="truncate">{area.title}</span>
                       </span>
-                      <p className="mt-2.5 text-sm font-medium text-stone-100 sm:text-base">
+                      <p className="mt-1.5 line-clamp-2 text-[11px] font-medium text-stone-100 sm:mt-2.5 sm:line-clamp-none sm:text-base">
                         {area.sub}
                       </p>
                     </div>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-xs transition-colors group-hover:bg-[#E86B12]">
+                    <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-xs transition-colors group-hover:bg-[#E86B12] sm:flex">
                       <ArrowRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -683,7 +677,7 @@ export function AboutPage() {
           </div>
 
           {/* Row 2: 3 Clean Editorial Image Cards */}
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
             {areasOfWork.slice(2, 5).map((area, idx) => {
               const Icon = area.icon;
               return (
@@ -691,9 +685,9 @@ export function AboutPage() {
                   key={area.title}
                   type="button"
                   onClick={() => setSelectedPhoto({ src: area.src, title: area.title })}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 70}
-                  className="card-3d group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white text-left shadow-md transition-colors hover:border-[#E86B12]"
+                  className={`card-3d group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-md transition-colors hover:border-[#E86B12] sm:rounded-3xl ${
+                    idx === 2 ? 'col-span-2 md:col-span-1' : 'col-span-1'
+                  }`}
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
                     <img
@@ -703,18 +697,20 @@ export function AboutPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span
-                      className={`absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow-sm ${area.accent}`}
+                      className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow-sm sm:left-4 sm:top-4 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[11px] ${area.accent}`}
                     >
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                       <span>{isHi ? 'कार्यक्षेत्र' : 'Focus Area'}</span>
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
                     <div>
-                      <h3 className="font-heading text-lg font-black text-[#1C1917] sm:text-xl">
+                      <h3 className="font-heading text-sm font-black leading-snug text-[#1C1917] sm:text-xl">
                         {area.title}
                       </h3>
-                      <p className="mt-1.5 text-sm text-stone-600">{area.sub}</p>
+                      <p className="mt-1 line-clamp-2 text-[11px] text-stone-600 sm:mt-1.5 sm:line-clamp-none sm:text-sm">
+                        {area.sub}
+                      </p>
                     </div>
                   </div>
                 </button>
@@ -723,19 +719,17 @@ export function AboutPage() {
           </div>
 
           {/* Row 3: 2 Wide Horizontal Split Cards */}
-          <div className="grid gap-6 lg:grid-cols-2">
-            {areasOfWork.slice(5, 7).map((area, idx) => {
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-2">
+            {areasOfWork.slice(5, 7).map((area) => {
               const Icon = area.icon;
               return (
                 <button
                   key={area.title}
                   type="button"
                   onClick={() => setSelectedPhoto({ src: area.src, title: area.title })}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 70}
-                  className="card-3d group grid overflow-hidden rounded-3xl border border-stone-200 bg-stone-50 text-left shadow-md transition-colors hover:border-[#E86B12] sm:grid-cols-12"
+                  className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 text-left shadow-md transition-colors hover:border-[#E86B12] sm:grid sm:grid-cols-12 sm:rounded-3xl"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#1C1917] sm:col-span-5 sm:aspect-auto sm:min-h-[200px]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1C1917] sm:col-span-5 sm:aspect-auto sm:min-h-[200px]">
                     <img
                       src={area.src}
                       alt={area.title}
@@ -743,17 +737,19 @@ export function AboutPage() {
                       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="flex flex-col justify-center p-6 sm:col-span-7">
+                  <div className="flex flex-1 flex-col justify-center p-3 sm:col-span-7 sm:p-6">
                     <span
-                      className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow-2xs ${area.accent}`}
+                      className={`inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[11px] ${area.accent}`}
                     >
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                       <span>{isHi ? 'जन-जागरूकता' : 'Awareness'}</span>
                     </span>
-                    <h3 className="mt-3 font-heading text-xl font-black text-[#1C1917]">
+                    <h3 className="mt-2 font-heading text-sm font-black leading-snug text-[#1C1917] sm:mt-3 sm:text-xl">
                       {area.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{area.sub}</p>
+                    <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-stone-600 sm:mt-1.5 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
+                      {area.sub}
+                    </p>
                   </div>
                 </button>
               );

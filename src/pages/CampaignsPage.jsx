@@ -218,7 +218,7 @@ export function CampaignsPage() {
               <span>{isHi ? 'Mission Protect India • जन अभियान' : 'Mission Protect India • Campaigns'}</span>
             </span>
 
-            <h1 className="mt-4 font-heading text-4xl font-black tracking-tight text-white drop-shadow-md sm:text-5xl">
+            <h1 className="mt-4 font-heading text-3xl font-black tracking-tight text-white drop-shadow-md sm:text-5xl">
               {isHi ? 'अभियान एवं गतिविधियाँ' : 'Campaigns & Activities'}
             </h1>
 
@@ -256,7 +256,7 @@ export function CampaignsPage() {
 
         <div className="grid items-start gap-8 lg:grid-cols-12">
           {/* Left Large Campaign Visuals */}
-          <div className="space-y-4 lg:col-span-6" data-aos="fade-up">
+          <div className="space-y-4 lg:col-span-6">
             <button
               type="button"
               onClick={() =>
@@ -332,7 +332,7 @@ export function CampaignsPage() {
           </div>
 
           {/* Right Clear Details */}
-          <div className="grid gap-4 lg:col-span-6" data-aos="fade-up" data-aos-delay="90">
+          <div className="grid gap-4 lg:col-span-6">
             {modiLaoDetails.map((item, idx) => (
               <div
                 key={item.label}
@@ -355,15 +355,15 @@ export function CampaignsPage() {
         </div>
 
         {/* 3 Other National Campaigns */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-3">
           {nationalCampaigns.map((camp, idx) => {
             const Icon = camp.icon;
             return (
               <div
                 key={camp.title}
-                data-aos="fade-up"
-                data-aos-delay={idx * 80}
-                className="card-3d group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-md transition-colors hover:border-[#E86B12]"
+                className={`card-3d group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-md transition-colors hover:border-[#E86B12] sm:rounded-3xl ${
+                  idx === 2 ? 'col-span-2 lg:col-span-1' : 'col-span-1'
+                }`}
               >
                 <button
                   type="button"
@@ -377,23 +377,25 @@ export function CampaignsPage() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span
-                    className={`absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold text-white shadow-sm ${camp.accent}`}
+                    className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow-sm sm:left-4 sm:top-4 sm:gap-1.5 sm:px-3.5 sm:py-1 sm:text-xs ${camp.accent}`}
                   >
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                     <span>{isHi ? 'राष्ट्रीय अभियान' : 'National Drive'}</span>
                   </span>
                 </button>
 
-                <div className="flex-1 p-6">
-                  <h3 className="font-heading text-xl font-black text-[#1C1917]">{camp.title}</h3>
-                  <ul className="mt-4 space-y-2.5">
+                <div className="flex-1 p-3 sm:p-6">
+                  <h3 className="font-heading text-sm font-black leading-snug text-[#1C1917] sm:text-xl">
+                    {camp.title}
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 sm:mt-4 sm:space-y-2.5">
                     {camp.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-sm text-stone-700">
+                      <li key={pt} className="flex items-start gap-1.5 text-[11px] text-stone-700 sm:gap-2.5 sm:text-sm">
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#096817]"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#096817] sm:h-4 sm:w-4"
                           aria-hidden="true"
                         />
-                        <span>{pt}</span>
+                        <span className="line-clamp-2 sm:line-clamp-none">{pt}</span>
                       </li>
                     ))}
                   </ul>
@@ -417,33 +419,32 @@ export function CampaignsPage() {
             </h2>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {orgActivities.map((act, idx) => {
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-2">
+            {orgActivities.map((act) => {
               const Icon = act.icon;
               return (
                 <button
                   key={act.title}
                   type="button"
                   onClick={() => setSelectedPhoto({ src: act.src, title: act.title })}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 70}
-                  className="card-3d group relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-lg"
+                  className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-md transition-colors hover:border-[#E86B12] sm:rounded-3xl"
                 >
-                  <img
-                    src={act.src}
-                    alt={act.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1C1917]">
+                    <img
+                      src={act.src}
+                      alt={act.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold shadow-sm ${act.accent}`}
+                      className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow-sm sm:left-4 sm:top-4 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-xs ${act.accent}`}
                     >
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{act.title}</span>
+                      <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                      <span className="truncate">{act.title}</span>
                     </span>
-                    <p className="mt-2.5 text-sm font-medium text-stone-100 sm:text-base">
+                  </div>
+                  <div className="p-3 sm:p-5">
+                    <p className="line-clamp-2 text-[11px] font-medium text-stone-700 sm:line-clamp-none sm:text-base">
                       {act.desc}
                     </p>
                   </div>
@@ -457,7 +458,7 @@ export function CampaignsPage() {
       {/* 3. मोदी अंश से संबंधित गतिविधियाँ */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5" data-aos="fade-up">
+          <div className="lg:col-span-5">
             <button
               type="button"
               onClick={() =>
@@ -487,7 +488,7 @@ export function CampaignsPage() {
             </button>
           </div>
 
-          <div className="lg:col-span-7" data-aos="fade-up" data-aos-delay="90">
+          <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#E86B12]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHi ? 'वैचारिक कार्यक्रम' : 'Ideological Programs'}</span>
@@ -542,22 +543,22 @@ export function CampaignsPage() {
             </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {awarenessPrograms.map((prog, idx) => {
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {awarenessPrograms.map((prog) => {
               const Icon = prog.icon;
               return (
                 <div
                   key={prog.title}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 50}
-                  className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-xs transition-colors hover:border-[#E86B12]"
+                  className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-xs transition-colors hover:border-[#E86B12] sm:gap-4 sm:p-5"
                 >
                   <span
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white shadow-sm ${prog.color}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:h-12 sm:w-12 ${prog.color}`}
                   >
-                    <Icon className="h-6 w-6" aria-hidden="true" />
+                    <Icon className="h-4 w-4 sm:h-6 sm:w-6" aria-hidden="true" />
                   </span>
-                  <h3 className="font-heading text-base font-bold text-white">{prog.title}</h3>
+                  <h3 className="font-heading text-xs font-bold leading-snug text-white sm:text-base">
+                    {prog.title}
+                  </h3>
                 </div>
               );
             })}
@@ -586,32 +587,35 @@ export function CampaignsPage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {socialServices.map((svc, idx) => (
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-2">
+          {socialServices.map((svc) => (
             <button
               key={svc.src}
               type="button"
               onClick={() => setSelectedPhoto({ src: svc.src, title: svc.title })}
-              data-aos="fade-up"
-              data-aos-delay={idx * 70}
-              className="card-3d group relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-lg"
+              className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-md transition-colors hover:border-[#E86B12] sm:rounded-3xl"
             >
-              <img
-                src={svc.src}
-                alt={svc.title}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
-                <div>
-                  <span className="inline-block rounded-full bg-[#096817] px-3 py-1 text-[11px] font-bold">
-                    {svc.tag}
-                  </span>
-                  <h3 className="mt-2 font-heading text-xl font-black sm:text-2xl">{svc.title}</h3>
-                  <p className="mt-1 text-xs text-stone-200 sm:text-sm">{svc.sub}</p>
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1C1917]">
+                <img
+                  src={svc.src}
+                  alt={svc.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute left-2.5 top-2.5 inline-block rounded-full bg-[#096817] px-2 py-0.5 text-[10px] font-bold text-white shadow-sm sm:left-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[11px]">
+                  {svc.tag}
+                </span>
+              </div>
+              <div className="flex flex-1 items-center justify-between gap-2 p-3 sm:gap-4 sm:p-5">
+                <div className="min-w-0">
+                  <h3 className="font-heading text-sm font-black leading-snug text-[#1C1917] sm:text-xl">
+                    {svc.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-stone-600 sm:line-clamp-none sm:text-sm">
+                    {svc.sub}
+                  </p>
                 </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-xs transition-colors group-hover:bg-[#E86B12]">
+                <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-[#1C1917] transition-colors group-hover:bg-[#E86B12] group-hover:text-white sm:flex">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </div>
