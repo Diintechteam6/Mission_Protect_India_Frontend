@@ -283,6 +283,12 @@ export function AdminPage() {
       .includes(searchQuery.toLowerCase())
   );
 
+  const filteredChats = chats.filter((ch) =>
+    `${ch.question || ''} ${ch.reply || ''} ${ch.pagePath || ''}`
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase())
+  );
+
   const chatSessions = Object.values(
     filteredChats.reduce((acc, item) => {
       const key = item.sessionId || item._id;
@@ -324,14 +330,7 @@ export function AdminPage() {
               aria-hidden="true"
             />
 
-            <div className="relative z-10 flex items-center justify-between gap-2 p-5">
-              <div className="overflow-hidden rounded-xl bg-white px-2 py-0.5 shadow-sm">
-                <img
-                  src="/images/mpi-logo.png"
-                  alt="Mission Protect India"
-                  className="h-8 w-24 scale-[1.3] object-contain"
-                />
-              </div>
+            <div className="relative z-10 flex items-center justify-end p-5">
               <span className="rounded-full bg-[#E86B12] px-3 py-1 text-[11px] font-bold text-white shadow-sm">
                 Admin Panel
               </span>
@@ -341,11 +340,18 @@ export function AdminPage() {
           {/* Right Side: Minimal Clean Login Form */}
           <div className="flex flex-col justify-center bg-white p-7 sm:p-10">
             <div className="mx-auto w-full max-w-sm">
-              <img
-                src="/images/mpi-logo.png"
-                alt="Mission Protect India"
-                className="h-12 w-32 scale-[1.2] origin-left object-contain"
-              />
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden">
+                  <img
+                    src="/images/mpi-logo.png"
+                    alt="Mission Protect India"
+                    className="h-full w-full scale-[1.75] object-contain"
+                  />
+                </div>
+                <span className="font-heading text-base font-black text-[#1C1917]">
+                  Mission Protect India
+                </span>
+              </div>
 
               <h1 className="mt-3 font-heading text-2xl font-black text-[#1C1917]">
                 {isHi ? 'एडमिन लॉगिन' : 'Admin Sign In'}

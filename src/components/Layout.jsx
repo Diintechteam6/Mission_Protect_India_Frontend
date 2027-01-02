@@ -18,7 +18,7 @@ export function Layout({ children }) {
     }
   }, [pathname, hash]);
 
-  const isAdminRoute = pathname.startsWith('/admin');
+  const isAdminRoute = pathname.startsWith('/admin') || pathname.startsWith('/superadmin');
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-slate-50 text-stone-900">

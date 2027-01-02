@@ -36,7 +36,9 @@ export default function App() {
               <Route path="/join-us" element={<JoinUsPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/admin/*" element={<AdminPage />} />
+              <Route path="/superadmin" element={<AdminPage />} />
+              <Route path="/superadmin/login" element={<AdminPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Layout>
