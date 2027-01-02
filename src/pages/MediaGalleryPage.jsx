@@ -4,10 +4,12 @@ import { ArrowRight, Camera, Film, Play, Sparkles } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { LightboxModal } from '../components/LightboxModal';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export function MediaGalleryPage() {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
+  const { content } = useSiteContent();
 
   usePageMeta(
     isHi ? 'मीडिया गैलरी | Mission Protect India' : 'Media Gallery | Mission Protect India',
@@ -27,92 +29,13 @@ export function MediaGalleryPage() {
     { key: 'Service', label: isHi ? 'सामाजिक सेवा' : 'Social Service' },
   ];
 
-  const galleryPhotos = [
-    {
-      id: 'mg-1',
-      category: 'Campaigns',
-      categoryLabel: isHi ? 'अभियान एवं रैली' : 'Campaigns',
-      imageUrl: '/images/campaign/modi-lao-rally.jpg',
-      title: isHi ? 'मोदी लाओ देश बचाओ जन-अभियान' : 'Modi Lao Desh Bachao Public Rally',
-    },
-    {
-      id: 'mg-2',
-      category: 'Events',
-      categoryLabel: isHi ? 'सम्मेलन एवं संवाद' : 'Events & Dialogue',
-      imageUrl: '/images/campaign/national-conference.jpg',
-      title: isHi ? 'राष्ट्रीय सम्मेलन — भारत शक्ति' : 'National Conference — Bharat Shakti',
-    },
-    {
-      id: 'mg-3',
-      category: 'Security',
-      categoryLabel: isHi ? 'राष्ट्रीय सुरक्षा' : 'National Security',
-      imageUrl: '/images/security/security-hero.jpg',
-      title: isHi ? 'हिमालयी सीमा एवं राष्ट्रीय सुरक्षा' : 'Himalayan Border & National Security',
-    },
-    {
-      id: 'mg-4',
-      category: 'Service',
-      categoryLabel: isHi ? 'सामाजिक सेवा' : 'Social Service',
-      imageUrl: '/images/campaign/seva-blood-camp.jpg',
-      title: isHi ? 'रक्तदान एवं स्वास्थ्य सेवा शिविर' : 'Blood Donation & Health Camp',
-    },
-    {
-      id: 'mg-5',
-      category: 'Campaigns',
-      categoryLabel: isHi ? 'अभियान एवं रैली' : 'Campaigns',
-      imageUrl: '/images/campaign/campaign-1.jpg',
-      title: isHi ? 'तिरंगा यात्रा एवं जन सहभागिता' : 'Tiranga Yatra & Public Rally',
-    },
-    {
-      id: 'mg-6',
-      category: 'Events',
-      categoryLabel: isHi ? 'सम्मेलन एवं संवाद' : 'Events & Dialogue',
-      imageUrl: '/images/campaign/seminar-dialogue.jpg',
-      title: isHi ? 'विचार गोष्ठी एवं विशेषज्ञ संवाद' : 'Seminar & Expert Dialogue',
-    },
-    {
-      id: 'mg-7',
-      category: 'Security',
-      categoryLabel: isHi ? 'राष्ट्रीय सुरक्षा' : 'National Security',
-      imageUrl: '/images/security/security-disaster.jpg',
-      title: isHi ? 'आपदा प्रबंधन एवं राहत सेवा' : 'Disaster Relief & Rescue Effort',
-    },
-    {
-      id: 'mg-8',
-      category: 'Service',
-      categoryLabel: isHi ? 'सामाजिक सेवा' : 'Social Service',
-      imageUrl: '/images/campaign/seva-plantation.jpg',
-      title: isHi ? 'ग्रामीण वृक्षारोपण एवं हरित अभियान' : 'Rural Tree Plantation Drive',
-    },
-    {
-      id: 'mg-9',
-      category: 'Events',
-      categoryLabel: isHi ? 'सम्मेलन एवं संवाद' : 'Events & Dialogue',
-      imageUrl: '/images/modi-ansh/modi-ansh-pledge.jpg',
-      title: isHi ? 'मोदी अंश — राष्ट्र संकल्प समारोह' : 'Modi Ansh — National Pledge Event',
-    },
-    {
-      id: 'mg-10',
-      category: 'Events',
-      categoryLabel: isHi ? 'सम्मेलन एवं संवाद' : 'Events & Dialogue',
-      imageUrl: '/images/campaign/press-conference.jpg',
-      title: isHi ? 'प्रेस कॉन्फ्रेंस एवं मीडिया संवाद' : 'Press Conference & Media Briefing',
-    },
-    {
-      id: 'mg-11',
-      category: 'Security',
-      categoryLabel: isHi ? 'राष्ट्रीय सुरक्षा' : 'National Security',
-      imageUrl: '/images/security/security-citizens.jpg',
-      title: isHi ? 'राष्ट्रीय एकता मार्च एवं युवा शक्ति' : 'National Unity March & Youth',
-    },
-    {
-      id: 'mg-12',
-      category: 'Service',
-      categoryLabel: isHi ? 'सामाजिक सेवा' : 'Social Service',
-      imageUrl: '/images/campaign/seva-cleanliness.jpg',
-      title: isHi ? 'स्वच्छता एवं जन-श्रमदान अभियान' : 'Cleanliness & Community Shramdaan',
-    },
-  ];
+  const galleryPhotos = content.galleryPhotos.map((p) => ({
+    id: p.id,
+    category: p.category,
+    categoryLabel: isHi ? p.categoryLabelHi : p.categoryLabelEn,
+    imageUrl: p.imageUrl,
+    title: isHi ? p.titleHi : p.titleEn,
+  }));
 
   const filteredItems =
     activeCategory === 'All'
@@ -142,7 +65,7 @@ export function MediaGalleryPage() {
       {/* 1. Full-Bleed Hero Banner */}
       <section className="relative flex min-h-[400px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[480px]">
         <img
-          src="/images/campaign/national-conference.jpg"
+          src={content.pageImages.mediaHero}
           alt={isHi ? 'मीडिया गैलरी' : 'Media Gallery'}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />

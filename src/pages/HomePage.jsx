@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteContent } from '../context/SiteContentContext';
 import { LightboxModal } from '../components/LightboxModal';
 
 const HERO_VIDEOS = [
@@ -28,6 +29,7 @@ const HERO_VIDEOS = [
 export function HomePage() {
   const { lang, t } = useLanguage();
   const isHi = lang === 'hi';
+  const { content } = useSiteContent();
   const heroRef = useRef(null);
   const videoRefs = useRef([]);
   const [activeVideo, setActiveVideo] = useState(0);
@@ -183,56 +185,14 @@ export function HomePage() {
     },
   ];
 
-  const latestNews = [
-    {
-      title: isHi
-        ? 'राष्ट्रीय सुरक्षा और नागरिक जागरूकता पर विशेष संवाद अभियान'
-        : 'Special Dialogue Drive on National Security & Citizen Awareness',
-      sub: isHi
-        ? 'सशक्त राष्ट्र निर्माण में नागरिकों, युवाओं और समाज की सक्रिय भूमिका पर केंद्रित पहल।'
-        : 'An initiative focused on the active role of citizens and youth in nation-building.',
-      tag: isHi ? 'राष्ट्रीय सुरक्षा' : 'National Security',
-      src: '/images/home/leadership-parliament.jpg',
-      link: '/national-security',
-      accent: 'bg-[#E86B12]',
-    },
-    {
-      title: isHi
-        ? 'गाँव-गाँव जनसंपर्क एवं जन-संवाद कार्यक्रम तेज़'
-        : 'Village Outreach & Public Connect Programmes Expanded',
-      sub: isHi
-        ? 'ग्रामीण स्तर पर जन-जागरूकता, स्वच्छता और सामुदायिक सहयोग का विस्तार।'
-        : 'Expanding awareness, cleanliness, and community support at the village level.',
-      tag: isHi ? 'अभियान अपडेट' : 'Campaign Update',
-      src: '/images/campaign/gatividhi-sabha.jpg',
-      link: '/campaigns',
-      accent: 'bg-[#096817]',
-    },
-    {
-      title: isHi
-        ? 'आधुनिक भारत और विकसित राष्ट्र के विजन पर नई पहल'
-        : 'New Outreach on Modern Infrastructure & Viksit Bharat Vision',
-      sub: isHi
-        ? 'तेज़ विकास, कनेक्टिविटी और आत्मनिर्भर भारत की दिशा में सकारात्मक संवाद।'
-        : 'Positive dialogue on rapid infrastructure growth and self-reliant India.',
-      tag: isHi ? 'विकास एवं प्रगति' : 'Development',
-      src: '/images/home/viksit-vandebharat.jpg',
-      link: '/modi-ansh',
-      accent: 'bg-[#1C1917]',
-    },
-    {
-      title: isHi
-        ? 'युवा एवं सामाजिक जागरूकता शिविरों का आयोजन'
-        : 'Youth & Social Awareness Camps Organized',
-      sub: isHi
-        ? 'शिक्षा, तकनीक और राष्ट्र सेवा के लिए युवा स्वयंसेवकों की बढ़ती भागीदारी।'
-        : 'Growing participation of youth volunteers in education and national service.',
-      tag: isHi ? 'युवा सहभागिता' : 'Youth Drive',
-      src: '/images/about/activity-awareness.jpg',
-      link: '/about',
-      accent: 'bg-[#E86B12]',
-    },
-  ];
+  const latestNews = content.latestNews.map((n) => ({
+    title: isHi ? n.titleHi : n.titleEn,
+    sub: isHi ? n.subHi : n.subEn,
+    tag: isHi ? n.tagHi : n.tagEn,
+    src: n.src,
+    link: n.link,
+    accent: n.accent,
+  }));
 
   return (
     <div className="overflow-x-hidden bg-white">
@@ -276,19 +236,17 @@ export function HomePage() {
           <div className="max-w-xl">
             <div className="hero-animate inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#1C1917]/75 px-4 py-1.5 text-xs font-bold tracking-wide text-white shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#E86B12]" aria-hidden="true" />
-              <span>{isHi ? 'मिशन प्रोटेक्ट इंडिया • राष्ट्र प्रथम' : 'Mission Protect India • Nation First'}</span>
+              <span>{isHi ? content.hero.badgeHi : content.hero.badgeEn}</span>
             </div>
 
             <h1 className="hero-animate mt-4 font-heading text-3xl font-black leading-tight text-white drop-shadow-md sm:text-5xl">
-              {isHi ? 'सही सोच, मजबूत भारत' : 'Strong Vision, Rising India'}
+              {isHi ? content.hero.titleHi : content.hero.titleEn}
             </h1>
 
             <div className="hero-animate mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#E86B12] via-white to-[#096817]" />
 
             <p className="hero-animate mt-3 text-sm font-medium text-stone-100 sm:text-lg">
-              {isHi
-                ? 'सबका साथ, सबका विकास — हर गाँव, हर नागरिक का साथ।'
-                : 'Sabka Saath, Sabka Vikas — Together for every village and citizen.'}
+              {isHi ? content.hero.subtitleHi : content.hero.subtitleEn}
             </p>
 
             <div className="hero-animate mt-6 grid max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
@@ -348,14 +306,14 @@ export function HomePage() {
                 type="button"
                 onClick={() =>
                   setSelectedPhoto({
-                    src: '/images/about/hero-banner.jpg',
+                    src: content.pageImages.homeIntroMain,
                     title: isHi ? 'मिशन प्रोटेक्ट इंडिया – राष्ट्र प्रथम' : 'Mission Protect India – Nation First',
                   })
                 }
                 className="group relative aspect-[16/11] overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-lg sm:col-span-12"
               >
                 <img
-                  src="/images/about/hero-banner.jpg"
+                  src={content.pageImages.homeIntroMain}
                   alt={isHi ? 'मिशन प्रोटेक्ट इंडिया' : 'Mission Protect India'}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -642,7 +600,7 @@ export function HomePage() {
               type="button"
               onClick={() =>
                 setSelectedPhoto({
-                  src: '/images/modi-loader.jpg',
+                  src: content.pageImages.homeModiLao,
                   title: isHi ? 'मोदी लाओ देश बचाओ — सशक्त नेतृत्व' : 'Modi Lao Desh Bachao — Strong Leadership',
                 })
               }
@@ -650,7 +608,7 @@ export function HomePage() {
               className="card-3d group relative aspect-[16/11] overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] text-left shadow-lg lg:col-span-7 lg:aspect-auto lg:min-h-[420px]"
             >
               <img
-                src="/images/modi-loader.jpg"
+                src={content.pageImages.homeModiLao}
                 alt={isHi ? 'श्री नरेंद्र मोदी' : 'Shri Narendra Modi'}
                 loading="lazy"
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -746,14 +704,14 @@ export function HomePage() {
               type="button"
               onClick={() =>
                 setSelectedPhoto({
-                  src: '/images/amit-shah.jpg',
+                  src: content.pageImages.homeAmitShah,
                   title: isHi ? 'First Honouree – श्री अमित शाह जी' : 'First Honouree – Shri Amit Shah Ji',
                 })
               }
               className="group relative block aspect-[4/4.3] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-md"
             >
               <img
-                src="/images/amit-shah.jpg"
+                src={content.pageImages.homeAmitShah}
                 alt={isHi ? 'श्री अमित शाह जी' : 'Shri Amit Shah Ji'}
                 loading="lazy"
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"

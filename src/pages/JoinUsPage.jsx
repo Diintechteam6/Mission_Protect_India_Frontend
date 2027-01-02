@@ -20,6 +20,7 @@ import {
 import { usePageMeta } from '../hooks/usePageMeta';
 import { PageHeader } from '../components/PageHeader';
 import { useLanguage } from '../context/LanguageContext';
+import { submitJoinEnquiry } from '../utils/api';
 
 const INITIAL_FORM = {
   fullName: '',
@@ -81,7 +82,7 @@ export function JoinUsPage() {
     }
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -89,28 +90,30 @@ export function JoinUsPage() {
       return;
     }
 
-    const referenceId = `MA-J-${Date.now().toString().slice(-6)}`;
-    try {
-      const existing = JSON.parse(localStorage.getItem('modi_ansh_joins') || '[]');
-      existing.unshift({
-        ...formData,
-        referenceId,
-        submittedAt: new Date().toISOString(),
-      });
-      localStorage.setItem('modi_ansh_joins', JSON.stringify(existing.slice(0, 20)));
-    } catch {
-      // Ignore storage quota errors
-    }
+    setStatus({ type: 'loading', message: '', referenceId: '' });
 
-    setStatus({
-      type: 'success',
-      message:
-        lang === 'hi'
-          ? 'अभियान से जुड़ने के लिए धन्यवाद! आपका आवेदन सहेज लिया गया है।'
-          : 'Thank you for joining the initiative! Your submission has been saved.',
-      referenceId,
-    });
-    setFormData(INITIAL_FORM);
+    try {
+      const result = await submitJoinEnquiry(formData);
+      setStatus({
+        type: 'success',
+        message:
+          lang === 'hi'
+            ? 'अभियान से जुड़ने के लिए धन्यवाद! आपका आवेदन सहेज लिया गया है।'
+            : result.message || 'Thank you for joining the initiative! Your submission has been saved.',
+        referenceId: result.referenceId || '',
+      });
+      setFormData(INITIAL_FORM);
+    } catch (err) {
+      setStatus({
+        type: 'error',
+        message:
+          err.message ||
+          (lang === 'hi'
+            ? 'आवेदन सबमिट करने में समस्या आई। कृपया पुनः प्रयास करें।'
+            : 'Unable to submit your enquiry. Please try again.'),
+        referenceId: '',
+      });
+    }
   }
 
   const inputBaseClass =

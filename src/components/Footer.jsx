@@ -155,6 +155,9 @@ export function Footer() {
             <Link to="/privacy-policy" className="hover:text-[#E86B12]">
               {t.footer.privacyLink}
             </Link>
+            <Link to="/admin" className="hover:text-[#E86B12]">
+              {isHi ? 'एडमिन पैनल' : 'Admin'}
+            </Link>
           </div>
         </div>
       </div>

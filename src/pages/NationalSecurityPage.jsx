@@ -17,10 +17,12 @@ import {
 import { usePageMeta } from '../hooks/usePageMeta';
 import { LightboxModal } from '../components/LightboxModal';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export function NationalSecurityPage() {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
+  const { content } = useSiteContent();
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   usePageMeta(
@@ -118,7 +120,7 @@ export function NationalSecurityPage() {
       {/* 1. Hero Banner (Navy Blue + Saffron + White + Green) */}
       <section className="relative flex min-h-[400px] items-center overflow-hidden bg-[#0F2942] text-white sm:min-h-[480px]">
         <img
-          src="/images/security/security-hero.jpg"
+          src={content.pageImages.securityHero}
           alt={isHi ? 'भारतीय सुरक्षा बल, तिरंगा और हिमालयी सीमा' : 'Indian Forces, Flag and Himalayan Border'}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />

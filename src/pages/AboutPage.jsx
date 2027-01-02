@@ -21,11 +21,13 @@ import {
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteContent } from '../context/SiteContentContext';
 import { LightboxModal } from '../components/LightboxModal';
 
 export function AboutPage() {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
+  const { content } = useSiteContent();
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   usePageMeta(
@@ -192,7 +194,7 @@ export function AboutPage() {
       {/* 1. Full-Width Hero Banner */}
       <section className="relative flex min-h-[380px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[460px]">
         <img
-          src="/images/about/about-parliament-flag.jpg"
+          src={content.pageImages.aboutHero}
           alt={isHi ? 'भारतीय संसद और तिरंगा' : 'Indian Parliament and Flag'}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -265,14 +267,14 @@ export function AboutPage() {
               type="button"
               onClick={() =>
                 setSelectedPhoto({
-                  src: '/images/about/about-parliament-front.jpg',
+                  src: content.pageImages.aboutIntro,
                   title: isHi ? 'भारतीय लोकतंत्र एवं राष्ट्र चेतना' : 'Indian Democracy & National Consciousness',
                 })
               }
               className="group relative block aspect-[16/11] w-full overflow-hidden rounded-3xl border border-stone-200 bg-[#1C1917] shadow-xl"
             >
               <img
-                src="/images/about/about-parliament-front.jpg"
+                src={content.pageImages.aboutIntro}
                 alt={isHi ? 'भारतीय संसद भवन' : 'Parliament of India'}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
@@ -476,14 +478,14 @@ export function AboutPage() {
               type="button"
               onClick={() =>
                 setSelectedPhoto({
-                  src: '/images/about/about-modern-india.jpg',
+                  src: content.pageImages.aboutVision,
                   title: isHi ? 'हमारा विजन — विकसित और आधुनिक भारत' : 'Our Vision — Developed & Modern India',
                 })
               }
               className="group relative block aspect-[16/10] w-full overflow-hidden rounded-3xl border-2 border-white/20 shadow-2xl"
             >
               <img
-                src="/images/about/about-modern-india.jpg"
+                src={content.pageImages.aboutVision}
                 alt={isHi ? 'आधुनिक और विकसित भारत' : 'Modern and Developed India'}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

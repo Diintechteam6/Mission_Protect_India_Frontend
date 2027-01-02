@@ -23,10 +23,12 @@ import {
 import { usePageMeta } from '../hooks/usePageMeta';
 import { LightboxModal } from '../components/LightboxModal';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export function CampaignsPage() {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
+  const { content } = useSiteContent();
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   usePageMeta(
@@ -196,7 +198,7 @@ export function CampaignsPage() {
       {/* Hero Banner */}
       <section className="relative flex min-h-[380px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[460px]">
         <img
-          src="/images/campaign/modi-lao-rally.jpg"
+          src={content.pageImages.campaignsHero}
           alt={isHi ? 'अभियान एवं गतिविधियाँ' : 'Campaigns & Activities'}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />

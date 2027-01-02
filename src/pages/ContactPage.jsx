@@ -13,6 +13,8 @@ import {
 import { usePageMeta } from '../hooks/usePageMeta';
 import { siteConfig } from '../data/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteContent } from '../context/SiteContentContext';
+import { submitContactMessage } from '../utils/api';
 
 const INITIAL_CONTACT = {
   name: '',
@@ -25,7 +27,10 @@ const INITIAL_CONTACT = {
 
 export function ContactPage() {
   const { lang, t } = useLanguage();
+  const { content } = useSiteContent();
   const c = t.contactPage;
+  const contactEmail = content.settings.contactEmail || siteConfig.contact.email;
+  const contactPhone = content.settings.contactPhone || siteConfig.contact.phone;
 
   usePageMeta(c.eyebrow, c.subtitle);
 
@@ -58,7 +63,7 @@ export function ContactPage() {
     }
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -66,28 +71,30 @@ export function ContactPage() {
       return;
     }
 
-    const referenceId = `MA-C-${Date.now().toString().slice(-6)}`;
-    try {
-      const existing = JSON.parse(localStorage.getItem('modi_ansh_contacts') || '[]');
-      existing.unshift({
-        ...formData,
-        referenceId,
-        submittedAt: new Date().toISOString(),
-      });
-      localStorage.setItem('modi_ansh_contacts', JSON.stringify(existing.slice(0, 20)));
-    } catch {
-      // Ignore storage quota errors
-    }
+    setStatus({ type: 'loading', message: '', referenceId: '' });
 
-    setStatus({
-      type: 'success',
-      message:
-        lang === 'hi'
-          ? 'आपका संदेश सफलतापूर्वक प्राप्त हो गया है। धन्यवाद!'
-          : 'Your message has been received successfully. Thank you!',
-      referenceId,
-    });
-    setFormData(INITIAL_CONTACT);
+    try {
+      const result = await submitContactMessage(formData);
+      setStatus({
+        type: 'success',
+        message:
+          lang === 'hi'
+            ? 'आपका संदेश सफलतापूर्वक प्राप्त हो गया है। धन्यवाद!'
+            : result.message || 'Your message has been received successfully. Thank you!',
+        referenceId: result.referenceId || '',
+      });
+      setFormData(INITIAL_CONTACT);
+    } catch (err) {
+      setStatus({
+        type: 'error',
+        message:
+          err.message ||
+          (lang === 'hi'
+            ? 'संदेश भेजने में समस्या आई। कृपया पुनः प्रयास करें।'
+            : 'Unable to send message. Please try again.'),
+        referenceId: '',
+      });
+    }
   }
 
   const inputBaseClass =
@@ -97,7 +104,7 @@ export function ContactPage() {
     <div className="bg-slate-50">
       <section className="relative flex min-h-[360px] items-center overflow-hidden bg-[#1C1917] text-white sm:min-h-[420px]">
         <img
-          src="/images/about/about-parliament-front.jpg"
+          src={content.pageImages.contactHero}
           alt={c.title}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -144,12 +151,12 @@ export function ContactPage() {
                       {c.emailLabel}
                     </p>
                     <p className="mt-0.5 text-xs text-white">
-                      {siteConfig.contact.email ? (
+                      {contactEmail ? (
                         <a
-                          href={`mailto:${siteConfig.contact.email}`}
+                          href={`mailto:${contactEmail}`}
                           className="underline hover:text-orange-100"
                         >
-                          {siteConfig.contact.email}
+                          {contactEmail}
                         </a>
                       ) : (
                         <span>{lang === 'hi' ? 'फॉर्म के माध्यम से संपर्क करें' : 'Contact via message form'}</span>
@@ -166,12 +173,12 @@ export function ContactPage() {
                       {c.phoneLabel}
                     </p>
                     <p className="mt-0.5 text-xs text-white">
-                      {siteConfig.contact.phone ? (
+                      {contactPhone ? (
                         <a
-                          href={`tel:${siteConfig.contact.phone}`}
+                          href={`tel:${contactPhone}`}
                           className="underline hover:text-orange-100"
                         >
-                          {siteConfig.contact.phone}
+                          {contactPhone}
                         </a>
                       ) : (
                         <span>{lang === 'hi' ? 'नई दिल्ली, भारत' : 'New Delhi, India'}</span>
